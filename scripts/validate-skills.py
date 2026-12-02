@@ -35,12 +35,15 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 MAX_SKILL_LINES = 500
+MAX_SKILL_CHARS = 14000
 MAX_DESCRIPTION_CHARS = 500
 MIN_FAQ_ROWS = 5
 MIN_TAGS = 5
 MAX_TAGS = 10
 MAX_REFERENCE_WITHOUT_TOC = 100
 HEAD_REGION_LINES = 40
+MAX_ROOT_CHARS = 6000
+MAX_CATEGORY_CHARS = 4000
 
 CATEGORIES = ["3d", "ai", "cad", "csharp", "demos", "gis", "iot", "others"]
 ROOT_SKILL_NAME = "opengis-skills"
@@ -404,8 +407,9 @@ def validate_reference_dir(root, skill_md, text, report):
 TAG_CELL_RE = re.compile(r"^\|\s*((?:\x60[^\x60|]+\x60\s*(?:/\s*)?)+)\s*\|\s*([^|]+?)\s*\|\s*$")
 
 
-def validate_tag_index(root, text, skills, report):
-    """Every skill listed under a tag row must really carry one of that row's tags."""
+def validate_tag_index(root, index_path, skills, report):
+    """Every skill listed in index/TAGS.md must really carry that tag."""
+    relative = index_path.relative_to(root)
     tags_by_skill = {}
     for key, path in skills.items():
         skill_text = path.read_text(encoding="utf-8")
@@ -415,12 +419,9 @@ def validate_tag_index(root, text, skills, report):
         meta = parse_frontmatter(parsed[0], Report(), path)
         raw = meta["metadata"].get("tags", "")
         tags_by_skill[path.parent.name] = {part.strip() for part in raw.split(",") if part.strip()}
-    in_section = False
+    text = index_path.read_text(encoding="utf-8")
     for line in text.splitlines():
-        if line.startswith("## "):
-            in_section = line[3:].strip().startswith("标签索引")
-            continue
-        if not in_section or not line.startswith("|"):
+        if not line.startswith("|"):
             continue
         cells = TAG_CELL_RE.match(line)
         if not cells:
@@ -431,10 +432,10 @@ def validate_tag_index(root, text, skills, report):
         for name in [item.strip() for item in cells.group(2).split(",") if item.strip()]:
             have = tags_by_skill.get(name)
             if have is None:
-                report.error(Path("SKILL.md"), "tag index lists unknown skill '" + name + "'")
+                report.error(relative, "tag index lists unknown skill '" + name + "'")
             elif not (have & set(row_tags)):
                 report.error(
-                    Path("SKILL.md"),
+                    relative,
                     "tag index lists '" + name + "' under " + "/".join(row_tags)
                     + " but its metadata.tags are: " + ", ".join(sorted(have)),
                 )
@@ -540,6 +541,8 @@ def main():
         parts = relative.parts
         if len(parts) == 3 and parts[0] in CATEGORIES:
             validate_body(relative, body, report, is_skill=True)
+            if len(text) > MAX_SKILL_CHARS:
+                report.error(relative, str(len(text)) + " characters exceeds limit " + str(MAX_SKILL_CHARS) + " (split details into reference/*.md)")
             validate_freshness(relative, body, report)
             validate_placeholders(relative, body, report)
             validate_reference_dir(root, path, body, report)
@@ -547,8 +550,12 @@ def main():
             category_skills[parts[0]].append(parts[0] + "/" + parts[1])
         elif len(parts) == 2 and parts[0] in CATEGORIES:
             validate_body(relative, body, report, is_skill=False)
+            if len(text) > MAX_CATEGORY_CHARS:
+                report.error(relative, str(len(text)) + " characters exceeds limit " + str(MAX_CATEGORY_CHARS))
             category_descriptions[parts[0]] = meta["fields"].get("description", "")
         elif len(parts) == 1:
+            if len(text) > MAX_ROOT_CHARS:
+                report.error(relative, str(len(text)) + " characters exceeds limit " + str(MAX_ROOT_CHARS))
             root_description = meta["fields"].get("description", "")
         else:
             report.error(relative, "SKILL.md must live at <root>/, <category>/ or <category>/<skill>/")
@@ -579,28 +586,51 @@ def main():
         if description:
             validate_count(description, len(category_skills[category]), Path(category + "/SKILL.md"), report)
 
-    root_skill = root / "SKILL.md"
-    if root_skill.is_file():
-        validate_tag_index(root, root_skill.read_text(encoding="utf-8"), skills, report)
+    tags_index = root / "index" / "TAGS.md"
+    if tags_index.is_file():
+        validate_tag_index(root, tags_index, skills, report)
+    else:
+        report.error(Path("index/TAGS.md"), "generated tag index is missing (run: python scripts/build-index.py .)")
 
     root_index = root / "SKILL.md"
     if root_index.is_file():
         listed = index_targets(root, root_index, root_index.read_text(encoding="utf-8"), report)
-        linked = set()
+        linked_categories = set()
+        linked_docs = set()
         for target in listed:
-            if target.name == "SKILL.md":
+            try:
+                parts = target.relative_to(root).parts
+            except ValueError:
+                continue
+            if target.name == "SKILL.md" and len(parts) == 2:
+                linked_categories.add(parts[0])
+            else:
+                linked_docs.add("/".join(parts))
+        missing_categories = sorted(set(CATEGORIES) - linked_categories)
+        if missing_categories:
+            report.error(Path("SKILL.md"), "root index must link every category index, missing: " + ", ".join(missing_categories))
+        for required in ("index/CATALOG.md", "index/TAGS.md"):
+            if required not in linked_docs:
+                report.error(Path("SKILL.md"), "root index must link " + required)
+        catalog = root / "index" / "CATALOG.md"
+        if not catalog.is_file():
+            report.error(Path("index/CATALOG.md"), "generated catalog is missing (run: python scripts/build-index.py .)")
+        else:
+            catalog_targets = index_targets(root, catalog, catalog.read_text(encoding="utf-8"), report)
+            catalog_linked = set()
+            for target in catalog_targets:
                 try:
                     parts = target.relative_to(root).parts
                 except ValueError:
                     continue
-                if len(parts) == 3:
-                    linked.add(parts[0] + "/" + parts[1])
-        missing = sorted(set(skills) - linked)
-        extra = sorted(linked - set(skills))
-        if missing:
-            report.error(Path("SKILL.md"), str(len(missing)) + " skills missing from root index: " + ", ".join(missing[:8]))
-        if extra:
-            report.error(Path("SKILL.md"), "root index lists unknown skills: " + ", ".join(extra[:8]))
+                if target.name == "SKILL.md" and len(parts) == 3:
+                    catalog_linked.add(parts[0] + "/" + parts[1])
+            missing = sorted(set(skills) - catalog_linked)
+            extra = sorted(catalog_linked - set(skills))
+            if missing:
+                report.error(Path("index/CATALOG.md"), str(len(missing)) + " skills missing from catalog: " + ", ".join(missing[:8]))
+            if extra:
+                report.error(Path("index/CATALOG.md"), "catalog lists unknown skills: " + ", ".join(extra[:8]))
 
     for category in CATEGORIES:
         index = root / category / "SKILL.md"

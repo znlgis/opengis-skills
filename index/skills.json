@@ -1,0 +1,2123 @@
+{
+ "version": 1,
+ "generatedBy": "scripts/build-index.py",
+ "total": 120,
+ "skills": [
+  {
+   "name": "supersplat",
+   "category": "3d",
+   "path": "3d/supersplat/SKILL.md",
+   "zh": "浏览器端开源 3D 高斯泼溅编辑器（PlayCanvas）",
+   "tags": [
+    "3d",
+    "gaussian-splatting",
+    "3dgs",
+    "webgl",
+    "webgpu",
+    "typescript",
+    "playcanvas",
+    "editor"
+   ],
+   "description": "Use when editing 3D Gaussian Splatting (3DGS) .ply models in browser — cleanup noise/floaters, crop, transform, color-adjust, animate camera, publish online. SuperSplat: open-source browser-based 3DGS editor by PlayCanvas with PLY/compressed PLY/Splat/SOG/SPZ export."
+  },
+  {
+   "name": "photo-sphere-viewer",
+   "category": "3d",
+   "path": "3d/photo-sphere-viewer/SKILL.md",
+   "zh": "JavaScript 360° 全景照片/球体查看器（Three.js 驱动）",
+   "tags": [
+    "javascript",
+    "typescript",
+    "threejs",
+    "webgl",
+    "3d",
+    "panorama",
+    "360-photo",
+    "virtual-tour"
+   ],
+   "description": "Use when displaying 360-degree panoramic images (equirectangular/cubemap/dual-fisheye) in web applications, building virtual tours with markers and transitions, embedding interactive panoramas in Vue/React/vanilla JS, or creating 360-degree video players with gyroscope VR support. Photo-Sphere-Viewer v5: JavaScript panorama viewer based on Three.js. Covers Viewer class, 6 adapters, 14 plugins, and markers system."
+  },
+  {
+   "name": "ara3d-sdk",
+   "category": "3d",
+   "path": "3d/ara3d-sdk/SKILL.md",
+   "zh": "面向 AEC 的高性能 .NET 三维/BIM 库集合（.NET 8）",
+   "tags": [
+    "3d",
+    "bim",
+    "aec",
+    "dotnet",
+    "csharp",
+    "geometry",
+    "simd",
+    "ifc",
+    "mesh",
+    "gltf"
+   ],
+   "description": "Use when processing AEC/BIM 3D data in .NET 8 — mesh generation and transformation, SIMD-accelerated math, IFC/STEP/PLY to glTF/GLB/VIM conversion, plugin development. Ara3D-SDK: high-performance .NET 3D geometry and BIM library suite."
+  },
+  {
+   "name": "elements",
+   "category": "3d",
+   "path": "3d/elements/SKILL.md",
+   "zh": "Hypar Elements：纯 C# BIM 编程生成库",
+   "tags": [
+    "dotnet",
+    "csharp",
+    "3d",
+    "bim",
+    "aec",
+    "geometry",
+    "ifc",
+    "gltf",
+    "building-elements",
+    "parametric"
+   ],
+   "description": "Use when generating building information models (BIM) programmatically in C#/.NET — wall, beam, column, floor creation, geometry kernel (BREP/CSG), glTF/IFC/JSON serialization, MEP systems, spatial grids. Hypar Elements: the smallest useful BIM — a cross-platform C# library for creating building elements without Revit/Rhino dependencies."
+  },
+  {
+   "name": "opencsg-net",
+   "category": "3d",
+   "path": "3d/opencsg-net/SKILL.md",
+   "zh": "OpenCSG.NET：零依赖 .NET CSG 建模库",
+   "tags": [
+    "dotnet",
+    "csharp",
+    "csg",
+    "3d",
+    "geometry",
+    "stl",
+    "modeling",
+    "mesh"
+   ],
+   "description": "Use when doing constructive solid geometry (CSG) modeling in .NET — cube/sphere/cylinder primitives, union/subtract/intersect boolean operations, mesh transformations, STL export. OpenCSG.NET: zero-dependency C# CSG library ported from OpenJsCad's csg.js with merged improvements from praeclarum/Csg and hypar-io/Csg."
+  },
+  {
+   "name": "open3d",
+   "category": "3d",
+   "path": "3d/open3d/SKILL.md",
+   "zh": "Intel 开源 3D 数据处理库（点云/网格）",
+   "tags": [
+    "3d",
+    "point-cloud",
+    "mesh",
+    "registration",
+    "reconstruction",
+    "visualization",
+    "python",
+    "cpp",
+    "computer-vision"
+   ],
+   "description": "Use when processing 3D point clouds and meshes in Python — read/write PLY/PCD, voxel downsample, normal estimation, outlier removal, RANSAC + ICP registration, Poisson surface reconstruction, quadric decimation, and headless/offscreen visualization. Open3D is Intel's open-source 3D data processing library with a C++ core and Python API."
+  },
+  {
+   "name": "dify",
+   "category": "ai",
+   "path": "ai/dify/SKILL.md",
+   "zh": "开源 LLM 应用开发平台（RAG + 工作流 + Agent）",
+   "tags": [
+    "llm",
+    "workflow",
+    "rag",
+    "agent",
+    "platform",
+    "docker",
+    "self-hosted",
+    "chatbot"
+   ],
+   "description": "Use when self-hosting an LLM app platform with visual orchestration — docker compose up in dify/docker, knowledge bases with hybrid retrieval + rerank, Chatflow/Workflow nodes (Knowledge Retrieval, Code, HTTP Request, Iteration), custom tools from OpenAPI schema, /v1/chat-messages and /v1/workflows/run API keys; also for `host.docker.internal` Ollama unreachable in Docker, embedding model errors, empty retrieval from bad chunking, and SSE streaming vs blocking. Dify 1.19.0."
+  },
+  {
+   "name": "langchain",
+   "category": "ai",
+   "path": "ai/langchain/SKILL.md",
+   "zh": "LLM 应用框架（LCEL + LangGraph Agent）",
+   "tags": [
+    "llm",
+    "agent",
+    "rag",
+    "lcel",
+    "tool-calling",
+    "langgraph",
+    "python",
+    "framework"
+   ],
+   "description": "Use when building LLM apps in Python with LangChain 1.4.10 — LCEL chains (prompt | model | parser), create_agent with @tool and checkpointer+thread_id memory, RAG (loaders, splitters, PGVector, retriever), init_chat_model across providers; also for `ModuleNotFoundError: langchain.memory`, agent forgetting earlier turns, tools never called, and langchain-core version mismatch."
+  },
+  {
+   "name": "llamaindex",
+   "category": "ai",
+   "path": "ai/llamaindex/SKILL.md",
+   "zh": "私有数据 RAG/索引框架（Workflow/Agent）",
+   "tags": [
+    "llm",
+    "rag",
+    "indexing",
+    "query-engine",
+    "chat-engine",
+    "workflows",
+    "agent",
+    "vector-store",
+    "retrieval",
+    "python"
+   ],
+   "description": "Use when building RAG and agent applications over documents with LlamaIndex — SimpleDirectoryReader loading, node parsers, VectorStoreIndex with local or external vector stores (Chroma, PGVector, Qdrant), query engines and response modes, chat engines, RouterQueryEngine routing, event-driven Workflows, and FunctionAgent tool calling. Includes GIS use cases such as turning standards and GIS documents into a knowledge base. Covers llama-index 0.14.x (MIT, Python 3.10+)."
+  },
+  {
+   "name": "ollama",
+   "category": "ai",
+   "path": "ai/ollama/SKILL.md",
+   "zh": "本地大模型运行与推理（OpenAI 兼容 API）",
+   "tags": [
+    "llm",
+    "local-inference",
+    "model-serving",
+    "rest-api",
+    "openai-compatible",
+    "modelfile",
+    "gguf",
+    "gpu",
+    "embeddings"
+   ],
+   "description": "Use when running local LLMs — ollama pull/run/ps, Modelfile templates, /api/generate|chat|embed NDJSON streaming, OpenAI-compatible /v1/chat/completions and /v1/responses, tuning num_ctx/num_gpu/keep_alive and OLLAMA_* env vars; also for `connection refused` on 127.0.0.1:11434, OOM on a model that does not fit VRAM, CPU-only inference despite a GPU, and pull timeouts behind a proxy. Ollama v0.40.16."
+  },
+  {
+   "name": "huggingface-transformers",
+   "category": "ai",
+   "path": "ai/huggingface-transformers/SKILL.md",
+   "zh": "HF 模型推理与微调框架（pipeline/Trainer）",
+   "tags": [
+    "transformers",
+    "huggingface",
+    "pytorch",
+    "llm",
+    "nlp",
+    "fine-tuning",
+    "inference",
+    "embeddings",
+    "model-hub"
+   ],
+   "description": "Use when running or fine-tuning Hugging Face Transformers models in Python — pipeline() inference, AutoModel/AutoTokenizer from_pretrained, device_map + dtype memory management, Trainer fine-tuning, BGE embeddings for Chinese RAG; also for CUDA out of memory on load, transformers 5.22 requires Python 3.11 or newer, pipeline summarization task removed in v5, and ImportError after upgrading. transformers 5.22.2 + PyTorch."
+  },
+  {
+   "name": "hermes-agent",
+   "category": "ai",
+   "path": "ai/hermes-agent/SKILL.md",
+   "zh": "自学习通用型 AI 智能体（终端优先）",
+   "tags": [
+    "ai",
+    "agent",
+    "self-improving",
+    "memory",
+    "terminal",
+    "mcp",
+    "python",
+    "nous-research"
+   ],
+   "description": "Use when you want a terminal agent that learns from experience — hermes setup/model/tools/doctor, skills + persistent memory + session search, hermes gateway for Telegram/Discord/Slack/WhatsApp/Signal, hermes cron create for scheduled jobs, MCP and subagents; also for `hermes: command not found` after install.sh, Python 3.15 unsupported-engine errors, and Windows users wrongly told to use WSL2. Hermes Agent (Nous Research), Python 3.11-3.14."
+  },
+  {
+   "name": "openclaw",
+   "category": "ai",
+   "path": "ai/openclaw/SKILL.md",
+   "zh": "多通道个人 AI 助手 Gateway",
+   "tags": [
+    "ai",
+    "assistant",
+    "gateway",
+    "self-hosted",
+    "multi-channel",
+    "typescript",
+    "agent"
+   ],
+   "description": "Use when setting up a multi-channel personal AI assistant gateway that bridges Telegram, Discord, WhatsApp, Slack, Matrix or WebChat to an LLM backend — openclaw onboard --install-daemon, openclaw gateway status, ~/.openclaw/openclaw.json agent.model, tool sandbox allow/ask/deny, pairing approve, Docker/Nix installs; also for npm lifecycle scripts blocked by npm 12, `command not found` after a global install, unsupported Node version at startup, and gateway port conflicts."
+  },
+  {
+   "name": "pi",
+   "category": "ai",
+   "path": "ai/pi/SKILL.md",
+   "zh": "极简可扩展终端 AI 编码代理（Agent Harness）",
+   "tags": [
+    "ai",
+    "agent",
+    "coding-agent",
+    "terminal",
+    "llm",
+    "typescript",
+    "extension",
+    "pi"
+   ],
+   "description": "Use when you need a minimal, extensible terminal AI coding agent harness in TypeScript — npm @earendil-works/pi-coding-agent 1.5.2, extensions/skills/prompt templates, multi-provider (OpenAI/Anthropic/Google) routing, container isolation (Docker/Gondolin/OpenShell); also for `pi: command not found`, Node 22.19.0 or newer engine errors, and EACCES on a global install. Pi: minimalist terminal coding agent."
+  },
+  {
+   "name": "opencode",
+   "category": "ai",
+   "path": "ai/opencode/SKILL.md",
+   "zh": "模型无关的终端 AI 编码代理（配置即代码）",
+   "tags": [
+    "ai",
+    "agent",
+    "coding-agent",
+    "llm",
+    "terminal",
+    "tui",
+    "mcp",
+    "opencode"
+   ],
+   "description": "Use when configuring a model-agnostic terminal AI coding agent through opencode.jsonc — $schema validation, permissions array for shell/edit/webfetch, small_model cost routing, MCP local|remote servers, custom agents (.opencode/agents/*.md) and commands, cli.json themes, opencode run for CI and opencode serve for SDK; also for /undo failing outside a Git repo, no model after /connect, and config keys silently merged instead of replaced. OpenCode v2 (npm @opencode/cli)."
+  },
+  {
+   "name": "docutranslate",
+   "category": "ai",
+   "path": "ai/docutranslate/SKILL.md",
+   "zh": "基于 LLM 的本地多格式文件翻译工具",
+   "tags": [
+    "ai",
+    "llm",
+    "translation",
+    "document",
+    "pdf",
+    "mineru",
+    "mcp",
+    "python",
+    "cli"
+   ],
+   "description": "Use when translating PDF/Word/Excel/Markdown/EPUB/SRT documents locally with an LLM while keeping layout — docutranslate -i on port 8010, docutranslate.sdk Client(translate/save), docutranslate --mcp for stdio/SSE MCP, MinerU token for PDF parsing; also for missing DOCUTRANSLATE_API_KEY, PDF layout loss after md conversion, MinerU token errors, and [mcp] extra not installed. DocuTranslate, PyPI 1.7.11."
+  },
+  {
+   "name": "oh-my-openagent",
+   "category": "ai",
+   "path": "ai/oh-my-openagent/SKILL.md",
+   "zh": "OmO 5.x 独立 CLI（senpi 引擎，多模型并行 + AST/LSP 工具）",
+   "tags": [
+    "ai",
+    "agent",
+    "omo",
+    "opencode",
+    "cli",
+    "orchestration",
+    "migration"
+   ],
+   "description": "Use when installing or running OmO (oh-my-openagent) 5.1.69 — the standalone omo CLI built on senpi, migrating an older OpenCode-plugin install with omo setup, choosing thinking levels with /thinking, or switching native/legacy editions; also when omo --version still prints 4.19.x because a stale global omo shadows omo-ai, the curl installer falls back to GitHub Releases, or provider keys and MCP servers must come across from OpenCode. npm omo-ai, SUL-1.0."
+  },
+  {
+   "name": "superpowers-zh",
+   "category": "ai",
+   "path": "ai/superpowers-zh/SKILL.md",
+   "zh": "中文 AI 编程方法论 Skills 集合",
+   "tags": [
+    "ai",
+    "skill",
+    "methodology",
+    "chinese",
+    "tdd",
+    "code-review",
+    "prompt",
+    "claude-code"
+   ],
+   "description": "Use when constraining AI coding with Chinese TDD methodology, systematic debugging, code review, and pre-completion verification — npx superpowers-zh, --tool/--global install targets (.claude/skills, .cursor/skills, .agents/skills, ~/.hermes/skills), the using-superpowers entry skill, and the 4 Chinese-original skills (chinese-code-review, chinese-git-workflow, chinese-documentation, chinese-commit-conventions); also when the skill pack installs but never triggers."
+  },
+  {
+   "name": "deepseek-harness",
+   "category": "ai",
+   "path": "ai/deepseek-harness/SKILL.md",
+   "zh": "DeepSeek Harness（dsh）：插件化智能体框架",
+   "tags": [
+    "ai",
+    "agent",
+    "deepseek",
+    "cordis",
+    "plugin",
+    "typescript",
+    "python",
+    "harness",
+    "cli"
+   ],
+   "description": "Use when running, scripting, or extending DeepSeek Harness (dsh) 0.2.2 — npx @deepseek-ai/dsh web / dsh --profile, headless one-shot runs, the deepseek-harness-sdk Python DeepSeekHarness client, or Cordis plugins that export apply(ctx) and register tools with defineTool; also when a profile patch fails to load, tools never appear in a session, or DeepSeekHarness raises on startup. dsh: plugin-everything agent harness by DeepSeek AI, powered by Cordis."
+  },
+  {
+   "name": "my-opencode-deepseek-config",
+   "category": "ai",
+   "path": "ai/my-opencode-deepseek-config/SKILL.md",
+   "zh": "OpenCode × DeepSeek 最优配置（单模型 + 思考档，12 Agent/23 Skill）",
+   "tags": [
+    "opencode",
+    "deepseek",
+    "agent-config",
+    "prompt-cache",
+    "model-routing",
+    "permissions",
+    "agent",
+    "ai"
+   ],
+   "description": "Use when deploying or tuning the znlgis OpenCode v2 × DeepSeek Flash config — orchestrator routing, 12 agents, thinking tiers via model variants (#low/#high/#max), prompt-cache prefix discipline, limit.input compaction, permission baseline, 23 skills; also when a change has no effect because OpenCode fell back to v1 key names (providers/permissions/media.image), background delegation errors without OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS, or ~/.config/opencode needs sync-config.ps1."
+  },
+  {
+   "name": "vllm",
+   "category": "ai",
+   "path": "ai/vllm/SKILL.md",
+   "zh": "高吞吐 LLM 推理服务（PagedAttention + OpenAI 兼容 API）",
+   "tags": [
+    "llm",
+    "inference",
+    "serving",
+    "openai-api",
+    "gpu",
+    "quantization",
+    "python",
+    "cli"
+   ],
+   "description": "Use when self-hosting an OpenAI-compatible LLM endpoint with vLLM 0.33 — vllm serve, offline LLM.generate / llm.chat, PagedAttention with continuous batching and prefix caching, --tensor-parallel-size / --pipeline-parallel-size, AWQ/GPTQ/FP8 quantization, or wiring LangChain/LlamaIndex clients at http://localhost:8000/v1; also when the server OOMs on long context, chat requests ignore your sampling params because generation_config.json overrides them, or engine startup dies compiling kernels."
+  },
+  {
+   "name": "crewai",
+   "category": "ai",
+   "path": "ai/crewai/SKILL.md",
+   "zh": "角色化多 Agent 协作框架（Agent/Task/Crew/Flows）",
+   "tags": [
+    "ai",
+    "agent",
+    "multi-agent",
+    "orchestration",
+    "python",
+    "llm",
+    "workflow",
+    "gis"
+   ],
+   "description": "Use when orchestrating multi-agent work with crewAI 1.15 — Agent/Task/Crew, Process.sequential vs hierarchical, @tool / BaseTool custom tools, or event-driven Flows with @start/@listen/@router and or_/and_ for branching and state; also when tasks ignore their expected_output, tools never fire because the agent lacks them, or a JSON-first project (agents/*.jsonc + crew.jsonc) needs the YAML scaffold via --classic. Includes wiring GIS analysis as tools."
+  },
+  {
+   "name": "mineru",
+   "category": "ai",
+   "path": "ai/mineru/SKILL.md",
+   "zh": "文档解析引擎：PDF/Office → Markdown/JSON（公式表格）",
+   "tags": [
+    "pdf",
+    "ocr",
+    "document-parsing",
+    "rag",
+    "markdown",
+    "python",
+    "vlm",
+    "cli",
+    "gpu"
+   ],
+   "description": "Use when turning PDFs, scans, or Office documents into structured Markdown/JSON for RAG or translation pipelines with MinerU 4.2 — mineru parse / mineru-kit parse, quality tiers flash/basic/standard/advanced, DoclibClient Python SDK, V1 HTTP API, or Docker on NVIDIA GPUs; also when magic-pdf commands fail because 4.0 renamed the entrypoints, when a parse returns quality_tier_unavailable, or when a CI image has no GPU and you need the ONNX/llama.cpp CPU path."
+  },
+  {
+   "name": "occt",
+   "category": "cad",
+   "path": "cad/occt/SKILL.md",
+   "zh": "Open CASCADE Technology 三维几何内核",
+   "tags": [
+    "3d",
+    "geometry",
+    "brep",
+    "kernel",
+    "cpp",
+    "step",
+    "iges",
+    "mesh",
+    "pythonocc"
+   ],
+   "description": "Use when building CAD/CAM/CAE features on OCCT 8.0.1 — TopoDS_Shape B-Rep modeling, BRepAlgoAPI/BOPAlgo booleans, BRepFilletAPI fillets, STEPControl_Reader/Writer, IGES exchange, BRepMesh_IncrementalMesh, or PythonOCC/opencascade.js; also when a boolean/fillet returns an empty shape, TopoDS_Shape copies land in the wrong place (reference semantics, use BRepBuilderAPI_Copy), or STEP loses non-ASCII attributes. OCCT: LGPL geometry kernel behind FreeCAD and KiCad."
+  },
+  {
+   "name": "clipper2",
+   "category": "cad",
+   "path": "cad/clipper2/SKILL.md",
+   "zh": "高性能 2D 多边形布尔运算与偏移",
+   "tags": [
+    "2d",
+    "geometry",
+    "boolean",
+    "offset",
+    "polygon",
+    "csharp",
+    "cpp",
+    "delphi"
+   ],
+   "description": "Use when doing 2D polygon boolean ops (Union/Intersect/Difference/Xor) or offsetting (InflatePaths) with Clipper2 — PathD/PathsD floating mode and Path64/Paths64 integer mode, ClipperD precision, PolyTreeD hole hierarchy, FillRule and JoinType tuning. Available via NuGet Clipper2 (2.0.0), vcpkg, npm clipper2-js, and C++/Delphi sources; also for empty output sets, self-intersections after inflate, and missing Centroid/GetAllPaths helpers."
+  },
+  {
+   "name": "clipper1",
+   "category": "cad",
+   "path": "cad/clipper1/SKILL.md",
+   "zh": "Clipper 1.x（旧版本，仍广泛使用）",
+   "tags": [
+    "2d",
+    "geometry",
+    "boolean",
+    "offset",
+    "polygon",
+    "csharp",
+    "python",
+    "cpp"
+   ],
+   "description": "Use when maintaining legacy code on the Clipper 1.x API — IntPoint integer paths with a scale factor, Clipper.AddPath/Execute for ctUnion/ctIntersection/ctDifference/ctXor, ClipperOffset for jtRound/jtMiter buffering, PolyTree hole hierarchy, and the pyclipper (1.4.0) / js-clipper bindings. Clipper1 V6 (6.4.2) is frozen; new projects should use Clipper2. Also for lost hole structure in flat nested integer-point lists, self-intersections after offsetting, and scale overflow."
+  },
+  {
+   "name": "freecad",
+   "category": "cad",
+   "path": "cad/freecad/SKILL.md",
+   "zh": "开源参数化 3D CAD/BIM",
+   "tags": [
+    "3d",
+    "parametric",
+    "cad",
+    "python",
+    "brep",
+    "step",
+    "cam",
+    "bim",
+    "ifc",
+    "freecad"
+   ],
+   "description": "Use when scripting FreeCAD 1.1.4 in Python or driving it headless — Part/PartDesign BREP modeling, Sketcher constraints, Arch/BIM and IFC, TechDraw, CAM, FEM, freecadcmd batch runs, Import.export to STEP. Also for ModuleNotFoundError when importing Part from system Python, Toponaming breakage after changing a sketch dimension, and character-encoding problems on Chinese file paths."
+  },
+  {
+   "name": "openscad",
+   "category": "cad",
+   "path": "cad/openscad/SKILL.md",
+   "zh": "脚本式 3D CAD（CSG）",
+   "tags": [
+    "3d",
+    "parametric",
+    "csg",
+    "scripting",
+    "stl",
+    "openscad",
+    "cli"
+   ],
+   "description": "Use when generating 3D models from code with OpenSCAD — CSG scripts for parametric parts, 3D-printable fixtures, or CI batch export; also when renders are painfully slow and you must choose a render backend, an exported STL is not manifold / slice software rejects it, or import() of an STL or SVG is the bottleneck. Covers cube/sphere/cylinder, difference/union/intersection, linear_extrude/rotate_extrude, hull/minkowski, Customizer annotations, and openscad -o out.stl -D var=value automation."
+  },
+  {
+   "name": "cadquery",
+   "category": "cad",
+   "path": "cad/cadquery/SKILL.md",
+   "zh": "Python 脚本化参数化 3D CAD",
+   "tags": [
+    "python",
+    "3d",
+    "parametric",
+    "brep",
+    "step",
+    "stl",
+    "occt",
+    "cad"
+   ],
+   "description": "Use when scripting parametric 3D CAD parts in Python with CadQuery — Workplane fluent API, Selector expressions for above/below/intersecting axis selectors, extrude/loft/sweep, fillet and shell, Sketch API, Assembly constraints, STEP/STL/glTF export. Covers conda-forge vs pip install of cadquery 2.8.0 with cadquery-ocp; also for selectors matching nothing, fillet failing on edge sets, and OCCT failures from degenerate geometry."
+  },
+  {
+   "name": "solvespace",
+   "category": "cad",
+   "path": "cad/solvespace/SKILL.md",
+   "zh": "轻量参数化 2D/3D CAD",
+   "tags": [
+    "3d",
+    "2d",
+    "parametric",
+    "cad",
+    "constraint-solver",
+    "step",
+    "dxf",
+    "python"
+   ],
+   "description": "Use when doing lightweight parametric 2D/3D CAD in SolveSpace 3.3 — constraint sketching, linkage/mechanism checks, section and 2D views, STL for printing, or driving the solver from solvespace-cli / the PyPI slvs package in CI; also when sketch lines turn red (over-constrained) or blue (under-constrained), a constraint value change does not refresh (press Space), an exported STL has holes (Ctrl+Shift+N naked edges), or someone expects STEP import (STEP is export-only)."
+  },
+  {
+   "name": "chili3d",
+   "category": "cad",
+   "path": "cad/chili3d/SKILL.md",
+   "zh": "纯 Web 3D CAD（Three.js + 自研 chili-wasm/OCCT）",
+   "tags": [
+    "web",
+    "3d",
+    "typescript",
+    "wasm",
+    "occt",
+    "parametric",
+    "step",
+    "stl"
+   ],
+   "description": "Use when building or extending browser-based parametric CAD in TypeScript with Chili3D — npm-workspaces rspack build, chili-wasm Open CASCADE bindings, @command/ICommand plus Plugin contracts and .chiliplugin packaging, STEP/IGES/BREP/STL exchange, ribbon and i18n contributions; also for \"SharedArrayBuffer is not defined\"/chili-wasm load failures without COOP+COEP headers, initWasm() returning nothing in Node, and plugin buttons missing after install."
+  },
+  {
+   "name": "blender",
+   "category": "cad",
+   "path": "cad/blender/SKILL.md",
+   "zh": "开源 3D 创作套件（Python bpy API）",
+   "tags": [
+    "3d",
+    "blender",
+    "python",
+    "bpy",
+    "geometry-nodes",
+    "gltf",
+    "headless",
+    "addon",
+    "gis",
+    "procedural"
+   ],
+   "description": "Use when scripting Blender's bpy API or batch-processing scenes headless — bpy.data mesh/object creation, Geometry Nodes groups via interface.new_socket, glTF/OBJ/STL export (export_scene.gltf, wm.obj_export, wm.stl_export), GIS footprints to building massing, add-on/extension development; also for \"context is incorrect\" from bpy.ops under blender -b, --python-exit-code CI gating, and ModuleNotFoundError for system packages."
+  },
+  {
+   "name": "qcad",
+   "category": "cad",
+   "path": "cad/qcad/SKILL.md",
+   "zh": "开源 2D CAD（DXF 编辑器）",
+   "tags": [
+    "2d",
+    "cad",
+    "dxf",
+    "dwg",
+    "qt",
+    "javascript",
+    "ecmascript",
+    "cli"
+   ],
+   "description": "Use when editing or batch-converting DXF/DWG drawings with QCAD 27.0 — RAddObjectsOperation scripting, dwginfo/dwg2pdf/dwg2svg console tools, or version conversion through `qcad -no-gui -autostart SaveAs.js -filter`; also when dwg2pdf/dwg2svg are missing because they ship only with QCAD Professional, when a PDF export drops white entities, or when `-no-gui` runs never exit. QCAD: 2D CAD whose native format is DXF, scriptable via ECMAScript."
+  },
+  {
+   "name": "librecad",
+   "category": "cad",
+   "path": "cad/librecad/SKILL.md",
+   "zh": "开源 2D CAD（C++/Qt）",
+   "tags": [
+    "2d",
+    "cad",
+    "dxf",
+    "dwg",
+    "qt",
+    "cpp",
+    "drafting",
+    "cli"
+   ],
+   "description": "Use when editing 2D DXF/DWG drawings with LibreCAD 2.2.1 — floor plans, mechanical drawings, laser-cut layouts — or scripting conversions with the librecad dxf2pdf / dxf2svg / dxf2png / dwg2dxf command line; also when CJK text renders as boxes (missing TTF/SHX fonts), a DWG will not open without ODA File Converter or LibreDWG dwg2dxf, or dimensions are too small to read. LibreCAD: Qt/C++ open-source 2D CAD, community fork of QCAD."
+  },
+  {
+   "name": "lightcad",
+   "category": "cad",
+   "path": "cad/lightcad/SKILL.md",
+   "zh": "国产开源 C# 平台（2D/3D/BIM 设计，可作二次开发底座）",
+   "tags": [
+    "csharp",
+    "dotnet",
+    "cad",
+    "bim",
+    "2d",
+    "3d",
+    "dwg",
+    "plugin",
+    "architecture"
+   ],
+   "description": "Use when extending the FeiYang LightCAD platform (C#/.NET 8) — implementing ILcPlugin, registering ElementType / ElementActions, [CommandClass] + [CommandMethod] commands, plugins.json loading, DwgReader.Import / SaveDwg workflows; also when a plugin DLL is not loaded, dispatching to a command does nothing, or a build fails on ThreeJs4Net.dll / OpenTK.dll or does not support targeting .NET 8. Source is not publicly released; API facts here track the platform SDK used by znlgis/FY_Layout."
+  },
+  {
+   "name": "fy-layout",
+   "category": "cad",
+   "path": "cad/fy-layout/SKILL.md",
+   "zh": "施工场地布置插件（LightCAD 二次开发示例）",
+   "tags": [
+    "2d",
+    "3d",
+    "cad",
+    "dotnet",
+    "csharp",
+    "bim",
+    "construction",
+    "dwg",
+    "dxf"
+   ],
+   "description": "Use when writing C# plugins for the FeiYang LightCAD/LightBIM platform (construction site layout) — ILcPlugin registration, ElementType with fixed GUID, [CommandClass]/[CommandMethod] commands, TabItem ribbon menus, 2D Action plus Shape/Solid Provider pairs for fence, lawn, foundation pit, road, prefab house. Also for \"LightCAD.Core reference not found\" build errors, plugins that load but show no commands, and 2D shapes rendering with empty 3D solids."
+  },
+  {
+   "name": "design-drawing-svg-md",
+   "category": "cad",
+   "path": "cad/design-drawing-svg-md/SKILL.md",
+   "zh": "设计图 SVG+MD 双载体记录（钢结构施工图→可复现图纸描述）",
+   "tags": [
+    "cad",
+    "svg",
+    "markdown",
+    "pdf",
+    "steel-structure",
+    "drawing",
+    "llm",
+    "workflow"
+   ],
+   "description": "Use when a vector PDF engineering drawing has no text layer and an AI/agent must still read it — dimension digits are only glyph outlines, so it renders but cannot be questioned. Builds a dual carrier (semantic Markdown reading thread + layered SVG geometry archive) joined by view/dim/balloon IDs and a crosswalk, via an 11-stage pipeline with hard gates. Also for steel-structure A0 shop drawings, R00→R01 revision diffs, token-budget chunking, and QA acceptance."
+  },
+  {
+   "name": "kicad",
+   "category": "cad",
+   "path": "cad/kicad/SKILL.md",
+   "zh": "开源 EDA/PCB 设计套件",
+   "tags": [
+    "eda",
+    "pcb",
+    "electronics",
+    "schematic",
+    "gerber",
+    "python"
+   ],
+   "description": "Use when doing schematic capture or PCB layout in KiCad (10.0.x) — Eeschema symbols and hierarchical sheets, Pcbnew board setup, net classes, zones, DRC/ERC, and scripting via kicad-cli (sch export pdf/netlist, pcb export gerbers/drill/pos/step) or the pcbnew Python module. Also for pcbnew wxPoint-to-VECTOR2I mismatches across versions, Gerber sets rejected by fabricators like JLC, and footprint assignment lost when syncing schematic to board."
+  },
+  {
+   "name": "xbim",
+   "category": "cad",
+   "path": "cad/xbim/SKILL.md",
+   "zh": ".NET BIM/IFC 工具集",
+   "tags": [
+    "bim",
+    "ifc",
+    "dotnet",
+    "csharp",
+    "geometry",
+    "occ",
+    "cobie"
+   ],
+   "description": "Use when working with IFC models in .NET/C# via xBIM 6.1 — IfcStore.Open/Create, Instances.OfType for IIfcWall, BeginTransaction edits, Xbim3DModelContext geometry to .wexbim, COBie export, or IFC4x3_ADD2 input; also when Xbim.Geometry.Engine.Interop.dll fails to load (x64 + VC++ runtime), geometry is empty because CreateContext was never called, or ToCobieLiteUkAsync is missing since Xbim.Essentials does not ship COBie. xBIM: IFC toolkit with an OCCT-based geometry engine."
+  },
+  {
+   "name": "ifoxcad",
+   "category": "cad",
+   "path": "cad/ifoxcad/SKILL.md",
+   "zh": "AutoCAD .NET 二次开发框架",
+   "tags": [
+    "autocad",
+    "dotnet",
+    "csharp",
+    "cad",
+    "dxf",
+    "dwg",
+    "plugin"
+   ],
+   "description": "Use when writing AutoCAD / ZWCAD / GstarCAD plugins in C# with IFoxCAD (NuGet IFox.CAD.ACAD 0.9.12) — DBTrans transaction wrapper, CurrentSpace.AddEntity, LayerTable.AddOrChange, block attributes, SSGet, EditorEx prompts, multi-CAD GlobalUsings aliases. Also for \"eNotInDatabase\" on an entity Id, entities vanishing when DBTrans is disposed without Commit, and acdbmgd reference errors fixed by AutoCAD.NET + ExcludeAssets=runtime."
+  },
+  {
+   "name": "lightningcad",
+   "category": "cad",
+   "path": "cad/lightningcad/SKILL.md",
+   "zh": "建筑围护深化设计插件（AutoCAD/ZWCAD）",
+   "tags": [
+    "autocad",
+    "zwcad",
+    "cad",
+    "dotnet",
+    "wpf",
+    "panel-layout",
+    "bim",
+    "envelope",
+    "commercial",
+    "plugin"
+   ],
+   "description": "Use when doing prefabricated facade/envelope panel layout and detailing inside AutoCAD, ZWCAD or GstarCAD with LightningCAD — FsInitBuilding / FsPanelLayout, FsCreateNodeLine node lines, FsShouBian trim and BOM export, LTJianChaTuZhi drawing checks; also when the plugin fails to load (TRUSTEDPATHS, .NET Framework 4.8), custom AecPanel entities render as proxies, or collision checking runs single-threaded under 50 panels. Commercial plugin, no public SDK."
+  },
+  {
+   "name": "tongwen",
+   "category": "cad",
+   "path": "cad/tongwen/SKILL.md",
+   "zh": "CAD/BIM 工程图纸无损翻译套件（AutoCAD 2019/2021/2025/2026）",
+   "tags": [
+    "autocad",
+    "cad",
+    "dwg",
+    "translation",
+    "bim",
+    "i18n",
+    "dotnet",
+    "terminology",
+    "commercial",
+    "plugin"
+   ],
+   "description": "Use when translating engineering DWG drawings with Tongwen — TW_EXTRACT_ALL / TW_TRANSLATE / TW_WRITEBACK_FILE in AutoCAD 2019/2021/2025/2026, glossary CSV with CM/TM precedence, placeholder QA blocking write-back, or headless Tongwen.Runner.BatchCli -i -o -c -m runs; also when extraction fails with a Named Pipe connection error, a configured glossary is never applied, or write-back makes the original text disappear. Local-first CAD/BIM translation suite."
+  },
+  {
+   "name": "libredwg",
+   "category": "cad",
+   "path": "cad/libredwg/SKILL.md",
+   "zh": "自由 DWG 读写库",
+   "tags": [
+    "dwg",
+    "dxf",
+    "cad",
+    "c",
+    "python",
+    "conversion",
+    "cli"
+   ],
+   "description": "Use when reading or writing AutoCAD DWG files programmatically with LibreDWG 0.14 — entity extraction, DWG to DXF/JSON/GeoJSON conversion, or dwg2dxf / dxf2dwg / dwgread batch pipelines; also when dwg2dxf blocks on an overwrite prompt (add -y), a R2021+ DWG will not load, or the CLI is missing on Linux because distro repos ship no libredwg package. C library (dwg_read_file, dwg_get_block_header, dwg_add_LINE) plus SWIG bindings."
+  },
+  {
+   "name": "astral3d",
+   "category": "cad",
+   "path": "cad/astral3d/SKILL.md",
+   "zh": "工业 3D 可视化与编辑框架",
+   "tags": [
+    "web",
+    "3d",
+    "threejs",
+    "vue",
+    "typescript",
+    "visualization",
+    "digital-twin",
+    "bim"
+   ],
+   "description": "Use when building Web 3D scenes, digital twins or BIM lightweight viewers with Astral3D — @astral3d/engine Viewer/Loader/Package SDK, the Vue 3 + Three.js editor monorepo (pnpm sdk:build then editor:dev), scene pack/unpack ZIP delivery, plugin and script runtime; also for \"EUNSUPPORTEDPROTOCOL: catalog:\" when running npm i astral3d, \"Cannot find module '@astral3d/engine'\", and DXF/IFC/3D Tiles preview."
+  },
+  {
+   "name": "furion",
+   "category": "csharp",
+   "path": "csharp/furion/SKILL.md",
+   "zh": ".NET 极简企业级 Web 框架",
+   "tags": [
+    "dotnet",
+    "webapi",
+    "framework",
+    "dynamic-api",
+    "jwt",
+    "swagger",
+    "dependency-injection"
+   ],
+   "description": "Use when building .NET Web API apps with minimal boilerplate — IDynamicApiController dynamic controllers, ITransient/IScoped/ISingleton auto DI, JWT, Swagger. Also for endpoints missing from Swagger, DI not resolving because the marker interface is missing, and App not initialized. Furion: convention-over-configuration .NET web framework."
+  },
+  {
+   "name": "admin-net-backend",
+   "category": "csharp",
+   "path": "csharp/admin-net-backend/SKILL.md",
+   "zh": "Admin.NET 后端（基于 Furion）",
+   "tags": [
+    "dotnet",
+    "webapi",
+    "rbac",
+    "multitenant",
+    "furion",
+    "sqlsugar"
+   ],
+   "description": "Use when building or extending a Furion + SqlSugar admin backend — SysUserService/SysRoleService/SysMenuService RBAC, EntityBase/EntityBaseData/EntityTenant inheritance, Yitter snowflake ids, soft delete, code generator, plugin projects. Also for duplicate-key errors after enabling DB identity on Id, deleted rows still visible, and APIs missing from the Swagger group. Admin.NET: enterprise admin scaffold."
+  },
+  {
+   "name": "admin-net-frontend",
+   "category": "csharp",
+   "path": "csharp/admin-net-frontend/SKILL.md",
+   "zh": "Admin.NET 前端（Vue 3）",
+   "tags": [
+    "vue",
+    "vue3",
+    "typescript",
+    "element-plus",
+    "vite",
+    "admin",
+    "frontend"
+   ],
+   "description": "Use when building Vue 3 admin dashboards with dynamic routing and permission-based menus — getAPI(XxxApi) generated clients, v-auth button permissions, Pinia user store, api_build regeneration, Nginx try_files + /hubs WebSocket proxy. Also for blank pages from wrong component paths, API types out of date after backend changes, and SignalR notifications not arriving. Admin.NET Frontend: Vue 3 + Vite + TS admin UI."
+  },
+  {
+   "name": "sqlsugar",
+   "category": "csharp",
+   "path": "csharp/sqlsugar/SKILL.md",
+   "zh": "国产高性能多数据库 ORM",
+   "tags": [
+    "dotnet",
+    "orm",
+    "database",
+    "code-first",
+    "sql",
+    "sqlserver",
+    "multi-database"
+   ],
+   "description": "Use when doing multi-database ORM operations in .NET — SqlSugarClient/SqlSugarScope, Queryable chain queries, ToPageList paging, Insertable/Updateable bulk, CodeFirst.InitTables, [SplitTable] sharding, slave connection config. Also for table-name mapping mismatches, unsafe shared SqlSugarClient across threads, and MySQL utf8mb4 mojibake. SqlSugar: .NET ORM for 10+ databases."
+  },
+  {
+   "name": "sod",
+   "category": "csharp",
+   "path": "csharp/sod/SKILL.md",
+   "zh": "PDF.NET SOD：ORM + SQL-MAP + OQL",
+   "tags": [
+    "dotnet",
+    "orm",
+    "database",
+    "sql-mapping",
+    "oql",
+    "mybatis-style",
+    "multi-database"
+   ],
+   "description": "Use when needing a multi-paradigm .NET ORM — EntityBase + EntityQuery CRUD, OQL chain queries with oql.Limit paging, MyBatis-style SQL-MAP XML via SqlMapper, AdoHelper raw SQL, MyDB.GetDBHelperByConnectionName. Also for identity keys not written back after Insert, dirty-field updates, and provider switching across SqlServer/MySql/DaMeng/Kingbase. PDF.NET SOD: ORM + SQL-MAP + OQL."
+  },
+  {
+   "name": "npoi",
+   "category": "csharp",
+   "path": "csharp/npoi/SKILL.md",
+   "zh": ".NET Excel/Word 读写",
+   "tags": [
+    "dotnet",
+    "excel",
+    "word",
+    "office",
+    "npoi",
+    "xls",
+    "xlsx"
+   ],
+   "description": "Use when reading/writing Excel (.xls/.xlsx) or Word (.doc/.docx) in .NET without Microsoft Office — XSSFWorkbook/HSSFWorkbook/SXSSFWorkbook, WorkbookFactory.Create, ICellStyle reuse, IFormulaEvaluator. Also for dates rendering as numbers, OutOfMemoryException on large files, and 64000 cell-style limits. NPOI: .NET port of Apache POI."
+  },
+  {
+   "name": "reogrid",
+   "category": "csharp",
+   "path": "csharp/reogrid/SKILL.md",
+   "zh": ".NET 电子表格控件",
+   "tags": [
+    "dotnet",
+    "spreadsheet",
+    "winforms",
+    "wpf",
+    "excel",
+    "spreadsheet-control"
+   ],
+   "description": "Use when embedding an Excel-like spreadsheet control in .NET WinForms/WPF — ReoGridControl, CurrentWorksheet, SetRangeData, SetRangeStyles, MergeRange, FreezeToCell, CreateColumnFilter, Save to xlsx/CSV/RGF. Also for formulas not recalculating until Recalculate(), slow per-cell writes, grid.RunScript not compiling (EX_SCRIPT), and WPF blurry rendering on high-DPI. ReoGrid: MIT spreadsheet component (V3 community; V4 commercial)."
+  },
+  {
+   "name": "dotnet-reactor",
+   "category": "csharp",
+   "path": "csharp/dotnet-reactor/SKILL.md",
+   "zh": ".NET 商业级混淆/加壳/授权",
+   "tags": [
+    "dotnet",
+    "obfuscation",
+    "protection",
+    "licensing",
+    "security",
+    "eziriz",
+    "code-protection"
+   ],
+   "description": "Use when protecting .NET assemblies from reverse engineering or adding license enforcement — Necrobit IL encryption, obfuscation, string encryption, control-flow obfuscation, anti-debug/anti-tamper, License Manager serials, dotNET_Reactor.Console CI runs, merge assemblies. Also for Type.GetType failures after obfuscation, broken XAML bindings and JSON deserialization, and antivirus false positives. .NET Reactor: commercial .NET protection."
+  },
+  {
+   "name": "sentry",
+   "category": "csharp",
+   "path": "csharp/sentry/SKILL.md",
+   "zh": "Sentry .NET SDK：错误追踪与性能监控",
+   "tags": [
+    "dotnet",
+    "csharp",
+    "error-tracking",
+    "monitoring",
+    "performance",
+    "aspnet-core",
+    "observability"
+   ],
+   "description": "Use when adding error tracking, performance monitoring or release health to .NET apps — builder.WebHost.UseSentry, SetBeforeSend, SentrySdk.CaptureException, TracesSampleRate, StartTransaction/StartChild spans, Source Context, symbol upload. Also for events not arriving because Dsn is empty (the SDK stays silent), tracing producing no transactions, PII leaking into events, and StartChildSpan no longer existing in 6.x. Sentry .NET SDK."
+  },
+  {
+   "name": "serilog",
+   "category": "csharp",
+   "path": "csharp/serilog/SKILL.md",
+   "zh": "Serilog：结构化日志（sink/enricher/JSON 输出）",
+   "tags": [
+    "dotnet",
+    "csharp",
+    "logging",
+    "serilog",
+    "structured-logging",
+    "aspnet-core",
+    "observability"
+   ],
+   "description": "Use when adding structured logging to .NET apps — Serilog.AspNetCore UseSerilogRequestLogging, LoggerConfiguration WriteTo.Console/File, appsettings.json ReadFrom.Configuration, DI via builder.Services.AddSerilog(), or diagnosing missing log output, duplicate ASP.NET Core request logs, and JSON log formatting. Serilog: structured diagnostic logging for .NET with message templates and sinks."
+  },
+  {
+   "name": "polly",
+   "category": "csharp",
+   "path": "csharp/polly/SKILL.md",
+   "zh": "Polly：v8 ResiliencePipeline 重试/超时/断路器",
+   "tags": [
+    "dotnet",
+    "csharp",
+    "resilience",
+    "polly",
+    "retry",
+    "circuit-breaker",
+    "httpclient",
+    "reliability"
+   ],
+   "description": "Use when adding retry, timeout, circuit-breaker, rate-limit or fallback resilience to .NET HTTP/database calls — ResiliencePipelineBuilder AddRetry/AddTimeout/AddCircuitBreaker, Polly 8 ResiliencePipeline, Microsoft.Extensions.Http.Resilience AddStandardResilienceHandler, or fixing TimeoutRejectedException, retries multiplying load, and 'The circuit is now open'. Polly: .NET resilience and transient-fault-handling library."
+  },
+  {
+   "name": "hangfire",
+   "category": "csharp",
+   "path": "csharp/hangfire/SKILL.md",
+   "zh": "Hangfire：持久化后台任务与 Cron 调度",
+   "tags": [
+    "dotnet",
+    "csharp",
+    "background-jobs",
+    "hangfire",
+    "scheduling",
+    "recurring-jobs",
+    "dashboard"
+   ],
+   "description": "Use when running background jobs in .NET — fire-and-forget BackgroundJob.Enqueue, delayed Schedule, recurring Cron jobs via RecurringJob.AddOrUpdate, Hangfire.SqlServer/Hangfire.InMemory storage, or the Hangfire dashboard at /hangfire. Also for jobs stuck in 'Awaiting' state, dashboard returning 401/404 behind a proxy, and duplicate job execution in multi-instance deployments. Hangfire: background job processing for .NET."
+  },
+  {
+   "name": "map-360-demo",
+   "category": "demos",
+   "path": "demos/map-360-demo/SKILL.md",
+   "zh": "360° 全景与 Leaflet 地图双向联动演示（PSV v5）",
+   "tags": [
+    "vue",
+    "typescript",
+    "vite",
+    "photo-sphere-viewer",
+    "panorama",
+    "leaflet",
+    "virtual-tour",
+    "webgis",
+    "demo"
+   ],
+   "description": "Use when wiring a 360° panorama viewer to a plan map — Photo Sphere Viewer v5 markers with data.plan positions, two-way link between panorama yaw/pitch and Leaflet coordinates, virtual-tour arrows, marker CRUD with search and JSON import/export, cubemap vs equirectangular adapters, localStorage persistence; also for a black canvas from a missing CubemapAdapter, marker drift after yaw-to-GPS conversion, and PlanPlugin bounds that do not match the image. Vue 3 + Vite + TypeScript."
+  },
+  {
+   "name": "vue3-map-dashboard",
+   "category": "demos",
+   "path": "demos/vue3-map-dashboard/SKILL.md",
+   "zh": "天地图 + Element Plus 企业级可视化大屏",
+   "tags": [
+    "vue",
+    "javascript",
+    "vite",
+    "element-plus",
+    "dashboard",
+    "tianditu",
+    "visualization",
+    "demo"
+   ],
+   "description": "Use when running, studying or extending a Vue 3 enterprise data-wall demo — Element Plus layout, Tianditu JS API v4 dark basemap, realtime personnel tracking, QWeather integration, pinyin search, XLSX loading from public/data, composable architecture plus cache and leveled logging; also for a blank Tianditu map from a missing tk key, \"T is not defined\" script loading order, and pinyin filtering that breaks on polyphonic names."
+  },
+  {
+   "name": "ai-water-front",
+   "category": "demos",
+   "path": "demos/ai-water-front/SKILL.md",
+   "zh": "OpenLayers + Dify AI 助手的智慧水务前端",
+   "tags": [
+    "vue",
+    "javascript",
+    "vite",
+    "openlayers",
+    "webmapping",
+    "geojson",
+    "geoserver",
+    "dify",
+    "dashboard"
+   ],
+   "description": "Use when building or debugging a Vue 3 + OpenLayers water-utility dashboard wired to a Dify chat assistant — natural-language queries returning GeoJSON highlights, streaming SSE via fetch + ReadableStream, GeoServer REST layer toggling through a Vite dev proxy with Basic auth, resizable panels and localStorage layout; also for CORS/401 on /geoserver/rest and \"no features highlighted\" from a CRS mismatch. ai-water-front demo stack: Vue 3.3 + Vite 4 + ol 8 + axios."
+  },
+  {
+   "name": "openlayers-vue3-demo",
+   "category": "demos",
+   "path": "demos/openlayers-vue3-demo/SKILL.md",
+   "zh": "vue3-openlayers 声明式地图 + GeoServer 图层树",
+   "tags": [
+    "vue",
+    "typescript",
+    "javascript",
+    "vite",
+    "openlayers",
+    "vue3-openlayers",
+    "webmapping",
+    "geoserver",
+    "wms",
+    "demo"
+   ],
+   "description": "Use when building a declarative OpenLayers map in Vue 3 with vue3-openlayers — WMS tile layers, a layer tree loaded from the GeoServer REST API, layer switcher / zoom / scale line / context menu controls, and a Vite dev proxy that injects Basic auth; also for an empty layer tree (401 on /rest/layers.json), blank WMS tiles from a flipped bbox or wrong CRS, and \"Failed to resolve component: ol-map\". Demo pairs Docker GeoServer + PostGIS + Nginx."
+  },
+  {
+   "name": "gdal",
+   "category": "gis",
+   "path": "gis/gdal/SKILL.md",
+   "zh": "GDAL 命令行：栅格/矢量处理事实标准",
+   "tags": [
+    "gdal",
+    "ogr",
+    "cli",
+    "raster",
+    "vector",
+    "conversion",
+    "reprojection",
+    "gis",
+    "geospatial"
+   ],
+   "description": "Use when processing geospatial raster/vector data via GDAL/OGR CLI — ogr2ogr format conversion (Shapefile/GeoPackage/GeoJSON), gdalwarp reprojection, gdal_translate, gdal_calc.py NDVI, COG, mosaicking, DEM contours, gdalinfo -json checks — or diagnosing \"not recognized as a supported file format\"; also covers the 3.11+ unified gdal raster / gdal vector CLI."
+  },
+  {
+   "name": "gdal-api",
+   "category": "gis",
+   "path": "gis/gdal-api/SKILL.md",
+   "zh": "GDAL/OGR 编程 API（C/C++/Python/.NET）",
+   "tags": [
+    "gdal",
+    "api",
+    "python",
+    "cpp",
+    "dotnet",
+    "java",
+    "raster",
+    "vector",
+    "gis",
+    "geospatial"
+   ],
+   "description": "Use when programming against GDAL/OGR in C, C++, Python, Java, or .NET — raster/vector I/O, gdal.UseExceptions, OGRSpatialReference transforms, gdal.Translate / gdal.Warp, VRT/COG, or fixing \"no driver registered\" and UnsatisfiedLinkError; C++ gdal-config, Maven org.gdal:gdal 3.13.0, NuGet MaxRev.Gdal.Core."
+  },
+  {
+   "name": "qgis-process",
+   "category": "gis",
+   "path": "gis/qgis-process/SKILL.md",
+   "zh": "QGIS 命令行批处理",
+   "tags": [
+    "cli",
+    "qgis",
+    "processing",
+    "raster",
+    "automation",
+    "batch",
+    "ci-cd",
+    "json",
+    "workflow",
+    "shell"
+   ],
+   "description": "Use when running QGIS geoprocessing headless via qgis_process — native:buffer / native:reprojectlayer / native:clip, qgis_process list / help --json / run --json, .model3 models and .py scripts, batch CI pipelines, or debugging \"Algorithm ... not found!\"; includes QT_QPA_PLATFORM=offscreen and the qgis/qgis images (stable 4.2, ltr 3.44)."
+  },
+  {
+   "name": "geopipe-agent",
+   "category": "gis",
+   "path": "gis/geopipe-agent/SKILL.md",
+   "zh": "AI 原生 GIS 数据流水线（YAML 驱动）",
+   "tags": [
+    "gis",
+    "agent",
+    "pipeline",
+    "yaml",
+    "qc",
+    "spatial-analysis",
+    "vector",
+    "raster",
+    "geoprocessing",
+    "python"
+   ],
+   "description": "Use when building YAML GIS pipelines with GeoPipeAgent — geopipe-agent validate/run, io.read_vector to vector.buffer to io.write_vector chains, 36 built-in steps (33 analysis + 3 passthrough), qc.geometry_validity/attribute_completeness/topology, native_python|qgis_process|gdal_cli backends, $step.output refs; also for validate not-registered errors, silent when-condition skips, and resolve/knowledge gaps. 0.1.0, source install only (not on PyPI)."
+  },
+  {
+   "name": "proj",
+   "category": "gis",
+   "path": "gis/proj/SKILL.md",
+   "zh": "坐标转换与投影库（CRS/EPSG，GDAL 底层引擎）",
+   "tags": [
+    "proj",
+    "crs",
+    "coordinate-transformation",
+    "reprojection",
+    "epsg",
+    "projinfo",
+    "cs2cs",
+    "geodesy",
+    "wkt",
+    "gis"
+   ],
+   "description": "Use when transforming coordinates or inspecting CRS definitions from the command line — cs2cs, projinfo -s/-t, proj projection math, cct, EPSG lookup, datum shift with grid files, WKT/PROJJSON export, or debugging \"Cannot find proj.db\" and latitude-first axis order. PROJ 9.9.0: the OSGeo engine behind GDAL/QGIS, with the proj.db SQLite database."
+  },
+  {
+   "name": "grass-gis",
+   "category": "gis",
+   "path": "gis/grass-gis/SKILL.md",
+   "zh": "模块化 GIS 栅格/矢量分析套件",
+   "tags": [
+    "gis",
+    "raster",
+    "vector",
+    "python",
+    "cli",
+    "headless",
+    "temporal",
+    "automation",
+    "qgis"
+   ],
+   "description": "Use when doing GIS geoprocessing with GRASS GIS headlessly — grass --exec and --tmp-project for servers and CI, g.region computational region management, r.* raster, v.* vector, r3.* 3D raster and t.* temporal modules, r.import/v.import data import, or Python scripting with grass.script, grass.script.array and grass.tools."
+  },
+  {
+   "name": "pdal",
+   "category": "gis",
+   "path": "gis/pdal/SKILL.md",
+   "zh": "点云数据处理库（LAS/LAZ，点云界 GDAL）",
+   "tags": [
+    "pdal",
+    "point-cloud",
+    "lidar",
+    "las",
+    "laz",
+    "pipeline",
+    "dem",
+    "gis",
+    "geospatial"
+   ],
+   "description": "Use when processing point cloud data (LAS/LAZ/BPF/EPT/COPC) via CLI or Python — pipeline JSON workflows, format conversion, reprojection, cropping, outlier removal, ground classification (SMRF), and DEM generation from LiDAR. PDAL (Point Data Abstraction Library) is the point cloud equivalent of GDAL: pdal info/translate/pipeline commands plus pdal.Pipeline Python bindings."
+  },
+  {
+   "name": "opendronemap",
+   "category": "gis",
+   "path": "gis/opendronemap/SKILL.md",
+   "zh": "无人机影像摄影测量全流程：正射/DSM/点云/3D Tiles",
+   "tags": [
+    "photogrammetry",
+    "drone",
+    "orthophoto",
+    "point-cloud",
+    "dsm",
+    "dtm",
+    "3d-tiles",
+    "webodm",
+    "docker",
+    "gis"
+   ],
+   "description": "Use when turning drone/aerial imagery into orthophotos, DSM/DTM, point clouds or 3D Tiles with OpenDroneMap — odm CLI via docker run --project-path, --dsm --dtm --orthophoto-resolution --pc-quality --3d-tiles, WebODM 4.0.0 compose, /api/token-auth/ and /api/projects/{id}/tasks, pyodm Node('localhost',3000); also for 'odm_orthophoto.tif' outputs and out-of-memory failures."
+  },
+  {
+   "name": "stac-cog-titiler",
+   "category": "gis",
+   "path": "gis/stac-cog-titiler/SKILL.md",
+   "zh": "影像云原生全链路：STAC 编目 + COG 存储 + TiTiler 出图",
+   "tags": [
+    "stac",
+    "cog",
+    "titiler",
+    "raster",
+    "cloud-native",
+    "geotiff",
+    "fastapi",
+    "object-storage",
+    "mosaicjson",
+    "imagery"
+   ],
+   "description": "Use when building cloud-native imagery pipelines with STAC 1.1.0, Cloud Optimized GeoTIFF and TiTiler 2.4.0 — rio cogeo create/validate, pystac-client search, stac-fastapi 7.1.1 with stac-fastapi-pgstac 7.2.1, uvicorn stac_fastapi.pgstac.app:app, titiler.application /cog and /stac tilejson endpoints, MosaicJSON mosaics, or debugging HTTP 416 range errors, blank tiles from band index mismatch and 403 on private object storage."
+  },
+  {
+   "name": "whitebox-tools",
+   "category": "gis",
+   "path": "gis/whitebox-tools/SKILL.md",
+   "zh": "Rust 地形/水文/LiDAR 分析引擎（CLI + Python）",
+   "tags": [
+    "geospatial",
+    "raster",
+    "terrain-analysis",
+    "hydrology",
+    "lidar",
+    "dem",
+    "command-line",
+    "python",
+    "rust",
+    "geoprocessing"
+   ],
+   "description": "Use when doing advanced raster, terrain or LiDAR geoprocessing with WhiteboxTools v2.4.0 — whitebox_tools --run=Slope/FillDepressions/BreachDepressions/FlowAccumulationFullWorkflow/Watershed/ExtractStreams, lidar_* tools for LAS point clouds, or the whitebox (whitebox-python 2.3.6) WhiteboxTools wrapper in Python. Also for 'whitebox_tools: command not found', mismatched Python frontend versions, and missing DEM/flow-accumulation intermediate outputs."
+  },
+  {
+   "name": "postgis",
+   "category": "gis",
+   "path": "gis/postgis/SKILL.md",
+   "zh": "PostgreSQL 空间数据库扩展",
+   "tags": [
+    "postgresql",
+    "database",
+    "sql",
+    "spatial",
+    "geometry",
+    "geography",
+    "raster",
+    "vector",
+    "wkt",
+    "wkb"
+   ],
+   "description": "Use when extending PostgreSQL with PostGIS 3.7.0 — geometry/geography/raster types, GiST and KNN distance-operator indexes, ST_Intersects/ST_Buffer/ST_Transform/ST_AsMVT, shp2pgsql -I and raster2pgsql import, and fixing \"Operation on mixed SRID\", slow spatial joins, and invalid polygons with ST_MakeValid."
+  },
+  {
+   "name": "duckdb-spatial",
+   "category": "gis",
+   "path": "gis/duckdb-spatial/SKILL.md",
+   "zh": "DuckDB 空间扩展：列式库做空间 SQL 与 GeoParquet",
+   "tags": [
+    "duckdb",
+    "sql",
+    "python",
+    "spatial",
+    "geospatial",
+    "extension",
+    "vector",
+    "geoparquet",
+    "analysis",
+    "cli"
+   ],
+   "description": "Use when doing spatial analysis inside a DuckDB database or SQL pipeline — INSTALL spatial / LOAD spatial, ST_Read over Shapefile/GeoPackage/GeoJSON, ST_Point/ST_GeomFromText, ST_Intersects/ST_Contains/ST_Buffer joins, ST_Area_Spheroid, ST_AsMVT tiles, DuckDB-WASM; also for 'Extension spatial is not installed' or spatial function does not exist, GEOMETRY vs WKB_BLOB friction, CRS type modifiers, and exporting query results to GeoParquet. GEOMETRY became a built-in type in DuckDB 1.5."
+  },
+  {
+   "name": "spatialite",
+   "category": "gis",
+   "path": "gis/spatialite/SKILL.md",
+   "zh": "SQLite 空间扩展：单文件空间数据库、RTree 索引",
+   "tags": [
+    "spatialite",
+    "sqlite",
+    "sql",
+    "gis",
+    "spatial",
+    "geospatial",
+    "python",
+    "vector",
+    "gpkg",
+    "command-line"
+   ],
+   "description": "Use when adding spatial SQL to a single-file SQLite database with SpatiaLite — mod_spatialite loading, InitSpatialMetaData, AddGeometryColumn, CreateSpatialIndex/MbrWithin, ST_Transform and GEOS predicates, spatialite_tool or ogr2ogr import of Shapefile, and GPKG fallback; also for 'no such module: mod_spatialite', 'no such function: InitSpatialMetaData', and 'the SPATIALITE_SECURITY environment variable' errors. libspatialite 5.1.0."
+  },
+  {
+   "name": "jts",
+   "category": "gis",
+   "path": "gis/jts/SKILL.md",
+   "zh": "Java Topology Suite 几何引擎",
+   "tags": [
+    "java",
+    "geometry",
+    "topology",
+    "spatial",
+    "de9im",
+    "wkt",
+    "wkb",
+    "geojson",
+    "gis"
+   ],
+   "description": "Use when doing precise 2D computational geometry in Java with org.locationtech.jts:jts-core 1.20.0 — GeometryFactory construction, contains/intersects predicates, overlay via OverlayNGRobust, buffer, STRtree and PreparedGeometry speedups, WKT/WKB/GeoJSON I/O, and fixing TopologyException or unclosed rings."
+  },
+  {
+   "name": "geometry-api-java",
+   "category": "gis",
+   "path": "gis/geometry-api-java/SKILL.md",
+   "zh": "Esri Geometry API for Java",
+   "tags": [
+    "java",
+    "geometry",
+    "esri",
+    "spatial",
+    "wkt",
+    "wkb",
+    "geojson",
+    "geodesic"
+   ],
+   "description": "Use when working with Esri geometry types (Point, Polyline, Polygon, Envelope) in Java — GeometryEngine, com.esri.geometry:esri-geometry-api:2.2.4, WKT/WKB/GeoJSON/Esri JSON I/O, geodesic distance; also when GeometryEngine has no intersects or WKB method and you need OperatorFactoryLocal, or when 2.3.1 coordinates fail to resolve on Maven Central. Esri Geometry API for Java."
+  },
+  {
+   "name": "geometry-api-net",
+   "category": "gis",
+   "path": "gis/geometry-api-net/SKILL.md",
+   "zh": "Esri Geometry API for .NET",
+   "tags": [
+    "dotnet",
+    "geometry",
+    "esri",
+    "spatial",
+    "wkt",
+    "wkb",
+    "geojson",
+    "geodesic",
+    "csharp"
+   ],
+   "description": "Use when working with Esri geometry types (Point, Polyline, Polygon, Envelope) in .NET/C# — GeometryEngine, NuGet OpenGIS.Esri.Geometry.Core 1.0.9, WKT/EWKT, WKB, GeoJSON and Esri JSON I/O, System.Text.Json converters, geodesic distance; also for unclosed polygon rings, Geometry base-class casts after overlay, or the retired Esri/geometry-api-net repo. Esri Geometry API for .NET."
+  },
+  {
+   "name": "shapely",
+   "category": "gis",
+   "path": "gis/shapely/SKILL.md",
+   "zh": "Python 几何对象与运算",
+   "tags": [
+    "python",
+    "geometry",
+    "geos",
+    "wkt",
+    "wkb",
+    "geojson",
+    "spatial",
+    "numpy"
+   ],
+   "description": "Use when doing computational geometry in Python — shapely.intersection/union/buffer/convex_hull/simplify, STRtree queries, from_wkt/to_wkt/to_geojson, make_valid, GEOS-gated ops (coverage_clean, split); also for TopologyException on self-intersecting polygons or OOP vs function buffer quad_segs mismatch. Shapely 2.2.0 binds GEOS."
+  },
+  {
+   "name": "geos",
+   "category": "gis",
+   "path": "gis/geos/SKILL.md",
+   "zh": "C/C++ 几何引擎：PostGIS/QGIS/Shapely 的几何内核",
+   "tags": [
+    "c",
+    "cpp",
+    "geometry",
+    "topology",
+    "overlay",
+    "postgis",
+    "shapely",
+    "gis"
+   ],
+   "description": "Use when working with the GEOS C/C++ geometry engine that powers PostGIS, QGIS, Shapely and GDAL — GEOSGeomFromWKT/GEOSIntersection/GEOSBuffer/GEOSMakeValid C API, geos::geom C++ API, OverlayNG robustness, GEOSPrepare and GEOSSTRtree, or debugging TopologyException and self-intersection."
+  },
+  {
+   "name": "geopandas",
+   "category": "gis",
+   "path": "gis/geopandas/SKILL.md",
+   "zh": "Python 矢量空间数据处理",
+   "tags": [
+    "python",
+    "pandas",
+    "vector",
+    "geometry",
+    "geodataframe",
+    "spatial-analysis",
+    "io",
+    "visualization"
+   ],
+   "description": "Use when doing vector spatial analysis in Python — gpd.read_file/to_file via pyogrio (GPKG, Shapefile, GeoParquet 2.0), sjoin/sjoin_nearest, overlay, clip, dissolve, make_grid, to_crs vs set_crs, gdf.plot choropleth; also for CRSError from a missing PROJ data dir, area/distance computed in degrees, or GeoDataFrame geometry-column conflicts. GeoPandas 1.2.0 extends pandas DataFrames with geometry columns."
+  },
+  {
+   "name": "geoserver",
+   "category": "gis",
+   "path": "gis/geoserver/SKILL.md",
+   "zh": "开源地图服务器（WMS/WFS/WMTS/WCS）",
+   "tags": [
+    "java",
+    "server",
+    "wms",
+    "wfs",
+    "wmts",
+    "wcs",
+    "wps",
+    "ogc",
+    "map",
+    "web"
+   ],
+   "description": "Use when deploying GeoServer 3.0.x to publish WMS/WFS/WMTS/WCS/MVT, or configuring SLD/CSS styles, RBAC security, and GeoWebCache seeding. Covers geoserver-3.0.2-bin.zip, docker.osgeo.org/geoserver:3.0.2 on Java 17/21, /rest/about/version.json, blank GetMap from wrong native bounds, and Shapefile charset mojibake."
+  },
+  {
+   "name": "geoserver-rest-api",
+   "category": "gis",
+   "path": "gis/geoserver-rest-api/SKILL.md",
+   "zh": "GeoServer REST API 自动化管理",
+   "tags": [
+    "rest",
+    "api",
+    "http",
+    "server",
+    "wms",
+    "wfs",
+    "automation",
+    "curl",
+    "geoserver",
+    "json"
+   ],
+   "description": "Use when automating GeoServer 3.0.2 over REST — POST /rest/workspaces, datastores, featuretypes, PUT Shapefile ZIP to file.shp, GeoTIFF to coveragestores, upload SLD as application/vnd.ogc.sld+xml, ?recurse=true deletes. curl -u admin:geoserver, single-key JSON like {\"workspace\":{...}}, 401 on POST but 200 on GET, GWC cache masking style changes."
+  },
+  {
+   "name": "geoserver-cloud",
+   "category": "gis",
+   "path": "gis/geoserver-cloud/SKILL.md",
+   "zh": "GeoServer 云原生微服务架构",
+   "tags": [
+    "java",
+    "server",
+    "wms",
+    "wfs",
+    "wmts",
+    "cloud",
+    "kubernetes",
+    "docker",
+    "microservices",
+    "spring-cloud"
+   ],
+   "description": "Use when deploying GeoServer Cloud 3.0.2.1 on Docker Compose or Kubernetes — gateway serving WMS/WFS/WCS/WPS/GWC microservices under /geoserver/cloud, PgConfig vs datadir backends, RabbitMQ config-bus sync, Helm chart geoservercloud 3.0.3, and diagnosing 502s via actuator/health and Consul registration."
+  },
+  {
+   "name": "mapserver",
+   "category": "gis",
+   "path": "gis/mapserver/SKILL.md",
+   "zh": "C 语言 OGC 地图服务引擎（mapfile 驱动）",
+   "tags": [
+    "c",
+    "server",
+    "wms",
+    "wfs",
+    "wcs",
+    "ogc",
+    "mapfile",
+    "cgi",
+    "web"
+   ],
+   "description": "Use when publishing WMS/WFS/WCS/OGC API Features from a MapServer 8.6.6 .map mapfile — MAP/LAYER/CLASS/STYLE objects, STATUS/PROJECTION/EXTENT errors, WEB.METADATA wms_enable_request and wfs_enable_request, SLD binding, FastCGI plus MS_MAP_PATTERN hardening, and blank GetMap / \"No query information to decode\" symptoms."
+  },
+  {
+   "name": "qgis-server",
+   "category": "gis",
+   "path": "gis/qgis-server/SKILL.md",
+   "zh": "QGIS 项目直发 OGC 服务的服务端组件",
+   "tags": [
+    "qgis",
+    "server",
+    "wms",
+    "wfs",
+    "wmts",
+    "ogc",
+    "fcgi",
+    "map",
+    "web"
+   ],
+   "description": "Use when publishing QGIS projects (.qgs/.qgz) as OGC web services — WMS GetMap/GetPrint, WFS and WFS-T, WMTS, OGC API Features via qgis_mapserv.fcgi with Apache mod_fcgid, Nginx, or Docker, plus QGIS_SERVER_* tuning (MAX_THREADS, PARALLEL_RENDERING, LOG_STDERR); covers \"Service unknown or unsupported\" and MAP/GetCapabilities checks. QGIS 4.2.3 and LTR 3.44.15."
+  },
+  {
+   "name": "pyqgis",
+   "category": "gis",
+   "path": "gis/pyqgis/SKILL.md",
+   "zh": "QGIS Python 二次开发",
+   "tags": [
+    "python",
+    "qgis",
+    "gis",
+    "processing",
+    "vector",
+    "raster",
+    "rendering",
+    "plugin"
+   ],
+   "description": "Use when scripting QGIS with Python — QgsApplication standalone init, QgsVectorLayer / QgsRasterLayer loading, processing.run after Processing.initialize(), QgsGeometry / QgsExpression, QgsMapSettings rendering and QgsLayoutExporter PDF/PNG export, qgis._3d, or debugging \"import qgis.core\" failures. PyQGIS for QGIS 4.2.3 and LTR 3.44.15 (use the interpreter bundled with QGIS, not system Python)."
+  },
+  {
+   "name": "cesiumjs",
+   "category": "gis",
+   "path": "gis/cesiumjs/SKILL.md",
+   "zh": "高性能 3D 地球可视化",
+   "tags": [
+    "javascript",
+    "webgl",
+    "3d",
+    "3d-tiles",
+    "gltf",
+    "earth",
+    "map",
+    "web",
+    "visualization"
+   ],
+   "description": "Use when building browser-based 3D globes, 3D Tiles, CZML/time-dynamic data, or glTF models with npm cesium 1.147.0 — Viewer, Cesium3DTileset, Ion token (Cesium.Ion.defaultAccessToken), CESIUM_BASE_URL for Workers/Assets/Widgets, GCJ-02 tile offset, or debugging a black screen after a Vite/Webpack build."
+  },
+  {
+   "name": "openlayers",
+   "category": "gis",
+   "path": "gis/openlayers/SKILL.md",
+   "zh": "高性能 Web 2D 地图库",
+   "tags": [
+    "javascript",
+    "web",
+    "2d",
+    "map",
+    "wms",
+    "wmts",
+    "vector-tiles",
+    "geojson",
+    "drawing"
+   ],
+   "description": "Use when adding interactive 2D maps to web apps with npm ol 10.11.0 — Map/View, fromLonLat to EPSG:3857, WMS/WMTS/XYZ sources, MVT with featureClass, Draw/Modify/Snap interactions, or debugging blank layers (missing setStyle), offset centers and ol/... module-not-found errors."
+  },
+  {
+   "name": "leaflet",
+   "category": "gis",
+   "path": "gis/leaflet/SKILL.md",
+   "zh": "轻量级移动端 Web 2D 地图库",
+   "tags": [
+    "javascript",
+    "web",
+    "2d",
+    "map",
+    "geojson",
+    "tile-layer",
+    "markers",
+    "plugins",
+    "vue",
+    "react"
+   ],
+   "description": "Use when adding lightweight 2D tile maps to web pages with leaflet 1.9.4 — L.map/L.tileLayer, markers, popups, GeoJSON overlays, layer control, [lat, lng] ordering, or debugging blank maps, broken default marker icons after bundling, and sizing fixed by invalidateSize()."
+  },
+  {
+   "name": "mapbox-gl-js",
+   "category": "gis",
+   "path": "gis/mapbox-gl-js/SKILL.md",
+   "zh": "WebGL 矢量瓦片地图库（需 access token）",
+   "tags": [
+    "javascript",
+    "web",
+    "map",
+    "vector-tiles",
+    "webgl",
+    "3d-terrain",
+    "data-driven-styling",
+    "style-spec",
+    "access-token"
+   ],
+   "description": "Use when building vector web maps with mapbox-gl 3.34.2 — WebGL rendering, Style Spec layers, data-driven expressions, setTerrain raster-dem, fill-extrusion, or debugging 401 'A valid Mapbox access token is required', 'Style is not done loading', and pk./sk. token handling. Note: v2+ is proprietary under Mapbox TOS and requires a token; MapLibre GL JS is the open-source fork."
+  },
+  {
+   "name": "maplibre-gl-js",
+   "category": "gis",
+   "path": "gis/maplibre-gl-js/SKILL.md",
+   "zh": "开源矢量瓦片 WebGL 地图（Mapbox GL JS 的 BSD 分支，免 token）",
+   "tags": [
+    "javascript",
+    "web",
+    "map",
+    "vector-tiles",
+    "webgl",
+    "style-spec",
+    "expressions",
+    "pmtiles",
+    "terrain",
+    "open-source"
+   ],
+   "description": "Use when building open-source vector web maps with maplibre-gl 6.17.0 — Map/addSource/addLayer, Style Spec v25 layers, data-driven expressions, raster-dem terrain with setTerrain, setSky, setMissingStyleImageResolver, addProtocol for PMTiles, or debugging v6 ESM-only import errors, 'WebGL2 is required', blank maps after setStyle and style-spec expression warnings. MapLibre GL JS is the BSD-3-Clause fork of Mapbox GL JS and needs no access token."
+  },
+  {
+   "name": "maplibre-native",
+   "category": "gis",
+   "path": "gis/maplibre-native/SKILL.md",
+   "zh": "C++ 跨平台原生矢量渲染引擎（Android/iOS/桌面/Node）",
+   "tags": [
+    "cpp",
+    "android",
+    "ios",
+    "macos",
+    "linux",
+    "nodejs",
+    "vector-tiles",
+    "opengl",
+    "metal",
+    "offline"
+   ],
+   "description": "Use when embedding GPU-accelerated vector maps natively in Android, iOS, macOS, Linux, Windows or Node.js with MapLibre Native (C++ core, BSD-2-Clause) — org.maplibre.gl:android-sdk MapView/MapLibre.getInstance/getMapAsync, CocoaPods MapLibre MLNMapView, @maplibre/maplibre-gl-native mbgl.Map render, offline caching, Bazel/CMake builds, or debugging green map screens, missing submodules and NDK build failures."
+  },
+  {
+   "name": "deck-gl",
+   "category": "gis",
+   "path": "gis/deck-gl/SKILL.md",
+   "zh": "GPU 大规模地理数据可视化框架",
+   "tags": [
+    "javascript",
+    "web",
+    "webgl",
+    "webgpu",
+    "data-visualization",
+    "geospatial",
+    "map-layers",
+    "aggregation",
+    "maplibre",
+    "mapbox"
+   ],
+   "description": "Use when visualizing large geospatial datasets in the browser with deck.gl 9.4.1 — ScatterplotLayer/GeoJsonLayer, HexagonLayer/ScreenGridLayer aggregation, MVTLayer/TileLayer, @deck.gl/mapbox MapboxOverlay over MapLibre, or debugging blank canvases, stale data props and mismatched @deck.gl/* subpackage versions."
+  },
+  {
+   "name": "kepler-gl",
+   "category": "gis",
+   "path": "gis/kepler-gl/SKILL.md",
+   "zh": "React/Redux 地理数据可视化应用与组件库",
+   "tags": [
+    "javascript",
+    "react",
+    "redux",
+    "webgl",
+    "geospatial",
+    "data-visualization",
+    "map-layers",
+    "jupyter",
+    "python",
+    "maplibre"
+   ],
+   "description": "Use when building React/Redux web apps or Jupyter notebooks for large-scale geospatial visual exploration with Kepler.gl 3.3.0-alpha.20 — @kepler.gl/components KeplerGl, @kepler.gl/actions addDataToMap, @kepler.gl/processors processGeojson/processCsvData, and the Python keplergl widget. Also for fixing blank maps from a missing reducer or wrong getState (react-redux 'Could not find ... in the context of Connect(...)'), Mapbox token basemap errors, and oversized addDataToMap payloads."
+  },
+  {
+   "name": "nettopologysuite",
+   "category": "gis",
+   "path": "gis/nettopologysuite/SKILL.md",
+   "zh": "JTS 的 .NET 移植",
+   "tags": [
+    "dotnet",
+    "csharp",
+    "geometry",
+    "spatial",
+    "wkt",
+    "wkb",
+    "geojson",
+    "ef-core",
+    "npgsql"
+   ],
+   "description": "Use when doing 2D computational geometry in .NET with NuGet NetTopologySuite 2.6.0 — GeometryFactory with SRID, Contains/Intersects predicates, Intersection/Union/Buffer overlays, STRtree, GeometryFixer, WKT/WKB/GeoJSON I/O, Shapefile via IO.Esri, and EF Core spatial queries on SQL Server/Npgsql."
+  },
+  {
+   "name": "sharpmap",
+   "category": "gis",
+   "path": "gis/sharpmap/SKILL.md",
+   "zh": ".NET WinForms/Web 地图渲染库",
+   "tags": [
+    "dotnet",
+    "csharp",
+    "2d",
+    "map",
+    "rendering",
+    "wms",
+    "shapefile",
+    "postgis",
+    "winforms"
+   ],
+   "description": "Use when rendering 2D maps in legacy .NET Framework 4.7.2 WinForms or ASP.NET WebForms apps with SharpMap 1.2.0 — Map.GetMap() to PNG, ShapeFile/PostGIS providers, VectorLayer with CustomTheme, TileAsyncLayer via BruTile, ProjNet4GeoAPI transforms, or debugging blank output and GDI+ handle leaks. New projects should use Mapsui."
+  },
+  {
+   "name": "mapsui",
+   "category": "gis",
+   "path": "gis/mapsui/SKILL.md",
+   "zh": ".NET 跨平台地图控件",
+   "tags": [
+    "dotnet",
+    "csharp",
+    "map",
+    "wpf",
+    "maui",
+    "avalonia",
+    "blazor",
+    "skia",
+    "wms",
+    "tiles"
+   ],
+   "description": "Use when embedding interactive 2D maps in .NET desktop (WPF/WinUI/WinForms) or mobile (MAUI/Avalonia/Blazor) apps with Mapsui 5.1.0 (net8.0/net9.0) — Mapsui.Wpf/Mapsui.Maui packages, Map and Layers, OpenStreetMap.CreateTileLayer, Shapefile/GeoJSON via Mapsui.Nts, SphericalMercator.FromLonLat, or fixing a blank MapControl."
+  },
+  {
+   "name": "projnet4geoapi",
+   "category": "gis",
+   "path": "gis/projnet4geoapi/SKILL.md",
+   "zh": ".NET 坐标参考系与投影引擎（NuGet ProjNet 2.x）",
+   "tags": [
+    "dotnet",
+    "csharp",
+    "coordinate-systems",
+    "projection",
+    "epsg",
+    "wkt",
+    "geospatial",
+    "netstandard",
+    "sharpmap"
+   ],
+   "description": "Use when transforming coordinates or reading CRS definitions in .NET with ProjNet 2.1.0 (NuGet ProjNet, repo ProjNet4GeoAPI) — CoordinateSystemFactory.CreateFromWkt, CoordinateTransformationFactory.CreateFromCoordinateSystems, MathTransform.Transform, CoordinateSystemServices SRID registration. Also for 'no suitable transformation' / null from GetCoordinateSystem, EPSG codes beyond 4326 and 3857 returning null, and SharpMap projects needing the legacy ProjNet4GeoAPI 1.4.1 GeoAPI build."
+  },
+  {
+   "name": "brutile",
+   "category": "gis",
+   "path": "gis/brutile/SKILL.md",
+   "zh": ".NET 瓦片访问库（HTTP 瓦片源 + MBTiles 离线）",
+   "tags": [
+    "dotnet",
+    "csharp",
+    "tiles",
+    "tms",
+    "wmts",
+    "mbtiles",
+    "openstreetmap",
+    "webmapping",
+    "http"
+   ],
+   "description": "Use when fetching or enumerating map tiles in .NET with BruTile 6.0.0 — HttpTileSource over HttpClient, KnownTileSources.Create, ITileSchema.GetTileInfos for a viewport and resolution, MbTilesTileSource for offline MBTiles, or wiring tiles into Mapsui/SharpMap. Also for missing 'BruTile.Desktop' packages, CS0246 on KnownTileSources, MBTiles SQLite native load failures, and 404s from inverted TMS/OSM y-axis."
+  },
+  {
+   "name": "opengis-daf",
+   "category": "gis",
+   "path": "gis/opengis-daf/SKILL.md",
+   "zh": "方案驱动 GIS 分析与质检框架（.NET 10 / C# 14）",
+   "tags": [
+    "gis",
+    "csharp",
+    "dotnet",
+    "spatial-analysis",
+    "data-quality",
+    "geojson",
+    "shapefile",
+    "postgis",
+    "vector",
+    "pipeline"
+   ],
+   "description": "Use when building JSON-plan GIS analysis or QC pipelines with OpenGisDAF (.NET 10 / C# 14) — daf validate/run, operators buffer/clip/intersect_check/containment_check/coordinate_transform, DAG upstream bindings, GeoJSON/Shapefile/PostGIS sinks, qcMode QC reports, AssemblyLoadContext plugins; also for \"zero tests ran\" exit code 5, missing --recurse-submodules GDAL build errors, or PostGIS Layer already exists. Plan-driven ETL."
+  },
+  {
+   "name": "geolibre",
+   "category": "gis",
+   "path": "gis/geolibre/SKILL.md",
+   "zh": "云原生 GIS 应用：浏览器/桌面/Notebook/MCP 四种形态",
+   "tags": [
+    "geolibre",
+    "gis",
+    "python",
+    "jupyter",
+    "mcp",
+    "duckdb",
+    "docker",
+    "webgis",
+    "tauri",
+    "geospatial"
+   ],
+   "description": "Use when scripting or self-hosting the GeoLibre GIS app — geolibre Python anywidget (Map/add_geojson/add_cog/save_project), geolibre-mcp stdio server for AI agents, ghcr.io/opengeos/geolibre Docker image, DuckDB-WASM SQL workspace, ?data= and ?url= deep links; also for a blank window on Linux WebKitGTK, sidecar path not allowed from GEOLIBRE_CONVERSION_ROOTS, and Jupyter relay not connected. GeoLibre 3.7.0."
+  },
+  {
+   "name": "geonode",
+   "category": "gis",
+   "path": "gis/geonode/SKILL.md",
+   "zh": "地理空间 CMS：Django + GeoServer + PostGIS 数据门户",
+   "tags": [
+    "geonode",
+    "gis",
+    "django",
+    "python",
+    "docker",
+    "postgis",
+    "geoserver",
+    "rest-api",
+    "metadata",
+    "webgis"
+   ],
+   "description": "Use when deploying or automating GeoNode 5.1.1 — docker compose with create-envfile.py, geonode/geonode:5.1.1 image, django4geonode logs, /api/v2/resources and /api/v2/uploads/upload (action=upload|replace|upsert|create), OGC WMS/WFS links from resource.links[], geonode-project customization; also for 502 after compose up, 'GeoNode has no attribute' after upgrade, and upload 401/403 with Basic vs Bearer auth."
+  },
+  {
+   "name": "opengis-all",
+   "category": "gis",
+   "path": "gis/opengis-all/SKILL.md",
+   "zh": "一站式 GIS 全流程索引",
+   "tags": [
+    "gis",
+    "entrypoint",
+    "workflow",
+    "fullstack",
+    "gdal",
+    "qgis",
+    "geoserver",
+    "pyqgis",
+    "tutorial"
+   ],
+   "description": "Use when navigating end-to-end GIS workflows — GDAL CLI/API (ogr2ogr, gdalwarp, gdal_calc.py), qgis_process and PyQGIS analysis, GeoServer REST publishing, and OpenLayers/CesiumJS visualization. One-stop index covering the complete open-source GIS data pipeline."
+  },
+  {
+   "name": "geotools",
+   "category": "gis",
+   "path": "gis/geotools/SKILL.md",
+   "zh": "Java GIS 工具集",
+   "tags": [
+    "java",
+    "gis",
+    "ogc",
+    "wms",
+    "wfs",
+    "vector",
+    "raster",
+    "crs",
+    "rendering",
+    "jts"
+   ],
+   "description": "Use when building Java GIS apps on GeoTools 35.2 (JDK 17) — org.geotools:gt-main / gt-shapefile / gt-geopkg / gt-epsg-hsql from repo.osgeo.org (not Maven Central), CQL/ECQL filters, CRS.decode plus JTS.transform reprojection, StreamingRenderer PNG output, and disposing DataStore/SimpleFeatureIterator."
+  },
+  {
+   "name": "opengis-utils-for-java",
+   "category": "gis",
+   "path": "gis/opengis-utils-for-java/SKILL.md",
+   "zh": "OpenGIS Java 实用工具集",
+   "tags": [
+    "java",
+    "gis",
+    "geotools",
+    "jts",
+    "gdal",
+    "geometry",
+    "vector",
+    "crs",
+    "cgcs2000"
+   ],
+   "description": "Use when needing common GIS utilities in Java — OguLayerUtil layer read/write, GeometryUtil 60+ ops, CrsUtil CGCS2000 (EPSG:4490, 4502-4554), Shapefile/GeoJSON/FileGDB/PostGIS/land TXT I/O, topology validation; also for GDAL UnsatisfiedLinkError on gdal_jni, missing osgeo repo on GeoTools, or resolving com.znlgis.ogu4j:ogu4j:1.0.0 that is not on Maven Central. OGU4J."
+  },
+  {
+   "name": "opengis-utils-for-net",
+   "category": "gis",
+   "path": "gis/opengis-utils-for-net/SKILL.md",
+   "zh": "OpenGIS .NET 实用工具集",
+   "tags": [
+    "dotnet",
+    "csharp",
+    "gdal",
+    "ogr",
+    "geometry",
+    "vector",
+    "crs",
+    "cgcs2000"
+   ],
+   "description": "Use when needing common GIS utilities in .NET/C# — OguLayerUtil ReadLayer/WriteLayer/ConvertFormat, GeometryUtil 50+ ops, CrsUtil CGCS2000 transforms, Shapefile/GeoJSON/FileGDB/GeoPackage/KML/PostGIS I/O; also for Unable to load DLL gdal / DllNotFoundException, GBK shapefile mojibake, or ArgumentException from Geojson2Wkt on a whole FeatureCollection. OpenGIS.Utils 1.1.2."
+  },
+  {
+   "name": "ke3036-keyes-pico",
+   "category": "iot",
+   "path": "iot/ke3036-keyes-pico/SKILL.md",
+   "zh": "Keyes Raspberry Pi Pico 学习套件",
+   "tags": [
+    "micropython",
+    "rp2040",
+    "sensor",
+    "iot",
+    "pico"
+   ],
+   "description": "Use when programming the Keyes Raspberry Pi Pico (RP2040) learning kit with MicroPython — GPIO LED/button control, I2C/SPI/UART sensor integration, servo/motor/relay driving, Wi-Fi MQTT, 0.96 inch OLED display, ultrasonic ranging. KE3036 Keyes Pico: 42-in-1 sensor STEM learning kit for RP2040."
+  },
+  {
+   "name": "node-red",
+   "category": "iot",
+   "path": "iot/node-red/SKILL.md",
+   "zh": "低代码物联网数据流编排（MQTT/HTTP）",
+   "tags": [
+    "node-red",
+    "iot",
+    "low-code",
+    "mqtt",
+    "flow-programming",
+    "javascript",
+    "dashboard",
+    "automation",
+    "http-api"
+   ],
+   "description": "Use when building IoT data flows and API integration with Node-RED low-code programming — inject/debug/function/change/switch nodes, the msg.payload message model, MQTT in/out broker configuration and pub/sub, HTTP in/out REST endpoints, context storage, subflows, node-red-dashboard panels, and settings.js configuration."
+  },
+  {
+   "name": "home-assistant",
+   "category": "iot",
+   "path": "iot/home-assistant/SKILL.md",
+   "zh": "本地优先家居自动化平台（YAML 自动化 + REST/WebSocket）",
+   "tags": [
+    "home-assistant",
+    "iot",
+    "automation",
+    "smart-home",
+    "yaml",
+    "rest-api",
+    "websocket",
+    "docker",
+    "python",
+    "mqtt"
+   ],
+   "description": "Use when automating a smart home with Home Assistant 2026.11 — configuration.yaml and automations.yaml, triggers/conditions/actions YAML, REST API /api/states and /api/services, WebSocket subscribe_events, long-lived access tokens, Docker container installs; also for 'Configuration invalid' after a YAML edit, 401 from the API, template errors, and entities stuck 'unavailable'. Open-source home automation that runs locally."
+  },
+  {
+   "name": "esphome",
+   "category": "iot",
+   "path": "iot/esphome/SKILL.md",
+   "zh": "YAML 生成 ESP32/ESP8266 固件，OTA 与原生 API",
+   "tags": [
+    "esphome",
+    "iot",
+    "esp32",
+    "esp8266",
+    "yaml",
+    "firmware",
+    "home-assistant",
+    "ota",
+    "mqtt",
+    "microcontrollers"
+   ],
+   "description": "Use when flashing or automating ESP32/ESP8266 firmware with ESPHome 2026.10 — YAML configuration with esphome/esp32/api/ota/wifi blocks, esphome run/compile/logs/upload CLI, OTA updates, native API encryption, substitutions and packages; also for 'Component not found', OTA upload failures, boot loops after flashing, and missing sensor entities in Home Assistant. YAML-driven ESP firmware framework."
+  },
+  {
+   "name": "go",
+   "category": "others",
+   "path": "others/go/SKILL.md",
+   "zh": "Go 语言核心语法与工程实践",
+   "tags": [
+    "go",
+    "golang",
+    "backend",
+    "concurrency",
+    "cloud-native",
+    "compiled",
+    "static-typed",
+    "server",
+    "cli"
+   ],
+   "description": "Use when writing or debugging Go (go1.27.4) — goroutines/channels and context cancellation, net/http and ServeMux patterns, database/sql with MySQL/Postgres drivers, generics, go mod tidy / go work, table-driven tests and -race. Also for \"all goroutines are asleep - deadlock!\", data races on map writes, \"missing go.sum entry\", and slice aliasing surprises."
+  },
+  {
+   "name": "robotgo",
+   "category": "others",
+   "path": "others/robotgo/SKILL.md",
+   "zh": "Go 跨平台桌面自动化（RPA）库",
+   "tags": [
+    "go",
+    "golang",
+    "rpa",
+    "automation",
+    "desktop",
+    "screen-capture",
+    "mouse",
+    "keyboard",
+    "clipboard",
+    "gui"
+   ],
+   "description": "Use when automating desktop GUI in Go — robotgo.Move/Click/KeyTap, CaptureImg vs CaptureScreen, bitmap.Find template matching, gohook global hotkeys, gcv OpenCV matching, clipboard and window control. RobotGo v1.3.7: cross-platform Go desktop automation for macOS/Windows/Linux. Also for black screenshots or silently ignored input on macOS (missing accessibility/screen-recording grants), \"png.h not found\", clipboard errors without xsel/xclip, and Wayland needing -tags wayland/libei."
+  },
+  {
+   "name": "robotgo-flow",
+   "category": "others",
+   "path": "others/robotgo-flow/SKILL.md",
+   "zh": "基于 robotgo 的 YAML 驱动 Windows RPA 框架",
+   "tags": [
+    "go",
+    "golang",
+    "rpa",
+    "automation",
+    "desktop",
+    "windows",
+    "yaml",
+    "image-matching",
+    "workflow",
+    "wpf"
+   ],
+   "description": "Use when building YAML-driven Windows desktop RPA in Go — robotgo-flow run/record/capture/serve CLI, image template matching under a window then full-screen fallback, $input variable injection, on_error abort/skip/retry, human-like mouse and typing. Also for templates that never match, \"MinGW-w64 GCC\" / \"Go not found\" build failures, slow first compile, and resuming a workflow with run --from N."
+  },
+  {
+   "name": "billionmail",
+   "category": "others",
+   "path": "others/billionmail/SKILL.md",
+   "zh": "自托管邮件营销与事务邮件平台",
+   "tags": [
+    "email",
+    "smtp",
+    "self-hosted",
+    "newsletter",
+    "marketing",
+    "postfix",
+    "docker",
+    "devops"
+   ],
+   "description": "Use when self-hosting bulk email or transactional mail — Postfix + Dovecot, newsletter campaigns with rate limiting, DKIM/MX/PTR setup, bounce and unsubscribe handling, delivery analytics, webmail. BillionMail 4.9: docker compose / install.sh deployed mail platform by the aaPanel team. Also for Gmail spam placement, \"port 25 blocked\" by cloud vendors, SPF/DKIM/DMARC failures scored by mail-tester, and invalid unsubscribe links."
+  },
+  {
+   "name": "ruoyi-cloud",
+   "category": "others",
+   "path": "others/ruoyi-cloud/SKILL.md",
+   "zh": "若依微服务版 Java 后台脚手架",
+   "tags": [
+    "java",
+    "spring-cloud",
+    "microservices",
+    "rbac",
+    "nacos",
+    "sentinel",
+    "seata",
+    "vue"
+   ],
+   "description": "Use when scaffolding a Java Spring Cloud microservice backend — Nacos discovery and config, Spring Cloud Gateway auth filter, Sentinel rate limiting, Seata distributed transactions, RBAC menus, code generator for CRUD plus Vue pages. RuoYi-Cloud v3.6.8 (master poms: Spring Boot 4.1.0, Spring Cloud 2025.1.2, Nacos 3.x, JDK 17). Also for services not registering in Nacos, 401 loops from token TTL drift, Seata rollback not firing on tx-service-group mismatch, and RuoYi UI vs Vue3 repo confusion."
+  },
+  {
+   "name": "acme-sh",
+   "category": "others",
+   "path": "others/acme-sh/SKILL.md",
+   "zh": "纯 Shell 的 ACME 客户端，自动签发/续期 SSL 证书",
+   "tags": [
+    "ssl",
+    "tls",
+    "acme",
+    "lets-encrypt",
+    "shell",
+    "certificate",
+    "devops",
+    "automation"
+   ],
+   "description": "Use when automating SSL/TLS certificate issuance and renewal from Let's Encrypt, ZeroSSL or BuyPass — wildcard certs via DNS-01 for 150+ providers, HTTP-01 webroot, --install-cert with reloadcmd, cron auto-renewal. acme.sh: pure POSIX shell ACME client, zero dependencies. Also for \"Verify error: Invalid response\", \"Create new order error\" rate limits, ZeroSSL EAB registration failures, and cron that never renews."
+  },
+  {
+   "name": "chags",
+   "category": "others",
+   "path": "others/chags/SKILL.md",
+   "zh": "中国历史典故儿童游戏合集（Vue3 + Phaser，中英双语）",
+   "tags": [
+    "vue",
+    "typescript",
+    "phaser",
+    "game",
+    "education",
+    "i18n",
+    "vite",
+    "pnpm"
+   ],
+   "description": "Use when building or extending CHAGS (Chinese Historical Anecdotes Game Series): each Chinese historical anecdote is one small kids game built with Phaser 4.2 inside a Vue 3.5 + Pinia shell (TypeScript 5.9.3, Vite 8, pnpm workspace, zh/en bilingual). Covers the GameModule/GameContext contract, gameplay template library, JSON + zod content model, IndexedDB saves with spaced-review scheduling, Vitest/Playwright quality gates, and Tauri/Capacitor packaging."
+  },
+  {
+   "name": "docker-compose",
+   "category": "others",
+   "path": "others/docker-compose/SKILL.md",
+   "zh": "声明式多容器 Docker 编排（compose.yaml）",
+   "tags": [
+    "docker",
+    "docker-compose",
+    "containers",
+    "orchestration",
+    "yaml",
+    "devops",
+    "deployment",
+    "healthcheck",
+    "profiles"
+   ],
+   "description": "Use when orchestrating multi-container Docker apps from one compose.yaml — services/networks/volumes, build vs image, ports and bind mounts, env_file and ${VAR} interpolation, depends_on with healthcheck conditions, profiles, deploy.resources limits. Docker Compose v5.7.1 CLI (docker compose up/down/ps/logs/watch). Also for \"docker: 'compose' is not a docker command\", \"port is already allocated\", containers starting before the DB is ready, and data lost after \"down -v\"."
+  },
+  {
+   "name": "bamboobuddy",
+   "category": "others",
+   "path": "others/bamboobuddy/SKILL.md",
+   "zh": "儿童日常养成游戏（pnpm workspace + Vue3 + Phaser）",
+   "tags": [
+    "vue",
+    "typescript",
+    "phaser",
+    "game",
+    "education",
+    "pnpm",
+    "vite",
+    "pwa"
+   ],
+   "description": "Use when building or extending BambooBuddy (A Panda's Day) — a pnpm-workspace kids habit game: Vue 3.5 shell plus Phaser 4.2 game packages, the GameModule/GameContext contract, task JSON validated by zod, 8 gameplay templates across 10 daily tasks, IndexedDB saves with four growth stages, and Vitest/Playwright gates. Also for pnpm verify stage failures, TypeScript 7 breaking vue-tsc, Phaser leaking into the first-screen chunk, and Tauri/Capacitor packaging errors."
+  },
+  {
+   "name": "ffmpeg",
+   "category": "others",
+   "path": "others/ffmpeg/SKILL.md",
+   "zh": "音视频转码、切片与帧提取（RTSP/HLS/抽帧）",
+   "tags": [
+    "ffmpeg",
+    "video",
+    "transcode",
+    "hls",
+    "rtsp",
+    "gis",
+    "cli"
+   ],
+   "description": "Use when converting, cutting, stitching or streaming video/audio from the command line — ffmpeg -i / -ss / -t, fps and scale filters, CRF and preset for H.264/H.265, -hwaccel decoding, hls muxer with hls_time and hls_segment_filename, RTSP/UDP ingestion, frame extraction for textures. FFmpeg 9.0.2. Also for \"moov atom not found\", non-monotonic DTS warnings, colour shifts from missing -pix_fmt/-color_range, and ffprobe checks before batch jobs."
+  },
+  {
+   "name": "mathmindforge",
+   "category": "others",
+   "path": "others/mathmindforge/SKILL.md",
+   "zh": "数思工坊：数学思维闯关游戏（Vue3 + Phaser，20 关 6 模板）",
+   "tags": [
+    "vue",
+    "typescript",
+    "phaser",
+    "game",
+    "education",
+    "pnpm",
+    "vite",
+    "vitest",
+    "zod"
+   ],
+   "description": "Use when building or extending Math Mind Forge (MathMindForge), a pnpm-workspace math-thinking quest game: Vue 3.5 shell plus trimmed Phaser 4.2 canvas, the LevelModule/LevelRuntime action-dispatch contract, six templates over 20 levels, zod content split into static summary plus lazy level detail, the answerComplete auto-judge contract, IndexedDB saves with evidence and badges, and Vitest/Playwright gates. Also for pnpm verify failures and Phaser leaking into the first-screen chunk."
+  }
+ ]
+}

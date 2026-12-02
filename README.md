@@ -12,13 +12,13 @@
 
 > **对于 AI 编程助手（Claude Code、Cursor、Cline、GitHub Copilot、Codex、Gemini CLI、OpenCode、DeepSeek Harness 等）：**
 >
-> 本仓库的主入口是根目录下的 **[`SKILL.md`](./SKILL.md)**。该文件包含完整的技能索引、标签搜索系统和按需加载指南，是 AI 工具理解和使用本仓库的**第一站**。
+> **不要一次性加载整个仓库。** 120 个 `SKILL.md` 合计约 139 万字符（≈50 万 tokens），任何上下文都装不下。按三步按需加载：
 >
-> - 加载 **根 `SKILL.md`** → 获取全局索引、标签导航和加载策略
-> - 加载 **分类 `*/SKILL.md`**（如 `gis/SKILL.md`）→ 获取某个领域的技能概要
-> - 加载 **项目 `*/<project>/SKILL.md`** → 获取单个工具的深度知识
+> 1. **先检索**：`python scripts/find-skill.py "用户需求关键词"` → 最多 5 条命中（技能路径 + 一句话 + 标签），输出约 1K 字符。
+> 2. **只读命中的 1 个** `<category>/<skill>/SKILL.md`（单文件 ≤14000 字符 / 500 行）。
+> 3. **要完整参数或长示例**时，再按该技能文末链接读 `reference/*.md`，一次读一节。
 >
-> 按需加载即可：支持 `@文件` 语法的工具用 `@SKILL.md` / `@gis/gdal/SKILL.md`；CLI Agent 直接给出路径让它自行 read；支持技能目录的宿主可把 `<category>/<skill>/` 注册为技能。避免全量注入导致上下文膨胀。
+> 已知分类时可直接打开分类索引 `<category>/SKILL.md`（≤4000 字符）；根 [`SKILL.md`](./SKILL.md)（≤6000 字符）只做路由与常见任务速查。全量目录在 [`index/CATALOG.md`](./index/CATALOG.md)，仅供人工浏览或检索兜底，勿整篇注入。支持 `@文件` 语法的工具用 `@gis/gdal/SKILL.md`；支持技能目录的宿主可把 `<category>/<skill>/` 注册为技能。
 
 ---
 
@@ -28,22 +28,26 @@
 
 本仓库采用 **三层索引结构**，AI 工具可根据用户需求灵活选择加载层级：
 
-| 层级 | 文件 | 内容 | 适用场景 |
-|------|------|------|---------|
-| **L1 全局入口** | [`SKILL.md`](./SKILL.md)（根目录） | 120 个技能的全量索引、标签搜索、按场景推荐 | 不确定具体工具时，先加载此文件获取全貌 |
-| **L2 分类索引** | `gis/SKILL.md`、`cad/SKILL.md`、`csharp/SKILL.md`、`ai/SKILL.md`、`iot/SKILL.md`、`3d/SKILL.md`、`demos/SKILL.md`、`others/SKILL.md` | 某个分类下的技能列表与领域概述 | 明确大类（如 GIS、CAD）但不确定具体工具 |
-| **L3 项目技能** | `<category>/<project>/SKILL.md` | 单个开源项目的深度知识（API、工作流、FAQ） | 已确定使用哪个工具，需要精准的编码指导 |
+| 层级 | 文件 | 内容 | 预算 | 适用场景 |
+|------|------|------|------|---------|
+| **L1 全局入口** | [`SKILL.md`](./SKILL.md)（根目录） | 分类路由、三步加载协议、常见任务速查、索引入口 | ≤6000 字符 | 不确定领域，需要先定位 |
+| **L2 分类索引** | `gis/SKILL.md`、`cad/SKILL.md`、`csharp/SKILL.md`、`ai/SKILL.md`、`iot/SKILL.md`、`3d/SKILL.md`、`demos/SKILL.md`、`others/SKILL.md` | 该分类的项目技能表（技能 + 一句话简介） | ≤4000 字符 | 明确大类（如 GIS、CAD） |
+| **L3 项目技能** | `<category>/<project>/SKILL.md` | 单个开源项目的高频用法、工作流、FAQ | ≤14000 字符 / 500 行 | 已确定使用哪个工具 |
+| **L3 补充参考** | `<category>/<project>/reference/*.md` | 完整参数表、长示例、扩展清单 | 按需读取 | SKILL.md 里明确「何时读」 |
+| **机器索引** | `index/skills.json`、`index/CATALOG.md`、`index/TAGS.md` | 全量目录、标签索引、检索数据源（生成物） | 勿整篇注入 | `find-skill.py` 检索 / 人工浏览 |
 
 ### 典型使用流程
 
 ```
 用户提问："帮我把 Shapefile 转成 GeoJSON"
     ↓
-AI 加载 @SKILL.md（根），搜索标签 #conversion #vector
-    ↓ 或直接定位
-AI 加载 @gis/gdal/SKILL.md，获取 GDAL 命令行转换指导
+python scripts/find-skill.py "shapefile 转 geojson"   # 约 1K 字符命中列表
     ↓
-AI 根据 SKILL.md 中的 API/命令示例生成代码
+AI 只读 @gis/gdal/SKILL.md（≤14000 字符）
+    ↓
+需要完整参数时再读 gis/gdal/reference/vector-tools.md 的对应小节
+    ↓
+AI 根据 SKILL.md 中的命令/API 示例生成代码并验证产物
 ```
 
 ### 加载方式速查
@@ -76,9 +80,10 @@ AI 根据 SKILL.md 中的 API/命令示例生成代码
 
 ```
 opengis-skills/
-├── SKILL.md         # 🌐 根入口：全局索引 + 标签搜索 + 使用指南
+├── SKILL.md         # 🌐 根入口：分类路由 + 三步加载协议 + 常见任务
 ├── AUTHORING.md     # 📐 技能书写规范（唯一权威，CI 校验依据）
-├── scripts/         # 校验与版本漂移脚本
+├── index/           # 📇 生成索引：CATALOG.md / TAGS.md / skills.json（勿手改）
+├── scripts/         # 校验、索引生成、检索与版本漂移脚本
 ├── gis/             # GIS 类（45 个）
 │   └── SKILL.md     # GIS 分类索引
 ├── cad/             # CAD 类（21 个）
@@ -116,7 +121,7 @@ opengis-skills/
 | [`others/SKILL.md`](./others/SKILL.md) | 11 个其它技能概要（Go 语言、RobotGo、robotgo-flow、邮件平台、Java 脚手架、acme.sh、CHAGS 儿童游戏合集、Docker Compose、BambooBuddy 儿童养成游戏、MathMindForge 数学思维闯关、FFmpeg） | 通用工具、Go 开发、自动化、SSL 证书、H5 游戏 |
 | [`demos/SKILL.md`](./demos/SKILL.md) | 4 个演示项目技能概要（map-360-demo 全景地图联动、vue3-map-dashboard 可视化大屏、ai-water-front 智慧水务前端、openlayers-vue3-demo 图层树） | Vue3 演示工程、地图可视化、学习参考 |
 
-> **设计理念：** 分类索引文件让 AI 工具在**已知用户需求领域**时，无需加载 120 个技能的全量索引（根 `SKILL.md`），只需加载对应分类索引即可快速定位目标技能。如果用户跨领域提问，再回退到根 `SKILL.md`。
+> **设计理念：** 分类索引让 AI 在**已知领域**时无需读根入口，直接取 `<category>/SKILL.md`（≤4000 字符）定位项目技能；不确定领域时改用 `python scripts/find-skill.py <关键词>` 一步检索。全量目录 `index/CATALOG.md` 与标签表 `index/TAGS.md` 由 `scripts/build-index.py` 生成，供人工浏览与检索兜底。
 
 ---
 
@@ -325,8 +330,14 @@ LLM 应用、智能体、个人 AI 助手与 AI 编程方法论。
 提交前在仓库根目录执行：
 
 ```bash
-# 结构 + frontmatter + 相对链接 + 索引一致性（CI 同款，无需第三方依赖）
+# 生成的 index/ 是否最新（CI 同款）
+python scripts/build-index.py . --check
+
+# 结构 + frontmatter + 字符预算 + 相对链接 + 索引一致性（CI 同款，无需第三方依赖）
 python scripts/validate-skills.py .
+
+# 按需检索（AI 日常入口）
+python scripts/find-skill.py "点云 DEM"
 
 # 上游版本漂移：逐个技能比对 GitHub 最新稳定 tag 与文中"最新版本"
 python scripts/check-upstream.py . --workers 16
@@ -335,7 +346,7 @@ python scripts/check-upstream.py . --workers 16
 python scripts/check-links.py . --workers 32 --timeout 12
 ```
 
-`validate-skills.py` 检查：六字段白名单、`name` 与目录名一致、`description` 英文 `Use when` ≤500 且全仓唯一、`metadata.category`/`tags` 完整、L3 必备章节、FAQ ≥5 行、无 emoji、代码围栏带语言、≤500 行、reference TOC/孤儿引用、相对链接可达、无 Windows 反斜杠路径，以及根 `SKILL.md`、8 个分类索引与 `README.md` 的覆盖与技能数一致性。CI 在每次 push/PR 时运行该校验。
+`validate-skills.py` 检查：六字段白名单、`name` 与目录名一致、`description` 英文 `Use when` ≤500 且全仓唯一、`metadata.category`/`tags` 完整、L3 必备章节、FAQ ≥5 行、无 emoji、代码围栏带语言、≤500 行、**字符预算（根 ≤6000 / 分类 ≤4000 / 技能 ≤14000）**、reference TOC/孤儿引用、相对链接可达、无 Windows 反斜杠路径、`index/TAGS.md` 与 `metadata.tags` 一致，以及 8 个分类索引与 `README.md` 的覆盖与技能数一致性。CI 在每次 push/PR 时先跑 `build-index.py --check` 再跑该校验。
 
 ---
 

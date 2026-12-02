@@ -81,10 +81,10 @@ L3 技能按以下顺序组织（标题措辞可微调，语义必须齐备，�
 
 写作要求：中文为主，代码/命令/API 保留英文原文；结论先行；术语全文一致（不要混用「接口/API/端点」）；给出默认方案 + 逃生口（`优先用 X，遇到 Y 改用 Z`），不要罗列一堆等价选项。
 
-## 4. 渐进披露（Progressive Disclosure）
+## 4. 渐进披露与上下文预算（Progressive Disclosure）
 
-- `SKILL.md` 是**索引 + 高频用法**，不是完整手册：**≤500 行**（超过必须拆分）。
-- 详细参数表、完整示例、长清单拆到 `reference/*.md`；`SKILL.md` 里用相对链接说明「何时读它」。
+- 三层索引各有**硬性字符预算**（校验器强制）：根 `SKILL.md` ≤6000 字符、分类索引 `<category>/SKILL.md` ≤4000 字符、项目技能 `<category>/<project>/SKILL.md` ≤14000 字符且 ≤500 行。超出必须拆分或精简。
+- `SKILL.md` 是**索引 + 高频用法**，不是完整手册：详细参数表、完整示例、长清单拆到 `reference/*.md`；`SKILL.md` 里用相对链接说明「何时读它」。
 - `reference/` 文件 **>100 行** 时，文件顶部必须加目录（`## Contents` 或 `## 目录` + 条目列表）。
 - 引用只允许一层深：`SKILL.md → reference/x.md`；不要在 reference 里再链 reference（`reference` 之间互链仅允许作为同级「延伸阅读」，且每个文件仍必须能从 `SKILL.md` 直接到达）。
 - 不允许孤儿文件：`reference/` 下每个 `.md` 都要被 `SKILL.md` 链接。
@@ -99,14 +99,17 @@ L3 技能按以下顺序组织（标题措辞可微调，语义必须齐备，�
 
 ## 6. 索引与统计
 
-- 新增/删除技能必须同步 4 处：根 `SKILL.md`、所属分类 `<category>/SKILL.md`、`README.md`、`metadata.tags` 索引表。
-- 索引中的技能数（`Index of N skills` / `N 个技能` / 分类括号内数字）必须与实际数量一致，校验器会核对。
-- 根 `SKILL.md` 的标签索引表要覆盖该标签下的技能；改标签时同步。
+索引分**生成物**与**手写文件**两类，生成物严禁手工编辑：
+
+- **手写**：根 `SKILL.md`（路由 + 分类表 + 常见任务）、8 个分类索引的技能表、`README.md`。新增/删除技能必须同步这三处，技能数（`Index of N skills` / `N 个技能` / 分类括号内数字）必须与实际一致（校验器核对）。
+- **生成**：`index/CATALOG.md`（120 技能全量目录）、`index/TAGS.md`（标签索引）、`index/skills.json`（机器索引）。改完 frontmatter 或分类表后执行 `python scripts/build-index.py .` 重建；CI 用 `--check` 阻止过期提交。
+- 根 `SKILL.md` 不再罗列 120 个技能明细，只链接分类索引与 `index/`；明细由 CATALOG 承担，按需检索走 `scripts/find-skill.py`。
 
 ## 7. 提交前自检
 
 ```bash
-python scripts/validate-skills.py .        # 结构/frontmatter/索引/链接，CI 同款
+python scripts/build-index.py . --check   # 生成的 index/ 是否最新（CI 同款）
+python scripts/validate-skills.py .        # 结构/frontmatter/预算/索引/链接，CI 同款
 python scripts/check-upstream.py .         # 上游最新版本漂移（需联网）
 python scripts/check-links.py .            # 外部链接连通性（可选，需联网）
 
@@ -115,11 +118,11 @@ python scripts/validate-skills.py . --only gis/gdal --only cad/qcad
 python scripts/check-upstream.py . --only gis/gdal
 ```
 
-校验器覆盖：六字段白名单、**frontmatter 严格 YAML 合法**（双引号标量内不得出现未转义 `"`）、name 与目录一致、description 全英文且 ≤500 且唯一、无尖括号、metadata 完整、L2/L3 必备章节（含 `## AI 使用建议`）、头部「截至 YYYY-MM」时效标记、FAQ ≥5 行、无 emoji、代码围栏带语言、无 `@@` 占位符残留、≤500 行、reference 目录 TOC/孤儿/一层深、相对链接可达、Windows 反斜杠路径、根标签索引与 `metadata.tags` 一致、索引与 README 覆盖及数量一致。
+校验器覆盖：六字段白名单、**frontmatter 严格 YAML 合法**（双引号标量内不得出现未转义 `"`）、name 与目录一致、description 全英文且 ≤500 且唯一、无尖括号、metadata 完整、L2/L3 必备章节（含 `## AI 使用建议`）、头部「截至 YYYY-MM」时效标记、FAQ ≥5 行、无 emoji、代码围栏带语言、无 `@@` 占位符残留、≤500 行、**字符预算（根 ≤6000 / 分类 ≤4000 / 技能 ≤14000）**、reference 目录 TOC/孤儿/一层深、相对链接可达、Windows 反斜杠路径、`index/TAGS.md` 与 `metadata.tags` 一致、分类索引与 README 覆盖及数量一致、根索引链接全部分类入口与 `index/`。
 
 ## 8. 变更流程
 
 1. 改上游版本/API 的依据必须能在 PR 描述里给出链接（release notes / changelog）。
 2. 一次 PR 只做一类改动（内容更新 / 规范迁移 / 新增技能），便于审查。
 3. 破坏性改动（重命名目录、改 name、删章节）在 PR 描述里列迁移影响。
-4. `metadata.tags` 与索引标签表同时改，否则检索会断。
+4. `metadata.tags` 与分类索引技能表同时改，然后执行 `python scripts/build-index.py .` 重建 `index/`，否则检索与目录会漂移。
