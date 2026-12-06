@@ -1,6 +1,6 @@
 ---
 name: opengis-skills
-description: "Use when AI coding assistant needs GIS/CAD/C#/AI/IoT/3D domain expertise. Index of 120 skills across 8 categories: gis (45), cad (21), csharp (12), ai (17), iot (4), 3d (6), demos (4), others (11). Tag-based search and on-demand loading for GDAL, GeoServer, MapServer, Leaflet, PROJ, PostGIS, DuckDB Spatial, GeoLibre, JTS, CesiumJS, FreeCAD, Blender, OpenSCAD, OCCT, NPOI, SqlSugar, Furion, Serilog, Dify, Ollama, LangChain, vLLM, MinerU, SuperSplat, Home Assistant, CHAGS, MathMindForge and more."
+description: "Use when AI coding assistant needs GIS/CAD/C#/AI/IoT/3D domain expertise. Index of 121 skills across 8 categories: gis (46), cad (21), csharp (12), ai (17), iot (4), 3d (6), demos (4), others (11). Tag-based search and on-demand loading for GDAL, GeoServer, MapServer, Leaflet, PROJ, PostGIS, DuckDB Spatial, GeoLibre, JTS, CesiumJS, FreeCAD, Blender, OpenSCAD, OCCT, NPOI, SqlSugar, Furion, Serilog, Dify, Ollama, LangChain, vLLM, MinerU, SuperSplat, Home Assistant, CHAGS, MathMindForge and more."
 license: MIT
 metadata:
   tags: "gis, cad, csharp, ai, iot, 3d, geospatial, spatial-analysis, dotnet, opensource"
@@ -8,9 +8,9 @@ metadata:
 
 ## 概述
 
-面向 AI 编程助手 / Agent 的技能库：**8 个分类、120 个项目技能**。三层渐进披露：根入口（本文件，只做路由）→ 分类索引 → 项目技能；详细参数与长示例下沉到技能目录的 `reference/*.md`。
+面向 AI 编程助手 / Agent 的技能库：**8 个分类、121 个项目技能**。三层渐进披露：根入口（本文件，只做路由）→ 分类索引 → 项目技能；详细参数与长示例下沉到技能目录的 `reference/*.md`。
 
-> **不要一次性加载整个技能库**：120 个 `SKILL.md` 合计约 139 万字符（≈50 万 tokens），任何上下文都装不下。按下面的流程只读 1–2 个文件。
+> **不要一次性加载整个技能库**：121 个 `SKILL.md` 合计约 139 万字符（≈50 万 tokens），任何上下文都装不下。按下面的流程只读 1–2 个文件。
 
 ## 默认加载流程（三步）
 
@@ -22,7 +22,7 @@ metadata:
 
 | 分类 | 数量 | 覆盖领域 |
 |------|------|---------|
-| [GIS（45）](./gis/SKILL.md) | 空间数据、地图服务、空间数据库、几何运算、Web 地图 |
+| [GIS（46）](./gis/SKILL.md) | 空间数据、地图服务、空间数据库、几何运算、Web 地图 |
 | [CAD（21）](./cad/SKILL.md) | 几何内核、参数化建模、2D 制图、BIM/IFC、PCB、AutoCAD 二次开发 |
 | [C#（12）](./csharp/SKILL.md) | .NET 框架、ORM、Office 文件、日志/弹性/后台任务、监控与代码保护 |
 | [AI（17）](./ai/SKILL.md) | LLM 应用、RAG、本地推理与服务、文档解析、终端编码代理、智能体框架 |
@@ -35,7 +35,7 @@ metadata:
 
 | 文件 | 用途 |
 |------|------|
-| [index/CATALOG.md](./index/CATALOG.md) | 120 个技能全量目录（人工浏览 / 检索兜底，勿整篇加载） |
+| [index/CATALOG.md](./index/CATALOG.md) | 121 个技能全量目录（人工浏览 / 检索兜底，勿整篇加载） |
 | [index/TAGS.md](./index/TAGS.md) | 标签 → 技能 |
 | `index/skills.json` | 机器索引，`scripts/find-skill.py` 的数据源 |
 

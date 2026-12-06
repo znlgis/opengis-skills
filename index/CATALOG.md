@@ -3,7 +3,7 @@
 > **生成文件，请勿手工编辑。** 由 `scripts/build-index.py` 从各分类索引与 SKILL.md frontmatter 生成。
 > 更新：`python scripts/build-index.py .`；CI 使用 `--check` 校验是否最新。
 >
-> 技能总数：120（3d 6 · ai 17 · cad 21 · csharp 12 · demos 4 · gis 45 · iot 4 · others 11）。本文件用于浏览与检索兜底，AI 默认不应整篇加载。
+> 技能总数：121（3d 6 · ai 17 · cad 21 · csharp 12 · demos 4 · gis 46 · iot 4 · others 11）。本文件用于浏览与检索兜底，AI 默认不应整篇加载。
 
 ## 3d（6）
 
@@ -90,7 +90,7 @@
 | [ai-water-front](../demos/ai-water-front/SKILL.md) | OpenLayers + Dify AI 助手的智慧水务前端 | `vue` `javascript` `vite` `openlayers` `webmapping` `geojson` `geoserver` `dify` `dashboard` | demos/ai-water-front/SKILL.md |
 | [openlayers-vue3-demo](../demos/openlayers-vue3-demo/SKILL.md) | vue3-openlayers 声明式地图 + GeoServer 图层树 | `vue` `typescript` `javascript` `vite` `openlayers` `vue3-openlayers` `webmapping` `geoserver` `wms` `demo` | demos/openlayers-vue3-demo/SKILL.md |
 
-## gis（45）
+## gis（46）
 
 | 技能 | 简介 | 关键标签 | 路径 |
 |------|------|---------|------|
@@ -113,6 +113,7 @@
 | [shapely](../gis/shapely/SKILL.md) | Python 几何对象与运算 | `python` `geometry` `geos` `wkt` `wkb` `geojson` `spatial` `numpy` | gis/shapely/SKILL.md |
 | [geos](../gis/geos/SKILL.md) | C/C++ 几何引擎：PostGIS/QGIS/Shapely 的几何内核 | `c` `cpp` `geometry` `topology` `overlay` `postgis` `shapely` `gis` | gis/geos/SKILL.md |
 | [geopandas](../gis/geopandas/SKILL.md) | Python 矢量空间数据处理 | `python` `pandas` `vector` `geometry` `geodataframe` `spatial-analysis` `io` `visualization` | gis/geopandas/SKILL.md |
+| [city2graph](../gis/city2graph/SKILL.md) | Python 城市与空间网络图构建与分析 | `python` `geospatial` `graph` `urban-analytics` `gtfs` `overture-maps` `network-analysis` `gnn` `pytorch-geometric` `morphology` | gis/city2graph/SKILL.md |
 | [geoserver](../gis/geoserver/SKILL.md) | 开源地图服务器（WMS/WFS/WMTS/WCS） | `java` `server` `wms` `wfs` `wmts` `wcs` `wps` `ogc` `map` `web` | gis/geoserver/SKILL.md |
 | [geoserver-rest-api](../gis/geoserver-rest-api/SKILL.md) | GeoServer REST API 自动化管理 | `rest` `api` `http` `server` `wms` `wfs` `automation` `curl` `geoserver` `json` | gis/geoserver-rest-api/SKILL.md |
 | [geoserver-cloud](../gis/geoserver-cloud/SKILL.md) | GeoServer 云原生微服务架构 | `java` `server` `wms` `wfs` `wmts` `cloud` `kubernetes` `docker` `microservices` `spring-cloud` | gis/geoserver-cloud/SKILL.md |

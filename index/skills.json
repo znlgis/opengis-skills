@@ -1,7 +1,7 @@
 {
  "version": 1,
  "generatedBy": "scripts/build-index.py",
- "total": 120,
+ "total": 121,
  "skills": [
   {
    "name": "supersplat",
@@ -1376,6 +1376,25 @@
     "visualization"
    ],
    "description": "Use when doing vector spatial analysis in Python — gpd.read_file/to_file via pyogrio (GPKG, Shapefile, GeoParquet 2.0), sjoin/sjoin_nearest, overlay, clip, dissolve, make_grid, to_crs vs set_crs, gdf.plot choropleth; also for CRSError from a missing PROJ data dir, area/distance computed in degrees, or GeoDataFrame geometry-column conflicts. GeoPandas 1.2.0 extends pandas DataFrames with geometry columns."
+  },
+  {
+   "name": "city2graph",
+   "category": "gis",
+   "path": "gis/city2graph/SKILL.md",
+   "zh": "Python 城市与空间网络图构建与分析",
+   "tags": [
+    "python",
+    "geospatial",
+    "graph",
+    "urban-analytics",
+    "gtfs",
+    "overture-maps",
+    "network-analysis",
+    "gnn",
+    "pytorch-geometric",
+    "morphology"
+   ],
+   "description": "Use when building, combining, or analysing urban and spatial networks in Python with City2Graph 1.2.0: street networks, building-street morphological tessellations, GTFS/GBFS and OpenStreetMap synthetic public transport, origin-destination mobility flows, proximity and contiguity graphs, multi-layer metapaths, isochrones, shortest-path facility accessibility, centrality, and conversion among GeoPandas, NetworkX, rustworkx, and PyTorch Geometric."
   },
   {
    "name": "geoserver",
