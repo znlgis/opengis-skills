@@ -1,18 +1,18 @@
 ---
 name: gis
-description: "Use when processing geospatial data, publishing map services, querying spatial databases, performing geometry operations, running desktop or cloud-native GIS apps, or building web map applications. Index of 45 skills: GDAL, GeoServer, QGIS, PostGIS, DuckDB Spatial, SpatiaLite, JTS, GeoPandas, Shapely, CesiumJS, OpenLayers, Leaflet, MapServer, QGIS Server, PROJ, PDAL, GeoLibre, GeoNode, WhiteboxTools, Mapbox GL JS, deck.gl and more."
+description: "Use when doing geospatial processing, map services, spatial SQL, geometry ops, GIS apps, or web maps. Index of 46 skills: GDAL, GeoServer, QGIS, PostGIS, DuckDB Spatial, SpatiaLite, JTS, GeoPandas, Shapely, City2Graph, CesiumJS, OpenLayers, Leaflet, MapServer, PROJ, PDAL, WhiteboxTools and more."
 license: MIT
 metadata:
   category: gis
   tags: "gis, geospatial, mapping, spatial-analysis, vector, raster, server, webmapping"
 ---
 
-> **父级入口：** [../SKILL.md](../SKILL.md) — 全仓 120 技能总索引
+> **父级入口：** [../SKILL.md](../SKILL.md) — 全仓 121 技能总索引
 > **全量目录：** [../index/CATALOG.md](../index/CATALOG.md)
 
 ## 概述
 
-空间数据处理完整链路：GDAL/QGIS 处理、PostGIS/SpatiaLite/DuckDB 存储、GeoServer/MapServer/QGIS Server 发布、OpenLayers/CesiumJS/Leaflet 可视化，以及 JTS/GEOS/Shapely/GeoPandas 等几何运算库。
+空间数据处理链路：GDAL/QGIS 处理、PostGIS/SpatiaLite/DuckDB 存储、GeoServer/MapServer 发布、OpenLayers/CesiumJS/Leaflet 可视化及 Shapely/GeoPandas/City2Graph 分析。
 
 ## 技能列表
 
@@ -37,6 +37,7 @@ metadata:
 | [shapely](./shapely/SKILL.md) | Python 几何对象与运算 |
 | [geos](./geos/SKILL.md) | C/C++ 几何引擎：PostGIS/QGIS/Shapely 的几何内核 |
 | [geopandas](./geopandas/SKILL.md) | Python 矢量空间数据处理 |
+| [city2graph](./city2graph/SKILL.md) | Python 城市与空间网络图构建与分析 |
 | [geoserver](./geoserver/SKILL.md) | 开源地图服务器（WMS/WFS/WMTS/WCS） |
 | [geoserver-rest-api](./geoserver-rest-api/SKILL.md) | GeoServer REST API 自动化管理 |
 | [geoserver-cloud](./geoserver-cloud/SKILL.md) | GeoServer 云原生微服务架构 |

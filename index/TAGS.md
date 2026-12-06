@@ -3,12 +3,12 @@
 > **生成文件，请勿手工编辑。** 由 `scripts/build-index.py` 从 SKILL.md frontmatter 的 `metadata.tags` 生成。
 > 更新：`python scripts/build-index.py .`；CI 使用 `--check` 校验是否最新。
 >
-> 共 452 个标签。优先用 `python scripts/find-skill.py <关键词>` 检索。
+> 共 460 个标签。优先用 `python scripts/find-skill.py <关键词>` 检索。
 
 | 标签 | 相关技能 |
 |------|---------|
+| `python` | blender, cadquery, city2graph, clipper1, crewai, deepseek-harness, docutranslate, duckdb-spatial, freecad, gdal-api, geolibre, geonode, geopandas, geopipe-agent, grass-gis, hermes-agent, home-assistant, kepler-gl, kicad, langchain, libredwg, llamaindex, mineru, open3d, pyqgis, shapely, solvespace, spatialite, vllm, whitebox-tools |
 | `dotnet` | admin-net-backend, ara3d-sdk, brutile, dotnet-reactor, elements, furion, fy-layout, gdal-api, geometry-api-net, hangfire, ifoxcad, lightcad, lightningcad, mapsui, nettopologysuite, npoi, opencsg-net, opengis-daf, opengis-utils-for-net, polly, projnet4geoapi, reogrid, sentry, serilog, sharpmap, sod, sqlsugar, tongwen, xbim |
-| `python` | blender, cadquery, clipper1, crewai, deepseek-harness, docutranslate, duckdb-spatial, freecad, gdal-api, geolibre, geonode, geopandas, geopipe-agent, grass-gis, hermes-agent, home-assistant, kepler-gl, kicad, langchain, libredwg, llamaindex, mineru, open3d, pyqgis, shapely, solvespace, spatialite, vllm, whitebox-tools |
 | `csharp` | ara3d-sdk, brutile, clipper1, clipper2, elements, fy-layout, geometry-api-net, hangfire, ifoxcad, lightcad, mapsui, nettopologysuite, opencsg-net, opengis-daf, opengis-utils-for-net, polly, projnet4geoapi, sentry, serilog, sharpmap, xbim |
 | `gis` | blender, crewai, ffmpeg, gdal, gdal-api, geolibre, geonode, geopipe-agent, geos, geotools, grass-gis, jts, opendronemap, opengis-all, opengis-daf, opengis-utils-for-java, pdal, proj, pyqgis, spatialite |
 | `3d` | ara3d-sdk, astral3d, blender, cadquery, cesiumjs, chili3d, elements, freecad, fy-layout, lightcad, occt, open3d, opencsg-net, openscad, photo-sphere-viewer, solvespace, supersplat |
@@ -19,12 +19,12 @@
 | `vector` | duckdb-spatial, gdal, gdal-api, geopandas, geopipe-agent, geotools, grass-gis, opengis-daf, opengis-utils-for-java, opengis-utils-for-net, postgis, pyqgis, spatialite |
 | `agent` | crewai, deepseek-harness, dify, geopipe-agent, hermes-agent, langchain, llamaindex, my-opencode-deepseek-config, oh-my-openagent, openclaw, opencode, pi |
 | `cad` | cadquery, design-drawing-svg-md, freecad, fy-layout, ifoxcad, librecad, libredwg, lightcad, lightningcad, qcad, solvespace, tongwen |
+| `geospatial` | city2graph, deck-gl, duckdb-spatial, gdal, gdal-api, geolibre, kepler-gl, pdal, projnet4geoapi, spatialite, whitebox-tools |
 | `llm` | crewai, design-drawing-svg-md, dify, docutranslate, huggingface-transformers, langchain, llamaindex, ollama, opencode, pi, vllm |
 | `vue` | admin-net-frontend, ai-water-front, astral3d, bamboobuddy, chags, leaflet, map-360-demo, mathmindforge, openlayers-vue3-demo, ruoyi-cloud, vue3-map-dashboard |
 | `web` | astral3d, cesiumjs, chili3d, deck-gl, geoserver, leaflet, mapbox-gl-js, maplibre-gl-js, mapserver, openlayers, qgis-server |
 | `2d` | clipper1, clipper2, fy-layout, leaflet, librecad, lightcad, openlayers, qcad, sharpmap, solvespace |
 | `ai` | crewai, deepseek-harness, docutranslate, hermes-agent, my-opencode-deepseek-config, oh-my-openagent, openclaw, opencode, pi, superpowers-zh |
-| `geospatial` | deck-gl, duckdb-spatial, gdal, gdal-api, geolibre, kepler-gl, pdal, projnet4geoapi, spatialite, whitebox-tools |
 | `raster` | gdal, gdal-api, geopipe-agent, geotools, grass-gis, postgis, pyqgis, qgis-process, stac-cog-titiler, whitebox-tools |
 | `wms` | geoserver, geoserver-cloud, geoserver-rest-api, geotools, mapserver, mapsui, openlayers, openlayers-vue3-demo, qgis-server, sharpmap |
 | `bim` | ara3d-sdk, astral3d, elements, freecad, fy-layout, lightcad, lightningcad, tongwen, xbim |
@@ -265,7 +265,10 @@
 | `geotools` | opengis-utils-for-java |
 | `gerber` | kicad |
 | `gguf` | ollama |
+| `gnn` | city2graph |
 | `gpkg` | spatialite |
+| `graph` | city2graph |
+| `gtfs` | city2graph |
 | `gui` | robotgo |
 | `hangfire` | hangfire |
 | `harness` | deepseek-harness |
@@ -317,6 +320,7 @@
 | `modelfile` | ollama |
 | `modeling` | opencsg-net |
 | `monitoring` | sentry |
+| `morphology` | city2graph |
 | `mosaicjson` | stac-cog-titiler |
 | `mouse` | robotgo |
 | `multi-agent` | crewai |
@@ -325,6 +329,7 @@
 | `mybatis-style` | sod |
 | `nacos` | ruoyi-cloud |
 | `netstandard` | projnet4geoapi |
+| `network-analysis` | city2graph |
 | `newsletter` | billionmail |
 | `nlp` | huggingface-transformers |
 | `node-red` | node-red |
@@ -350,6 +355,7 @@
 | `orthophoto` | opendronemap |
 | `ota` | esphome |
 | `overlay` | geos |
+| `overture-maps` | city2graph |
 | `pandas` | geopandas |
 | `panel-layout` | lightningcad |
 | `pcb` | kicad |
@@ -379,6 +385,7 @@
 | `pyqgis` | opengis-all |
 | `pythonocc` | occt |
 | `pytorch` | huggingface-transformers |
+| `pytorch-geometric` | city2graph |
 | `qc` | geopipe-agent |
 | `quantization` | vllm |
 | `query-engine` | llamaindex |
@@ -442,6 +449,7 @@
 | `transformers` | huggingface-transformers |
 | `tui` | opencode |
 | `tutorial` | opengis-all |
+| `urban-analytics` | city2graph |
 | `vector-store` | llamaindex |
 | `video` | ffmpeg |
 | `vitest` | mathmindforge |

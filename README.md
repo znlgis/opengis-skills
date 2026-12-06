@@ -12,7 +12,7 @@
 
 > **对于 AI 编程助手（Claude Code、Cursor、Cline、GitHub Copilot、Codex、Gemini CLI、OpenCode、DeepSeek Harness 等）：**
 >
-> **不要一次性加载整个仓库。** 120 个 `SKILL.md` 合计约 139 万字符（≈50 万 tokens），任何上下文都装不下。按三步按需加载：
+> **不要一次性加载整个仓库。** 121 个 `SKILL.md` 合计约 139 万字符（≈50 万 tokens），任何上下文都装不下。按三步按需加载：
 >
 > 1. **先检索**：`python scripts/find-skill.py "用户需求关键词"` → 最多 5 条命中（技能路径 + 一句话 + 标签），输出约 1K 字符。
 > 2. **只读命中的 1 个** `<category>/<skill>/SKILL.md`（单文件 ≤14000 字符 / 500 行）。
@@ -84,7 +84,7 @@ opengis-skills/
 ├── AUTHORING.md     # 📐 技能书写规范（唯一权威，CI 校验依据）
 ├── index/           # 📇 生成索引：CATALOG.md / TAGS.md / skills.json（勿手改）
 ├── scripts/         # 校验、索引生成、检索与版本漂移脚本
-├── gis/             # GIS 类（45 个）
+├── gis/             # GIS 类（46 个）
 │   └── SKILL.md     # GIS 分类索引
 ├── cad/             # CAD 类（21 个）
 │   └── SKILL.md     # CAD 分类索引
@@ -112,7 +112,7 @@ opengis-skills/
 
 | 分类索引 | 涵盖内容 | 适用场景 |
 |---------|---------|---------|
-| [`gis/SKILL.md`](./gis/SKILL.md) | 45 个 GIS 技能概要（GDAL、QGIS、GeoServer、PostGIS、JTS、OpenGisDAF 等） | 空间数据处理、地图服务、Web GIS |
+| [`gis/SKILL.md`](./gis/SKILL.md) | 46 个 GIS 技能概要（GDAL、QGIS、GeoServer、PostGIS、JTS、City2Graph、OpenGisDAF 等） | 空间数据处理、地图服务、Web GIS |
 | [`cad/SKILL.md`](./cad/SKILL.md) | 21 个 CAD 技能概要（FreeCAD、OCCT、OpenSCAD、KiCad 等） | 参数化建模、几何运算、BIM/PCB |
 | [`csharp/SKILL.md`](./csharp/SKILL.md) | 12 个 C#/.NET 技能概要（Furion、NPOI、SqlSugar、Sentry、Serilog、Polly、Hangfire 等） | .NET Web 开发、ORM、Office 操作、错误追踪 |
 | [`ai/SKILL.md`](./ai/SKILL.md) | 17 个 AI 技能概要（Dify、LangChain、LlamaIndex、Ollama、vLLM、CrewAI、MinerU、Pi、OpenCode、DeepSeek Harness、DocuTranslate 等） | LLM 应用、智能体、文档解析、推理服务 |
@@ -144,6 +144,7 @@ opengis-skills/
 | [cesiumjs](./gis/cesiumjs/SKILL.md) | 高性能 3D 地球可视化 |
 | [openlayers](./gis/openlayers/SKILL.md) | 高性能 Web 2D 地图库 |
 | [geopandas](./gis/geopandas/SKILL.md) | Python 矢量空间数据处理 |
+| [city2graph](./gis/city2graph/SKILL.md) | Python 城市与空间网络图构建与分析（路网/形态/GTFS/PyG） |
 | [shapely](./gis/shapely/SKILL.md) | Python 几何对象与运算 |
 | [jts](./gis/jts/SKILL.md) | Java Topology Suite 几何引擎 |
 | [nettopologysuite](./gis/nettopologysuite/SKILL.md) | JTS 的 .NET 移植 |
