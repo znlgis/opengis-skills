@@ -10,6 +10,7 @@ Generated files:
 - index/CATALOG.md   full catalog grouped by category (browsing only)
 - index/TAGS.md      tag -> skills table
 - index/skills.json  machine index consumed by scripts/find-skill.py
+  (frontmatter plus body keywords: headings, inline code and bold terms)
 
 Usage:
     python scripts/build-index.py .            # (re)write the files
@@ -27,6 +28,50 @@ from pathlib import Path
 CATEGORIES = ["3d", "ai", "cad", "csharp", "demos", "gis", "iot", "others"]
 ROW_RE = re.compile(r"^\|\s*\[([^\]]+)\]\(([^)]+)\)\s*\|\s*([^|]+?)\s*\|")
 BT = chr(96)  # backtick, kept out of source literals for tooling reasons
+KEYWORD_LIMIT = 60
+HEADING_RE = re.compile(r"^#{2,4}\s+(.+)$", re.M)
+CODE_SPAN_RE = re.compile(BT + r"([^" + BT + r"\n]{2,60})" + BT)
+BOLD_RE = re.compile(r"\*\*([^*\n]{2,40})\*\*")
+
+
+def keyword_terms(text):
+    """Latin words and CJK bigrams from one heading/code/bold fragment."""
+    terms = []
+    for match in re.finditer(r"[a-z0-9][a-z0-9.+#_-]*", text.lower()):
+        term = match.group(0).strip("._-")
+        if len(term) >= 2:
+            terms.append(term)
+    for match in re.finditer(r"[\u3400-\u4dbf\u4e00-\u9fff]+", text):
+        run = match.group(0)
+        for index in range(len(run) - 1):
+            terms.append(run[index:index + 2])
+    return terms
+
+
+def extract_keywords(body, limit=KEYWORD_LIMIT):
+    """Two term lists: topics the skill owns, and words it merely mentions.
+
+    Retrieval only sees the index; API names, commands and domain words live in
+    the body. Headings, inline code and bold lead-ins name the tool surface, so
+    they are "topics" and outrank prose. Prose still contributes so a request
+    phrased in domain words ("叠加", "重投影") can reach the right skill, but a
+    skill that only mentions a tool in passing must not win the query.
+    """
+    topic_chunks = HEADING_RE.findall(body) + CODE_SPAN_RE.findall(body) + BOLD_RE.findall(body)
+    topics = {}
+    for chunk in topic_chunks:
+        for term in keyword_terms(chunk):
+            topics[term] = topics.get(term, 0) + 1
+    mentions = {}
+    for term in keyword_terms(body):
+        if term not in topics:
+            mentions[term] = mentions.get(term, 0) + 1
+    ranked_topics = sorted(topics.items(), key=lambda item: (-item[1], item[0]))
+    ranked_mentions = sorted(mentions.items(), key=lambda item: (-item[1], item[0]))
+    return (
+        [term for term, _count in ranked_topics[:limit]],
+        [term for term, _count in ranked_mentions[:limit]],
+    )
 
 
 class BuildError(Exception):
@@ -150,6 +195,8 @@ def collect_skills(root):
                 "zh": zh,
                 "tags": tags,
                 "description": description,
+                "keywords": extract_keywords(parsed[1])[0],
+                "mentions": extract_keywords(parsed[1])[1],
             })
     return entries
 
