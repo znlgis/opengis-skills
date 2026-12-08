@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "generatedBy": "hand-written; read by scripts/check-upstream.py --audit",
+  "note": "One entry per skill whose SKILL.md head has no GitHub URL. repo/pypi/npm/nuget declares a machine-checkable source; none records why no public version feed exists.",
+  "skills": {
+    "others/ffmpeg": {
+      "repo": "FFmpeg/FFmpeg"
+    },
+    "gis/spatialite": {
+      "none": "upstream lives on a Fossil server (gaia-gis.it), not on GitHub, and publishes no release tags the checker can poll"
+    },
+    "cad/clipper1": {
+      "none": "frozen Clipper 1.x V6 lineage published on SourceForge (polyclipping); no GitHub repo and no versioned release feed"
+    },
+    "cad/design-drawing-svg-md": {
+      "none": "in-repository methodology, no upstream project"
+    },
+    "cad/lightningcad": {
+      "none": "commercial vendor plugin (shandianweihu.com) with no public SDK or release feed"
+    },
+    "cad/tongwen": {
+      "none": "commercial vendor product with no public repository or version feed"
+    },
+    "csharp/dotnet-reactor": {
+      "none": "closed-source commercial product (Eziriz); version numbers come from the vendor download page only"
+    }
+  }
+}

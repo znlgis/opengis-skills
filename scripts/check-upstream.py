@@ -224,12 +224,14 @@ def compare(claimed, latest):
     return "ahead"
 
 
-def check_one(skill, timeout, use_releases=False):
+def check_one(skill, timeout, use_releases=False, declared=None):
     path = Path(skill["path"])
     text = path.read_text(encoding="utf-8")
     head = head_region(split_frontmatter(text))
     claimed = find_claimed_version(head)
     repo = find_repo(head, skill.get("name", ""))
+    if not repo and declared and declared.get(skill["skill"], {}).get("repo"):
+        repo = declared[skill["skill"]]["repo"]
     fresh = FRESHNESS_RE.search(head)
     row = {
         "skill": skill["skill"],
@@ -272,6 +274,76 @@ def check_one(skill, timeout, use_releases=False):
     return row
 
 
+SOURCES_FILE = "upstream-sources.json"
+
+
+def load_sources(root):
+    """Hand-declared upstream sources for skills whose head has no repo link.
+
+    Keys are "<category>/<skill>"; values are {"repo": "owner/name"},
+    {"pypi": "pkg"}, {"npm": "pkg"}, {"nuget": "pkg"} or {"none": "reason"}.
+    A declared "none" is an answer too: it records that the skill is a design
+    note or a vendor product with no public version feed, so the audit does not
+    count it as an unknown.
+    """
+    path = root / "scripts" / SOURCES_FILE
+    if not path.is_file():
+        return {}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise SystemExit("scripts/" + SOURCES_FILE + " is not valid JSON: " + str(error))
+    return payload.get("skills", {})
+
+
+def audit(root):
+    """Offline: every skill must have a determinable upstream source.
+
+    Detection order: GitHub link in the head, then an explicit declaration in
+    scripts/upstream-sources.json (repo, package, or "none" with a reason).
+    Prints a machine-readable coverage line and one row per uncovered skill.
+    """
+    skills = collect(root)
+    declared = load_sources(root)
+    covered = []
+    uncovered = []
+    for skill in skills:
+        text = Path(skill["path"]).read_text(encoding="utf-8")
+        head = head_region(split_frontmatter(text))
+        repo = find_repo(head, skill["name"])
+        entry = declared.get(skill["skill"])
+        if repo:
+            covered.append((skill["skill"], "head:" + repo))
+        elif entry and (entry.get("repo") or entry.get("pypi") or entry.get("npm") or entry.get("nuget")):
+            kind = next(key for key in ("repo", "pypi", "npm", "nuget") if entry.get(key))
+            covered.append((skill["skill"], kind + ":" + entry[kind]))
+        elif entry and entry.get("none"):
+            covered.append((skill["skill"], "declared-none"))
+        else:
+            uncovered.append(skill["skill"])
+    unknown_declared = sorted(set(declared) - {skill["skill"] for skill in skills})
+    if unknown_declared:
+        print("warning: " + SOURCES_FILE + " lists unknown skills: " + ", ".join(unknown_declared), file=sys.stderr)
+    verifiable = [row for row in covered if row[1] != "declared-none"]
+    declared_none = [row for row in covered if row[1] == "declared-none"]
+    ratio = 100.0 * len(verifiable) / max(len(skills), 1)
+    print(
+        "upstream audit: " + str(len(verifiable)) + "/" + str(len(skills))
+        + " skills have a machine-checkable source (" + format(ratio, ".1f") + "%), "
+        + str(len(declared_none)) + " declared not-applicable, "
+        + str(len(uncovered)) + " undeclared"
+    )
+    if declared_none:
+        print("declared not-applicable:")
+        for skill, _kind in declared_none:
+            print("  " + skill + "  " + declared[skill].get("none", ""))
+    if uncovered:
+        print("undeclared (" + str(len(uncovered)) + "):")
+        for skill in uncovered:
+            print("  " + skill)
+    return 0 if not uncovered else 1
+
+
 def collect(root):
     rows = []
     for path in sorted(root.rglob("SKILL.md")):
@@ -296,6 +368,11 @@ def main():
         help="check only skills under this <category> or <category>/<skill> prefix (repeatable)",
     )
     parser.add_argument(
+        "--audit",
+        action="store_true",
+        help="offline coverage check: every skill must declare an upstream source (repo, package or none+reason)",
+    )
+    parser.add_argument(
         "--releases",
         action="store_true",
         help="also resolve the canonical /releases/latest tag for repositories whose git tags are ambiguous",
@@ -303,6 +380,8 @@ def main():
     args = parser.parse_args()
 
     root = Path(args.root).resolve()
+    if args.audit:
+        return audit(root)
     skills = collect(root)
     if args.only:
         prefixes = [prefix.replace(chr(92), "/").strip("/") for prefix in args.only]
@@ -314,8 +393,9 @@ def main():
         if not skills:
             print("no skills matched --only filters: " + ", ".join(args.only), file=sys.stderr)
             return 0
+    declared = load_sources(root)
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = [pool.submit(check_one, skill, args.timeout, args.releases) for skill in skills]
+        futures = [pool.submit(check_one, skill, args.timeout, args.releases, declared) for skill in skills]
         results = [future.result() for future in concurrent.futures.as_completed(futures)]
     order = {"behind": 0, "known-benign": 1, "ambiguous": 2, "unknown": 3, "no-repo": 4, "ahead": 5, "current": 6}
     results.sort(key=lambda row: (order.get(row["status"], 7), row["skill"]))
