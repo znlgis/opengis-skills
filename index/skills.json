@@ -12055,6 +12055,7 @@
     "3.44",
     "4.2",
     "crs",
+    "pyqgis",
     "项目",
     "api",
     "apps",
@@ -12062,7 +12063,6 @@
     "gdal",
     "offscreen",
     "path",
-    "pyqgis",
     "python312",
     "qgis._3d",
     "qt_qpa_platform",
@@ -12117,13 +12117,12 @@
     "windows",
     "初始",
     "始化",
+    "方法",
     "空间",
     "data",
     "false",
     "geojson",
     "ltr",
-    "qgis.org",
-    "方法",
     "context",
     "docs",
     "en",
@@ -12167,7 +12166,8 @@
     "命令",
     "存在",
     "安装",
-    "完整"
+    "完整",
+    "定义"
    ]
   },
   {

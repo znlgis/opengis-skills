@@ -11,7 +11,7 @@ metadata:
 >
 > **开发者手册：** <https://docs.qgis.org/4.2/en/docs/pyqgis_developer_cookbook/>
 >
-> **Python API 参考：** <https://qgis.org/pyqgis/4.2/>
+> **Python API 参考：** <https://qgis.org/pyqgis/master/>（QGIS 4.2 的 API 文档尚未单独发布，类与方法签名以 master 为准）
 >
 > **最新版本：** QGIS 4.2.3（截至 2026-11，[下载页](https://qgis.org/download/)）；LTR 3.44.15
 >
@@ -420,9 +420,9 @@ qgs.exitQgis()
 
 - **QGIS 源码仓库：** <https://github.com/qgis/QGIS>
 - **PyQGIS 开发者手册（3.44，4.2 章节尚未定稿）：** <https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/>
-- **PyQGIS API 参考（4.2）：** <https://qgis.org/pyqgis/4.2/>
+- **PyQGIS API 参考（master）：** <https://qgis.org/pyqgis/master/>
 - **QGIS 文档仓库：** <https://github.com/qgis/QGIS-Documentation>
 - **QGIS 用户手册（3.44）：** <https://docs.qgis.org/3.44/en/docs/user_manual/>
 - **PyQGIS 速查表（3.44）：** <https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/cheat_sheet.html>
 
-> **注意：** `docs.qgis.org/4.2/...` 目前会 302 跳到 `/testing/`，4.2 的 cookbook 与用户手册尚未定稿；查阅 4.2 类与方法签名以 <https://qgis.org/pyqgis/4.2/> 为准。
+> **注意：** `docs.qgis.org/4.2/...` 目前会 302 跳到 `/testing/`，4.2 的 cookbook 与用户手册尚未定稿；`qgis.org/pyqgis/4.2/` 尚无此路径，查阅类与方法签名以 <https://qgis.org/pyqgis/master/> 为准。
