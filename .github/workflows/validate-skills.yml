@@ -25,6 +25,10 @@ jobs:
         run: python scripts/build-index.py . --check
       - name: Validate skill files
         run: python scripts/validate-skills.py .
+      - name: Retrieval quality gate
+        run: python scripts/eval-retrieval.py .
+      - name: Upstream source coverage
+        run: python scripts/check-upstream.py . --audit
       - name: Check external links
         continue-on-error: true
         run: python scripts/check-links.py . --timeout 15 --workers 24

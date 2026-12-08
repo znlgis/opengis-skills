@@ -10,11 +10,11 @@ metadata:
 
 面向 AI 编程助手 / Agent 的技能库：**8 个分类、121 个项目技能**。三层渐进披露：根入口（本文件，只做路由）→ 分类索引 → 项目技能；详细参数与长示例下沉到技能目录的 `reference/*.md`。
 
-> **不要一次性加载整个技能库**：121 个 `SKILL.md` 合计约 139 万字符（≈50 万 tokens），任何上下文都装不下。按下面的流程只读 1–2 个文件。
+> **不要一次性加载整个技能库**：121 个项目技能的 `SKILL.md` 正文合计约 125 万字符（≈31 万 tokens），任何上下文都装不下。按下面的流程只读 1–2 个文件。
 
 ## 默认加载流程（三步）
 
-1. **先检索**：`python scripts/find-skill.py "用户需求关键词"` → 最多 5 条命中（技能路径 + 一句话 + 标签），输出约 1K 字符。
+1. **先检索**：`python scripts/find-skill.py "用户需求关键词"` → 最多 5 条命中（技能路径 + 一句话 + 标签），输出上限 400 字符。
 2. **只读命中的 1 个** `<category>/<skill>/SKILL.md`（单文件上限 14000 字符 / 500 行）。
 3. **需要完整参数或长示例**时，按该技能文末的链接读 `reference/*.md`，一次读一节。
 
@@ -58,6 +58,6 @@ Web 2D / 3D 地图                            ->  gis/openlayers、gis/cesiumjs
 
 ## 维护者
 
-- 新增或修改技能后：`python scripts/build-index.py .` 重建索引，`python scripts/validate-skills.py .` 校验（与 CI 一致）
+- 新增或修改技能后：`python scripts/build-index.py .` 重建索引，`python scripts/validate-skills.py .` 校验，`python scripts/eval-retrieval.py .` 跑检索基线，`python scripts/check-upstream.py . --audit` 核对上游来源（均与 CI 一致）
 - 上下文预算：根入口 ≤6000 字符；分类索引 ≤4000 字符；单技能 ≤14000 字符且 ≤500 行；超出必须拆到 `reference/`
 - 编写规范：[AUTHORING.md](./AUTHORING.md)

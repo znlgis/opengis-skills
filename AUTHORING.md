@@ -96,20 +96,23 @@ L3 技能按以下顺序组织（标题措辞可微调，语义必须齐备，�
 - 不要写会过期的相对表述（`目前最新`、`半年内会支持`、`下个版本将删除`）；旧 API 放 `<details><summary>旧写法（已弃用）</summary>` 折叠块，或直接删除。
 - 升级前先跑 `python scripts/check-upstream.py .` 看漂移，再按 `--json` 输出逐项核对。
 - 引用外部链接时给稳定地址（官方文档/仓库），不要给会变的搜索结果页。
+- 头部没有 GitHub 链接的技能，必须在 `scripts/upstream-sources.json` 里声明 `repo`/`pypi`/`npm`/`nuget`，或声明 `none` 并写明原因；`check-upstream.py --audit` 会拒绝未声明的技能。
 
 ## 6. 索引与统计
 
 索引分**生成物**与**手写文件**两类，生成物严禁手工编辑：
 
 - **手写**：根 `SKILL.md`（路由 + 分类表 + 常见任务）、8 个分类索引的技能表、`README.md`。新增/删除技能必须同步这三处，技能数（`Index of N skills` / `N 个技能` / 分类括号内数字）必须与实际一致（校验器核对）。
-- **生成**：`index/CATALOG.md`（120 技能全量目录）、`index/TAGS.md`（标签索引）、`index/skills.json`（机器索引）。改完 frontmatter 或分类表后执行 `python scripts/build-index.py .` 重建；CI 用 `--check` 阻止过期提交。
-- 根 `SKILL.md` 不再罗列 120 个技能明细，只链接分类索引与 `index/`；明细由 CATALOG 承担，按需检索走 `scripts/find-skill.py`。
+- **生成**：`index/CATALOG.md`（全量目录，技能数由生成器写入）、`index/TAGS.md`（标签索引）、`index/skills.json`（机器索引，含 frontmatter 与正文 `keywords`/`mentions` 词表）。改完 frontmatter 或分类表后执行 `python scripts/build-index.py .` 重建；CI 用 `--check` 阻止过期提交。
+- 根 `SKILL.md` 不再罗列技能明细，只链接分类索引与 `index/`；明细由 CATALOG 承担，按需检索走 `scripts/find-skill.py`。
 
 ## 7. 提交前自检
 
 ```bash
 python scripts/build-index.py . --check   # 生成的 index/ 是否最新（CI 同款）
 python scripts/validate-skills.py .        # 结构/frontmatter/预算/索引/链接，CI 同款
+python scripts/eval-retrieval.py .         # 检索基线：top-1/top-3/拒答/注入字符，CI 同款
+python scripts/check-upstream.py . --audit # 上游来源声明覆盖，离线，CI 同款
 python scripts/check-upstream.py .         # 上游最新版本漂移（需联网）
 python scripts/check-links.py .            # 外部链接连通性（可选，需联网）
 

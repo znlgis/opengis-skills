@@ -466,7 +466,7 @@ def index_targets(root, index, text, report):
 
 
 def validate_count(description, expected, relative, report):
-    for pattern in [r"Index of (\d+) skills", r"(\d+) 个技能"]:
+    for pattern in [r"Index of (\d+) skills", r"(\d+) 个技能", r"(\d+) 个项目技能"]:
         for match in re.finditer(pattern, description):
             if int(match.group(1)) != expected:
                 report.error(relative, "description advertises " + match.group(1) + " skills but repository has " + str(expected))
@@ -663,6 +663,8 @@ def main():
 
     readme = root / "README.md"
     if readme.is_file():
+        readme_text = readme.read_text(encoding="utf-8")
+        validate_count(readme_text, total, Path("README.md"), report)
         linked = set()
         in_code = False
         for line in readme.read_text(encoding="utf-8").splitlines():
