@@ -1,6 +1,6 @@
 ---
 name: ruoyi-cloud
-description: "Use when scaffolding a Java Spring Cloud microservice backend — Nacos discovery and config, Spring Cloud Gateway auth filter, Sentinel rate limiting, Seata distributed transactions, RBAC menus, code generator for CRUD plus Vue pages. RuoYi-Cloud v3.6.8 (master poms: Spring Boot 4.1.0, Spring Cloud 2025.1.2, Nacos 3.x, JDK 17). Also for services not registering in Nacos, 401 loops from token TTL drift, Seata rollback not firing on tx-service-group mismatch, and RuoYi UI vs Vue3 repo confusion."
+description: "Use when scaffolding a Java Spring Cloud microservice backend — Nacos discovery and config, Spring Cloud Gateway auth filter, Sentinel rate limiting, Seata distributed transactions, RBAC menus, code generator for CRUD plus Vue pages. RuoYi-Cloud v3.6.9 (master poms: Spring Boot 4.1.2, Spring Cloud 2025.1.4, Nacos 3.x, JDK 17). Also for services not registering in Nacos, 401 loops from token TTL drift, Seata rollback not firing on tx-service-group mismatch, and RuoYi UI vs Vue3 repo confusion."
 license: MIT
 metadata:
   category: others
@@ -19,7 +19,7 @@ metadata:
 >
 > **包管理器：** Maven（后端）+ npm（`ruoyi-ui` 前端）/ Docker Compose（`docker/docker-compose.yml`）
 >
-> **版本：** v3.6.8（发布于 2026-03-29，截至 2026-11 仍是最新正式 tag；`pom.xml` 的 `<version>` 仍为 3.6.8，但 `master` 的依赖已升到 Spring Boot 4.1.0 / Spring Cloud 2025.1.2 / Spring Cloud Alibaba 2025.1.0.0，JDK 17；`v3.6.8` tag 对应的是 Spring Boot 4.0.3 / Spring Cloud 2025.1.0）
+> **版本：** v3.6.9（截至 2026-12 最新正式 tag，2026-12 发布；`pom.xml` 的 `<version>` 为 3.6.9，`master` 依赖已升到 Spring Boot 4.1.2 / Spring Cloud 2025.1.4 / Spring Cloud Alibaba 2025.1.0.0，JDK 17；`v3.6.9` tag 对应 Spring Boot 4.1.2 等新版依赖）
 
 ## 概述
 
@@ -39,11 +39,11 @@ RuoYi-Cloud 主要特性：
 
 | 组件 | 版本 |
 |------|------|
-| RuoYi-Cloud | 3.6.8（最新 tag，2026-03-29） |
-| Spring Boot | 4.1.0（`master` 的 `pom.xml`；`v3.6.8` tag 为 4.0.3）/ 3.5.16（`springboot3` 分支） |
-| Spring Cloud | 2025.1.2（`master`；`v3.6.8` tag 为 2025.1.0） |
+| RuoYi-Cloud | 3.6.9（最新 tag，2026-12） |
+| Spring Boot | 4.1.2（`master` 与 `v3.6.9` tag）/ 3.5.16（`springboot3` 分支） |
+| Spring Cloud | 2025.1.4（`master` 与 `v3.6.9` tag） |
 | Spring Cloud Alibaba | 2025.1.0.0 |
-| JDK | 17（v3.6.8 的 `java.version`；老分支为 8） |
+| JDK | 17（v3.6.9 的 `java.version`；老分支为 8） |
 | Maven | 3.9+ |
 | MySQL | 5.7+ / 8.0 |
 | Redis | 5.0+ |

@@ -13,7 +13,7 @@ metadata:
 >
 > **最新版本：** 3.3.0-alpha.20（2026-11-08，npm `kepler.gl` `latest` 标签与 [GitHub Release v3.3.0-alpha.20](https://github.com/keplergl/kepler.gl/releases) 一致；仍为 3.3 预发布线，4.0 尚无稳定版）
 >
-> **PyPI：** `keplergl` 0.4.0（Jupyter 小组件，版本节奏落后于前端，截至 2026-11）
+> **PyPI：** `keplergl` 0.4.0（Jupyter 小组件，版本节奏落后于前端，截至 2026-12）
 >
 > **许可证：** MIT
 

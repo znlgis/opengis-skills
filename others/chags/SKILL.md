@@ -15,7 +15,7 @@ metadata:
 >
 > **包管理器：** pnpm 11.22.0（`packageManager` 字段锁版本）+ Node.js 24
 >
-> **版本：** `v0.1.3`（2026-10-28，[GitHub Releases](https://github.com/znlgis/CHAGS/releases)；仓库根 `package.json` 的 version 为 0.1.0，截至 2026-11 仍为最新正式 tag）
+> **版本：** `v0.1.3`（2026-10-28，[GitHub Releases](https://github.com/znlgis/CHAGS/releases)；仓库根 `package.json` 的 version 为 0.1.0，截至 2026-12 仍为最新正式 tag）
 >
 > **许可证：** MIT
 

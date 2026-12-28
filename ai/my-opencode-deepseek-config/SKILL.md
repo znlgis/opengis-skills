@@ -9,13 +9,13 @@ metadata:
 
 > **项目地址：** <https://github.com/znlgis/my-opencode-deepseek-config>
 >
-> **最新版本：** v5.0.0（仓库最新 tag，截至 2026-11，[Releases](https://github.com/znlgis/my-opencode-deepseek-config/releases)）｜ **代码基线：** `main`（截至 2026-11，v5.0.0 之后新增 `#max` thinking 档并重平衡 Agent 档位，见 commit `feat(config): add max thinking tier, rebalance agent tiers`）
+> **最新版本：** v7.3.0（仓库最新 tag，截至 2026-12，[Releases](https://github.com/znlgis/my-opencode-deepseek-config/releases/tag/v7.3.0)）｜ **代码基线：** `main`（截至 2026-12；v5.0.0 之后跨 v6/v7 多轮迭代，升级前先看 Release 说明与仓库 README 的 `opencode/` 配置迁移提示）
 >
 > **许可证：** MIT
 >
 > **文档：** <https://github.com/znlgis/my-opencode-deepseek-config/blob/main/README.md>（中英双语）
 >
-> **前置条件：** OpenCode **v2**（npm `@opencode/cli` 最新 2.2.7，截至 2026-11；以本机 `opencode --version` 为准；1.18.x 及更早不再支持）、DeepSeek API Key（<https://platform.deepseek.com/api_keys>）
+> **前置条件：** OpenCode **v2**（npm `@opencode/cli` 最新 2.6.7，截至 2026-12；以本机 `opencode --version` 为准；1.18.x 及更早不再支持）、DeepSeek API Key（<https://platform.deepseek.com/api_keys>）
 
 ## 概述
 

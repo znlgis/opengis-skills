@@ -9,9 +9,9 @@ metadata:
 
 > **项目地址：** <https://github.com/qgis/QGIS>
 >
-> **官方文档：** <https://docs.qgis.org/4.2/en/docs/server_manual/>（4.2 文档挂在 `/testing/` 路径下；`/latest/` 重定向到 3.44 LTR 手册，查 LTR 行为时用 <https://docs.qgis.org/3.44/en/docs/server_manual/>）
+> **官方文档：** <https://docs.qgis.org/4.4/en/docs/server_manual/>（4.4 文档；查 LTR 行为时用 <https://docs.qgis.org/3.44/en/docs/server_manual/>）
 >
-> **最新版本：** 4.2.3（官网 Latest Release）；LTR 3.44.15（截至 2026-11，实测 `qgis/qgis` 镜像 tag 与 <https://qgis.org/download/>）
+> **最新版本：** 4.4.0（2026-11-20 发布，官网 Latest Release）；LTR 3.44.16（截至 2026-12，核对 <https://qgis.org/download/>）
 >
 > **许可证：** GPL-2.0
 
@@ -115,7 +115,7 @@ WMTS 的 `TILEMATRIXSET` 定义金字塔所用 CRS（形如 `EPSG:XXXX`），`TI
 
 OGC API - Features（OAPIF，旧称 WFS3）是面向 REST 的 JSON/HTML 接口，按项目发布，服务根为 `/wfs3`（如 `/wfs3/collections`、`/wfs3/collections/{id}/items`），`/wfs3/api` 提供自描述文档，支持 `limit`、`bbox`、`datetime` 等查询参数。该服务是否可用取决于项目 `OWS Server` 页的发布设置。
 
-> 官方注意：OAPIF 遵循 OpenAPI 规范，不接受额外查询参数，因此**不建议**在 URL 里暴露 `MAP`；改用 `QGIS_PROJECT_FILE` 环境变量或 Web 服务器重写规则指定项目（实测 QGIS 3.44/4.2 Server 手册 "OGC API Features" 一节）。
+> 官方注意：OAPIF 遵循 OpenAPI 规范，不接受额外查询参数，因此**不建议**在 URL 里暴露 `MAP`；改用 `QGIS_PROJECT_FILE` 环境变量或 Web 服务器重写规则指定项目（见 QGIS 3.44/4.4 Server 手册 "OGC API Features" 一节）。
 
 ### 在项目中启用服务
 
@@ -208,7 +208,7 @@ location /qgis {
 ## AI 使用建议
 
 - **执行环境**：命令在终端 / shell 中执行（Windows 用 PowerShell），Windows 上 `curl` 要写 `curl.exe`；Apache/Nginx 片段属于目标服务器配置，本机会话改不了远端，需在主机上执行或用容器验证。
-- **先探测版本**：用同一安装的 `qgis --version` / `qgis_process --version`（或 `dpkg -l qgis-server`、容器镜像 tag）确认服务端版本；Debian/Ubuntu 的服务入口是 `/usr/lib/cgi-bin/qgis_mapserv.fcgi`，直接执行返回 `ServiceExceptionReport` 即安装可用。本技能覆盖 4.2.3（最新）与 3.44.15（LTR），生成项目的 QGIS Desktop 与服务端大版本应一致。
+- **先探测版本**：用同一安装的 `qgis --version` / `qgis_process --version`（或 `dpkg -l qgis-server`、容器镜像 tag）确认服务端版本；Debian/Ubuntu 的服务入口是 `/usr/lib/cgi-bin/qgis_mapserv.fcgi`，直接执行返回 `ServiceExceptionReport` 即安装可用。本技能覆盖 4.4.0（最新）与 3.44.16（LTR），生成项目的 QGIS Desktop 与服务端大版本应一致。
 - **验证服务**：先 `curl "http://localhost/cgi-bin/qgis_mapserv.fcgi?MAP=/data/world.qgz&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities"` 存盘后核对 `<Service>` 与 `<Layer>` 清单，再测 `GetMap` 出图（导出的 PNG 要实际打开看是否空白）、`GetFeature`、`GetTile`。
 - **常见报错**：`Service unknown or unsupported` 是缺 `SERVICE`/`MAP` 参数而非服务故障；`GetMap` 空白先查 `MAP` 路径可读性与项目 `OWS Server` 页的 `published` 勾选，再查 CRS/`BBOX`。
 - **日志与生效**：`QGIS_SERVER_LOG_STDERR=1` 交给 journald 或容器日志；`QGIS_SERVER_LOG_FILE` 已废弃，不要再用；`QGIS_SERVER_*` 改动要重启 FCGI 进程（或容器）才生效。

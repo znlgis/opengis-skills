@@ -1,6 +1,6 @@
 ---
 name: qcad
-description: "Use when editing or batch-converting DXF/DWG drawings with QCAD 27.0 — RAddObjectsOperation scripting, dwginfo/dwg2pdf/dwg2svg console tools, or version conversion through `qcad -no-gui -autostart SaveAs.js -filter`; also when dwg2pdf/dwg2svg are missing because they ship only with QCAD Professional, when a PDF export drops white entities, or when `-no-gui` runs never exit. QCAD: 2D CAD whose native format is DXF, scriptable via ECMAScript."
+description: "Use when editing or batch-converting DXF/DWG drawings with QCAD 27.1 — RAddObjectsOperation scripting, dwginfo/dwg2pdf/dwg2svg console tools, or version conversion through `qcad -no-gui -autostart SaveAs.js -filter`; also when dwg2pdf/dwg2svg are missing because they ship only with QCAD Professional, when a PDF export drops white entities, or when `-no-gui` runs never exit. QCAD: 2D CAD whose native format is DXF, scriptable via ECMAScript."
 license: MIT
 metadata:
   category: cad
@@ -17,7 +17,7 @@ metadata:
 >
 > **许可证：** GPL-3.0（社区版）；Pro 版商业许可
 >
-> **最新版本：** 27.0.4（2026-11-10，自 27.0.0 起改用日历版本号，取代 3.33.x；见 [Changelog](https://qcad.org/en/changelog) 与 [Releases](https://github.com/qcad/qcad/releases)，截至 2026-11）
+> **最新版本：** 27.1.0（2026-12-11，自 27.0.0 起改用日历版本号，取代 3.33.x；见 [Changelog](https://qcad.org/en/changelog) 与 [Releases](https://github.com/qcad/qcad/releases/tag/v27.1.0.0)，截至 2026-12）
 
 ## 概述
 

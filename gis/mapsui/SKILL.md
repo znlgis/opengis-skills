@@ -1,6 +1,6 @@
 ---
 name: mapsui
-description: "Use when embedding interactive 2D maps in .NET desktop (WPF/WinUI/WinForms) or mobile (MAUI/Avalonia/Blazor) apps with Mapsui 5.1.0 (net8.0/net9.0) — Mapsui.Wpf/Mapsui.Maui packages, Map and Layers, OpenStreetMap.CreateTileLayer, Shapefile/GeoJSON via Mapsui.Nts, SphericalMercator.FromLonLat, or fixing a blank MapControl."
+description: "Use when embedding interactive 2D maps in .NET desktop (WPF/WinUI/WinForms) or mobile (MAUI/Avalonia/Blazor) apps with Mapsui 5.3.0 (net8.0/net9.0) — Mapsui.Wpf/Mapsui.Maui packages, Map and Layers, OpenStreetMap.CreateTileLayer, Shapefile/GeoJSON via Mapsui.Nts, SphericalMercator.FromLonLat, or fixing a blank MapControl."
 license: MIT
 metadata:
   category: gis
@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** <https://mapsui.com/v5/documentation/index.html>
 >
-> **最新版本：** 5.1.0（截至 2026-11，[NuGet `Mapsui`](https://www.nuget.org/packages/Mapsui) 稳定版；上游 5.2.0-beta.1 为预发布，未计入）
+> **最新版本：** 5.3.0（截至 2026-12，[NuGet `Mapsui`](https://www.nuget.org/packages/Mapsui) 稳定版，2026-12-14；5.4.0-beta.3 为预发布，未计入）；5.2/5.3 为次版本升级，升级前先核对各子包的 SkiaSharp/MAUI 依赖约束
 >
 > **许可证：** MIT
 
@@ -30,22 +30,22 @@ metadata:
 
 ```bash
 # 按 UI 框架选一个
-dotnet add package Mapsui.Wpf --version 5.1.0      # WPF（net8.0-windows / net9.0-windows）
-dotnet add package Mapsui.Maui --version 5.1.0     # MAUI，或 Mapsui.Avalonia / Mapsui.WinUI / Mapsui.Blazor
+dotnet add package Mapsui.Wpf --version 5.3.0      # WPF（net8.0-windows / net9.0-windows）
+dotnet add package Mapsui.Maui --version 5.3.0     # MAUI，或 Mapsui.Avalonia / Mapsui.WinUI / Mapsui.Blazor
 # 按数据源按需追加
-dotnet add package Mapsui.Tiling --version 5.1.0   # 瓦片底图
-dotnet add package Mapsui.Nts --version 5.1.0      # NTS 几何 / Shapefile
+dotnet add package Mapsui.Tiling --version 5.3.0   # 瓦片底图
+dotnet add package Mapsui.Nts --version 5.3.0      # NTS 几何 / Shapefile
 ```
 
 ### 验证
 
 ```bash
 dotnet --list-sdks                        # 需 .NET 8/9 SDK
-dotnet restore                            # 能解析 Mapsui 5.1.0 即包可用
+dotnet restore                            # 能解析 Mapsui 5.3.0 即包可用
 dotnet build                              # 编译通过后才进入渲染验证
 ```
 
-> 所有 `Mapsui.*` 子包版本必须一致（同样写 5.1.0），混版会在运行时抛类型加载异常。
+> 所有 `Mapsui.*` 子包版本必须一致（同样写 5.3.0），混版会在运行时抛类型加载异常。
 
 ---
 
@@ -302,7 +302,7 @@ map.ZoomToExtents();
 
 ## AI 使用建议
 
-- **执行环境**：先 `dotnet --list-sdks`；Mapsui 5.1.0 的目标框架是 net8.0/net9.0（`Mapsui.Wpf` 为 net8.0-windows/net9.0-windows），低于 .NET 8 的工程不能直接引用。命令在终端中执行，例如 `dotnet add package Mapsui.Wpf --version 5.1.0`。
+- **执行环境**：先 `dotnet --list-sdks`；Mapsui 5.3.0 的目标框架仍为 net8.0/net9.0（`Mapsui.Wpf` 为 net8.0-windows/net9.0-windows），低于 .NET 8 的工程不能直接引用。命令在终端中执行，例如 `dotnet add package Mapsui.Wpf --version 5.3.0`。
 - **验证产物**：`dotnet build` 只证明编译通过；无头渲染用 `Mapsui.Rendering.Skia.MapRenderer.RenderToBitmapStream(map, ...)` 输出 PNG 的 MemoryStream（参数以 IntelliSense 为准），落盘后打开 PNG 检查；WinForms/WPF 窗口 AI 助手 看不到，需用户运行后提供截图。
 - **投影**：定位坐标必须 `SphericalMercator.FromLonLat(lon, lat)` 转换，直接用经纬度会定位到南太平洋。
 - **数据**：Shapefile 中文要设 `ShapeFile.Encoding`（UTF8 或 GBK）；矢量要素装 `Mapsui.Nts`，瓦片装 `Mapsui.Tiling`，UI 包装 `Mapsui.Wpf`/`Mapsui.Maui`。

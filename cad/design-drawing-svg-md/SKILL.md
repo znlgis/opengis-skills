@@ -17,7 +17,7 @@ metadata:
 >
 > **适用输入：** 矢量线画 + 无文字层的 PDF 工程图（彩色分层或单色均可）。
 >
-> **最新版本：** PyMuPDF 2.1（2026-11-02，[PyPI](https://pypi.org/project/PyMuPDF/)；脚本已按新包名 `import pymupdf`，不再使用旧的 `import fitz` 别名，截至 2026-11）
+> **最新版本：** PyMuPDF 2.3（2026-12-18，[PyPI](https://pypi.org/project/PyMuPDF/)；脚本已按新包名 `import pymupdf`，不再使用旧的 `import fitz` 别名，截至 2026-12）
 >
 > **包管理器：** `pip install pymupdf numpy scipy pillow`
 >

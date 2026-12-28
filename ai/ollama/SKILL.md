@@ -1,6 +1,6 @@
 ---
 name: ollama
-description: "Use when running local LLMs — ollama pull/run/ps, Modelfile templates, /api/generate|chat|embed NDJSON streaming, OpenAI-compatible /v1/chat/completions and /v1/responses, tuning num_ctx/num_gpu/keep_alive and OLLAMA_* env vars; also for `connection refused` on 127.0.0.1:11434, OOM on a model that does not fit VRAM, CPU-only inference despite a GPU, and pull timeouts behind a proxy. Ollama v0.40.16."
+description: "Use when running local LLMs — ollama pull/run/ps, Modelfile templates, /api/generate|chat|embed NDJSON streaming, OpenAI-compatible /v1/chat/completions and /v1/responses, tuning num_ctx/num_gpu/keep_alive and OLLAMA_* env vars; also for `connection refused` on 127.0.0.1:11434, OOM on a model that does not fit VRAM, CPU-only inference despite a GPU, and pull timeouts behind a proxy. Ollama v0.40.26."
 license: MIT
 metadata:
   category: ai
@@ -15,11 +15,11 @@ metadata:
 >
 > **许可证：** MIT
 >
-> **最新版本：** v0.40.16（截至 2026-11，实测 `releases/latest` 重定向；2026-11-09 发布，v0.40.17 仍为 `-rc0` 预发布；见 [GitHub Releases](https://github.com/ollama/ollama/releases)）
+> **最新版本：** v0.40.26（截至 2026-12；2026-12-24 发布，见 [GitHub Releases](https://github.com/ollama/ollama/releases/tag/v0.40.26)）
 >
-> **npm SDK：** `ollama`（0.6.4，实测 npm registry）
+> **npm SDK：** `ollama`（0.6.5，实测 npm registry）
 
-> **v0.40.16 变化（可选读）**：新增 Ripple Preview（65B 稠密模型，面向 agentic coding，`ollama run ripple-preview`）；Qwen3.8 Flash Next 在 Apple silicon 上少占约 27 GiB 内存；`ollama launch claude` 总是把 Claude Code 路由到所选模型；`/v1/responses` 遵守 truncation、不再静默截断；`/v1/models` 无模型时返回空数组而非 null；支持 Windows on ARM 的 CUDA 13.5。
+> **v0.40.x 变化（可选读）**：v0.40.26 修复工具调用、MLX 缓存与 Responses API 流式；0.40.16 新增 Ripple Preview（65B 稠密模型，`ollama run ripple-preview`）；Qwen3.8 Flash Next 在 Apple silicon 上少占约 27 GiB 内存；`ollama launch claude` 总是把 Claude Code 路由到所选模型；`/v1/responses` 遵守 truncation、不再静默截断；`/v1/models` 无模型时返回空数组而非 null；支持 Windows on ARM 的 CUDA 13.5。
 
 ## 概述
 
@@ -407,7 +407,7 @@ curl http://localhost:11434/api/embed -d '{
 2. **模型先拉后用**：任何 API / SDK 调用前先 `ollama pull <model>`，避免运行时才暴露模型缺失
 3. **调试用 CLI，集成交付用 API**：交互调试用 `ollama run`，代码集成用 `/api/chat` 或 OpenAI 兼容层
 4. **参数改动小步走**：每次只调一个参数（num_ctx / num_gpu / keep_alive），用 `eval_count` 与 `eval_duration` 量化对比
-5. **版本敏感**：Ollama 迭代快（当前 v0.40.16），API 字段与 CLI 命令以当前版本的 `--help` 与官方文档为准
+5. **版本敏感**：Ollama 迭代快（当前 v0.40.26），API 字段与 CLI 命令以当前版本的 `--help` 与官方文档为准
 
 ### 关键模式与常见陷阱
 

@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** <https://github.com/znlgis/geometry-api-net/wiki>
 >
-> **最新版本：** 1.0.9（2026-09-21 发布，[NuGet](https://www.nuget.org/packages/OpenGIS.Esri.Geometry.Core)；截至 2026-11）
+> **最新版本：** 1.0.9（2026-09-21 发布，[NuGet](https://www.nuget.org/packages/OpenGIS.Esri.Geometry.Core)；截至 2026-12）
 >
 > **许可证：** LGPL-2.1
 >

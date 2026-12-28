@@ -17,7 +17,7 @@ metadata:
 >
 > **许可证：** GPL-2.0
 >
-> **最新版本：** v2.2.1.6（2026-10-17 发布，截至 2026-11，见 [GitHub Releases](https://github.com/LibreCAD/LibreCAD/releases)；`2.2.1-latest` 为更新中的候选线）
+> **最新版本：** v2.2.1.7（2026-12-25 发布，2.2.1 稳定线维护版，截至 2026-12，见 [GitHub Release v2.2.1.7](https://github.com/LibreCAD/LibreCAD/releases/tag/v2.2.1.7)；`2.2.1-latest` 为更新中的候选线）
 
 ## 概述
 

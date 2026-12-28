@@ -17,7 +17,7 @@ metadata:
 >
 > **运行时：** .NET Framework 4.8（AutoCAD 2025 及以上插件按 .NET 8.0 运行，安装程序自动处理）｜ **CAD 平台：** AutoCAD 2019/2021/2025/2027、ZWCAD 2022+、GstarCAD
 >
-> **最新版本：** 商业闭源，不发布公开版本号；安装包与更新由桌面客户端下发（AutoUpdater.NET + 阿里云 OSS），以官网 <https://shandianweihu.com/> 与客户端显示为准（截至 2026-11）
+> **最新版本：** 商业闭源，不发布公开版本号；安装包与更新由桌面客户端下发（AutoUpdater.NET + 阿里云 OSS），以官网 <https://shandianweihu.com/> 与客户端显示为准（截至 2026-12）
 
 ## 概述
 

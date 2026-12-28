@@ -1,6 +1,6 @@
 ---
 name: geotools
-description: "Use when building Java GIS apps on GeoTools 35.2 (JDK 17) — org.geotools:gt-main / gt-shapefile / gt-geopkg / gt-epsg-hsql from repo.osgeo.org (not Maven Central), CQL/ECQL filters, CRS.decode plus JTS.transform reprojection, StreamingRenderer PNG output, and disposing DataStore/SimpleFeatureIterator."
+description: "Use when building Java GIS apps on GeoTools 35.3 (JDK 17) — org.geotools:gt-main / gt-shapefile / gt-geopkg / gt-epsg-hsql from repo.osgeo.org (not Maven Central), CQL/ECQL filters, CRS.decode plus JTS.transform reprojection, StreamingRenderer PNG output, and disposing DataStore/SimpleFeatureIterator."
 license: MIT
 metadata:
   category: gis
@@ -11,7 +11,7 @@ metadata:
 >
 > **Maven GroupId：** `org.geotools`
 >
-> **最新版本：** 35.2（2026-10-16，截至 2026-11，[OSGeo Maven 仓库](https://repo.osgeo.org/repository/release/)）
+> **最新版本：** 35.3（2026-12-16，截至 2026-12，[OSGeo Maven 仓库](https://repo.osgeo.org/repository/release/)；[Release 35.3](https://github.com/geotools/geotools/releases/tag/35.3) 为缺陷修复）
 >
 > **许可证：** LGPL 2.1
 >
@@ -55,7 +55,7 @@ GeoTools 发布在 OSGeo Maven 仓库，需在 `pom.xml` 中添加：
 
 ```xml
 <properties>
-    <geotools.version>35.2</geotools.version><!-- 最新稳定版；版本列表见 https://geotools.org/ -->
+    <geotools.version>35.3</geotools.version><!-- 最新稳定版；版本列表见 https://geotools.org/ -->
 </properties>
 
 <dependencies>
@@ -295,7 +295,7 @@ store.dispose();
 
 - **本技能的组织**：主文件给高频用法，完整参数表与高级示例在 `reference/raster-rendering.md`、`reference/vector-io.md`，需要时再展开；示例工程与生成的数据写到工作目录，不要改动技能目录本身。
 - **执行环境**：命令在终端 / shell 中执行；先 `java -version` 与 `mvn -v` 确认 JDK 17，35.x 在 JDK 8/11 下编译即失败。
-- **先探测版本**：`mvn dependency:tree -Dincludes=org.geotools` 确认解析到 35.2 且未被其他依赖压回旧版；`pom.xml` 里必须有指向 `repo.osgeo.org/repository/release/` 的 `<repository>`。
+- **先探测版本**：`mvn dependency:tree -Dincludes=org.geotools` 确认解析到 35.3 且未被其他依赖压回旧版；`pom.xml` 里必须有指向 `repo.osgeo.org/repository/release/` 的 `<repository>`。
 - **验证产物**：`mvn -q -DskipTests package` 后跑最小读图层程序（`FileDataStoreFinder` → `getFeatures()` → 打印 count 与 CRS）或 `mvn -q test`；`CRS.decode("EPSG:4326")` 抛异常说明缺 `gt-epsg-hsql`。
 - **常见失败信号**：`getDataStore()` 返回 null 或报找不到工厂，是 SPI 模块没进 classpath；出现 `com.vividsolutions.jts` 是包名没升级（GeoTools 20+ 用 `org.locationtech.jts`）。
 - **安全与权限**：测试别全量加载要素到内存（用 `Query` 限制属性与 bbox）；连接串/密码不要回显，对生产库批量写入前先向用户确认。

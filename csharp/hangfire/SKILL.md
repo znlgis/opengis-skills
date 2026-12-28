@@ -13,9 +13,9 @@ metadata:
 >
 > **NuGet：** `Hangfire.Core` 1.8.25（核心）、`Hangfire.AspNetCore` 1.8.25（ASP.NET Core 宿主）
 >
-> **存储/配套：** `Hangfire.SqlServer` 1.8.25、`Hangfire.PostgreSql` 1.21.1、`Hangfire.InMemory` 1.0.0、`Hangfire.Dashboard.BasicAuthorization` 1.0.2（截至 2026-11，[NuGet 实测](https://www.nuget.org/packages/Hangfire.Core)）
+> **存储/配套：** `Hangfire.SqlServer` 1.8.25、`Hangfire.PostgreSql` 1.21.1、`Hangfire.InMemory` 1.0.0、`Hangfire.Dashboard.BasicAuthorization` 1.0.2（截至 2026-12，[NuGet 实测](https://www.nuget.org/packages/Hangfire.Core)）
 >
-> **目标框架：** `Hangfire.Core` 提供 netstandard1.3 / netstandard2.0 与 .NET Framework 4.5.1 / 4.6 资产；.NET Core 3.0+、.NET 5-10 经 netstandard2.0 兼容（截至 2026-11 以 nuspec 实测）
+> **目标框架：** `Hangfire.Core` 提供 netstandard1.3 / netstandard2.0 与 .NET Framework 4.5.1 / 4.6 资产；.NET Core 3.0+、.NET 5-10 经 netstandard2.0 兼容（截至 2026-12 以 nuspec 实测）
 >
 > **许可证：** LGPL-3.0
 

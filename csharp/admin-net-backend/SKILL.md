@@ -13,7 +13,7 @@ metadata:
 >
 > **后端代码目录：** `Admin.NET/`（.NET 解决方案）
 >
-> **最新版本：** v2.4.x（`Web/package.json` 为 2.4.33；后端 `*.csproj` 的 TFM 为 `net8.0;net10.0`；取自[上游](https://github.com/zuohuaijun/Admin.NET)与 [znlgis 维护分支](https://github.com/znlgis/Admin.NET)的 `v2`，截至 2026-11 实测）
+> **最新版本：** v2.4.x（`Web/package.json` 为 2.4.33；后端 `*.csproj` 的 TFM 为 `net8.0;net10.0`；取自[上游](https://github.com/zuohuaijun/Admin.NET)与 [znlgis 维护分支](https://github.com/znlgis/Admin.NET)的 `v2`，截至 2026-12 实测）
 >
 > **在线文档：** <https://adminnet.top/>
 >

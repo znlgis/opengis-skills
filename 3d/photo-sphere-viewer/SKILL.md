@@ -19,7 +19,7 @@ metadata:
 >
 > **许可证：** MIT
 >
-> **最新版本：** v5.15.1（截至 2026-11，npm `@photo-sphere-viewer/core` 与 [GitHub Releases](https://github.com/mistic100/Photo-Sphere-Viewer/releases) 一致）
+> **最新版本：** v5.15.1（截至 2026-12，npm `@photo-sphere-viewer/core` 与 [GitHub Releases](https://github.com/mistic100/Photo-Sphere-Viewer/releases) 一致）
 
 ## 概述
 

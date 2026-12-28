@@ -13,7 +13,7 @@ metadata:
 >
 > **许可证：** MIT
 >
-> **最新版本：** v2.2.7（截至 2026-11，npm `@opencode/cli` latest 与仓库 tag `v2.2.7` 一致，2026-11-10 发布；GitHub `releases/latest` 指向的仍是 V1 线 `v1.19.5`，不要据此判断 V2 版本）；迭代快，以本机 `opencode --version` 为准
+> **最新版本：** v2.6.7（截至 2026-12，npm `@opencode/cli` latest 与仓库 tag `v2.6.7` 一致，2026-12-22 发布，[Release](https://github.com/anomalyco/opencode/releases/tag/v2.6.7)；GitHub `releases/latest` 仍可能指向 V1 线，不要据此判断 V2 版本）；迭代快，以本机 `opencode --version` 为准
 
 > **注意：** OpenCode 迭代非常快，命令、配置字段与模型名称请以你当前版本的 `opencode --help`、TUI 内 `/help` 及在线 JSON Schema 为准。
 

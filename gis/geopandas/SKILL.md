@@ -1,6 +1,6 @@
 ---
 name: geopandas
-description: "Use when doing vector spatial analysis in Python — gpd.read_file/to_file via pyogrio (GPKG, Shapefile, GeoParquet 2.0), sjoin/sjoin_nearest, overlay, clip, dissolve, make_grid, to_crs vs set_crs, gdf.plot choropleth; also for CRSError from a missing PROJ data dir, area/distance computed in degrees, or GeoDataFrame geometry-column conflicts. GeoPandas 1.2.0 extends pandas DataFrames with geometry columns."
+description: "Use when doing vector spatial analysis in Python — gpd.read_file/to_file via pyogrio (GPKG, Shapefile, GeoParquet 2.0), sjoin/sjoin_nearest, overlay, clip, dissolve, make_grid, to_crs vs set_crs, gdf.plot choropleth; also for CRSError from a missing PROJ data dir, area/distance computed in degrees, or GeoDataFrame geometry-column conflicts. GeoPandas 1.2.1 extends pandas DataFrames with geometry columns."
 license: MIT
 metadata:
   category: gis
@@ -13,7 +13,7 @@ metadata:
 >
 > **官网：** <https://geopandas.org>
 >
-> **最新版本：** 1.2.0（截至 2026-11，[PyPI](https://pypi.org/project/geopandas/) / [Release notes](https://geopandas.org/en/stable/docs/changelog.html)）
+> **最新版本：** 1.2.1（截至 2026-12，[PyPI](https://pypi.org/project/geopandas/) / [Release notes](https://geopandas.org/en/stable/docs/changelog.html)）
 >
 > **许可证：** BSD-3-Clause
 
@@ -52,7 +52,7 @@ python -c "import geopandas as gpd; gpd.show_versions()"
 | `numpy` | >= 2 | 数组运算 |
 | `packaging` | — | 版本解析 |
 
-以上为 1.2.0 `pyproject.toml` 的实测下限。
+以上为 1.2.1 `pyproject.toml` 的实测下限。
 
 | 可选依赖 | 用途 |
 |----------|------|
@@ -280,6 +280,18 @@ geojson_str = gdf.to_json()
 gdf.to_postgis("table_name", engine, if_exists="replace")
 ```
 
+### 区县点位统计（点数统计示例）
+
+```python
+# 将 POI 点按行政区面统计：每个区县有多少个点（点数）
+districts = gpd.read_file("districts.gpkg")      # 区县多边形，含 district 字段
+pois = gpd.read_file("pois.gpkg").to_crs(districts.crs)
+joined = gpd.sjoin(pois, districts[["district", "geometry"]], how="inner", predicate="within")
+counts = joined.groupby("district").size().rename("点数").reset_index()
+print(counts.sort_values("点数", ascending=False))
+# 也可用 overlay(pois, districts, how="intersection") 做面/点叠加后统计
+```
+
 ### 可视化
 
 ```python
@@ -322,7 +334,7 @@ m = gdf.explore(column="population", cmap="viridis",
 | `buffer(resolution=...)` 出现弃用警告 | 1.2 起 `resolution` 被弃用，向 shapely 命名惯例对齐 | 改用 `quad_segs` 参数 |
 | `DriverError` 无法写入 | 驱动不支持或文件被占用 | 检查驱动名拼写、关闭已打开的文件 |
 | `align=True` 导致意外 NaN | 二元操作默认按索引对齐 | 传入 `align=False` 或重置索引 |
-| `AttributeError: module 'geopandas' has no attribute 'make_grid'` / `read_file_info` | 装的是 1.2 之前的版本（`make_grid`、`read_file_info` 均为 1.2 新增） | `python -c "import geopandas; print(geopandas.__version__)"` 确认，升级到 1.2.0+ |
+| `AttributeError: module 'geopandas' has no attribute 'make_grid'` / `read_file_info` | 装的是 1.2 之前的版本（`make_grid`、`read_file_info` 均为 1.2 新增） | `python -c "import geopandas; print(geopandas.__version__)"` 确认，升级到 1.2.1+ |
 | `CRSError: Invalid projection` / PROJ 数据目录缺失 | pyproj 自带 PROJ data 未生效，或混用了 conda/pip 两套环境 | `pyproj.datadir.get_data_dir()` 查目录；重装 pyproj/pyogrio 或统一用 conda-forge 环境 |
 | `to_parquet` 写了 `schema_version="2.0.0"` 但下游读不了 | GeoParquet 2.0 仍新，部分读者只认 1.0/1.1 | 不传 `schema_version` 用默认 1.1.0，或显式写 `"1.0.0"` 兼容老读者 |
 
@@ -330,7 +342,7 @@ m = gdf.explore(column="population", cmap="viridis",
 
 - **本技能的组织**：主文件给高频用法，完整参数表与高级示例在 `reference/core-api.md`，需要时再展开；示例工程与生成的数据写到工作目录，不要改动技能目录本身。
 - **执行环境**：命令在终端 / shell 中执行（Windows 用 PowerShell）；不要假设 `python` 是 QGIS/GDAL 自带的解释器，先 `python -c "import sys; print(sys.executable, sys.version)"`。
-- **先探测版本**：`python -c "import geopandas as gpd; print(gpd.__version__, gpd.options.io_engine)"`；本技能按 1.2.0 / Python >= 3.11 编写，低版本会缺 `to_arrow`、`to_parquet(geometry_encoding=...)` 与 1.2 新绘图参数（`tiles=`、`legend_kwds={"colorbar": True}`），回答时说明差异而不是硬写。
+- **先探测版本**：`python -c "import geopandas as gpd; print(gpd.__version__, gpd.options.io_engine)"`；本技能按 1.2.1 / Python >= 3.11 编写，低版本会缺 `to_arrow`、`to_parquet(geometry_encoding=...)` 与 1.2 新绘图参数（`tiles=`、`legend_kwds={"colorbar": True}`），回答时说明差异而不是硬写。
 - **检查依赖后端**：`python -c "import pyogrio, pyproj; print(pyogrio.__version__, pyproj.__version__, pyproj.datadir.get_data_dir())"`；PROJ 数据目录缺失时 `to_crs("EPSG:3857")` 抛 `CRSError: Invalid projection`，装 `pyproj`/`pyogrio` 前先征得用户同意。
 - **验证产物（必做）**：写完立即重开核对，`gdf = gpd.read_file("out.gpkg", layer="result"); print(gdf.crs, len(gdf), gdf.is_valid.all(), gdf.total_bounds)`，并确认面积/长度是在投影坐标系下算的。
 - **落图后看图**：`ax = gdf.plot(column="pop", legend=True, figsize=(12, 8)); ax.figure.savefig("map.png", dpi=100)`（需 matplotlib），再打开该 PNG 检查范围、图例与空几何（能读图的环境可直接查看截图），不要只凭退出码报告成功。

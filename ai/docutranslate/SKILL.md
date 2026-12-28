@@ -15,7 +15,7 @@ metadata:
 >
 > **许可证：** MPL-2.0（Mozilla Public License 2.0）
 >
-> **最新版本：** v1.7.11（截至 2026-11，PyPI 与 GitHub Release 同号；见 [Releases](https://github.com/xunbu/docutranslate/releases)）
+> **最新版本：** v1.7.11（截至 2026-12，PyPI 与 GitHub Release 同号；见 [Releases](https://github.com/xunbu/docutranslate/releases)）
 
 ## 概述
 

@@ -13,7 +13,7 @@ metadata:
 >
 > **许可证：** AGPL-3.0
 >
-> **最新版本：** 0.8.0（2026-10-30，GitHub Release tag `0.8.0`；npm 仅 `@chili3d/core` 发布同版 0.8.0，其余 `@chili3d/*` 为工作区包，截至 2026-11，来源 [GitHub Releases](https://github.com/xiangechen/chili3d/releases)）
+> **最新版本：** 0.8.0（2026-10-30，GitHub Release tag `0.8.0`；npm 仅 `@chili3d/core` 发布同版 0.8.0，其余 `@chili3d/*` 为工作区包，截至 2026-12，来源 [GitHub Releases](https://github.com/xiangechen/chili3d/releases)）
 >
 > **包管理器：** npm workspaces（根 `package.json` 与 `packages/core/package.json` 版本均为 `0.8.0`）
 >

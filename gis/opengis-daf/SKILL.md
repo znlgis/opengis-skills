@@ -9,7 +9,7 @@ metadata:
 
 > **项目地址：** <https://github.com/znlgis/opengis-daf>
 >
-> **最新版本：** 仓库 `main` 主线（截至 2026-11，[无 Release tag](https://github.com/znlgis/opengis-daf/releases)、无 NuGet 包；以 `global.json` 的 .NET SDK 10.0.301 为准）
+> **最新版本：** 仓库 `main` 主线（截至 2026-12，[无 Release tag](https://github.com/znlgis/opengis-daf/releases)、无 NuGet 包；以 `global.json` 的 .NET SDK 10.0.301 为准）
 >
 > **许可证：** MIT License
 >

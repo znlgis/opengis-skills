@@ -19,7 +19,7 @@ metadata:
 >
 > **CAD 平台：** AutoCAD 2019 / 2021 / 2025 / 2026（四档独立插件包，AutoCAD LT 不支持）
 >
-> **最新版本：** 商业闭源，不发布公开版本号；安装包为 `Tongwen_Setup_vX.X.X.msi`，以官网 <https://shandianweihu.com/> 下载页显示为准（截至 2026-11）
+> **最新版本：** 商业闭源，不发布公开版本号；安装包为 `Tongwen_Setup_vX.X.X.msi`，以官网 <https://shandianweihu.com/> 下载页显示为准（截至 2026-12）
 
 ## 概述
 

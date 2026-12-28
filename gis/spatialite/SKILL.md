@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** <https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html>
 >
-> **最新版本：** libspatialite 5.1.0（2023-08-04，[源码目录](https://www.gaia-gis.it/gaia-sins/libspatialite-sources/)）；spatialite-tools 5.1.0a（2023-08-13，[源码目录](https://www.gaia-gis.it/gaia-sins/spatialite-tools-sources/)），截至 2026-11 仍为最新
+> **最新版本：** libspatialite 5.1.0（2023-08-04，[源码目录](https://www.gaia-gis.it/gaia-sins/libspatialite-sources/)）；spatialite-tools 5.1.0a（2023-08-13，[源码目录](https://www.gaia-gis.it/gaia-sins/spatialite-tools-sources/)），截至 2026-12 仍为最新
 >
 > **安装包：** Debian/Ubuntu `libsqlite3-mod-spatialite` 5.1.0-3、`spatialite-bin` 5.1.0a-2；conda-forge `libspatialite` 5.1.0
 >

@@ -9,13 +9,13 @@ metadata:
 
 > **涵盖工具与项目：**
 >
-> | 工具/接口 | 最新版本（截至 2026-11） | 项目地址 | 文档 | 许可证 |
+> | 工具/接口 | 最新版本（截至 2026-12） | 项目地址 | 文档 | 许可证 |
 > |-----------|------------------------|----------|------|--------|
-> | GDAL 命令行 | 3.13.3 | <https://github.com/OSGeo/gdal> | <https://gdal.org/en/latest/programs/> | MIT |
-> | GDAL API (C++/Python/Java/C#) | 3.13.3 | <https://github.com/OSGeo/gdal> | <https://gdal.org/en/stable/api/index.html> | MIT |
+> | GDAL 命令行 | 3.13.4 | <https://github.com/OSGeo/gdal> | <https://gdal.org/en/latest/programs/> | MIT |
+> | GDAL API (C++/Python/Java/C#) | 3.13.4 | <https://github.com/OSGeo/gdal> | <https://gdal.org/en/stable/api/index.html> | MIT |
 > | QGIS / qgis_process | 4.2.3（LTR 3.44.15） | <https://github.com/qgis/QGIS> | <https://docs.qgis.org/3.44/en/docs/user_manual/processing/standalone.html> | GPL-2.0+ |
 > | PyQGIS | 4.2.3（LTR 3.44.15） | <https://github.com/qgis/QGIS> | <https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/> | GPL-2.0+ |
-> | GeoServer REST API | 3.0.2 | <https://github.com/geoserver/geoserver> | <https://docs.geoserver.org/latest/en/user/rest/index.html> | GPL-2.0+ |
+> | GeoServer REST API | 3.0.3 | <https://github.com/geoserver/geoserver> | <https://docs.geoserver.org/latest/en/user/rest/index.html> | GPL-2.0+ |
 > | OpenLayers / CesiumJS（前端） | ol 10.11.0 / Cesium 1.147.0 | <https://github.com/openlayers/openlayers> | <https://openlayers.org/doc/> | BSD-2-Clause / Apache-2.0 |
 
 ## 概述
@@ -85,7 +85,7 @@ export QT_QPA_PLATFORM=offscreen
 
 ```bash
 # Docker 方式（推荐）
-docker run -d -p 8080:8080 docker.osgeo.org/geoserver:3.0.2
+docker run -d -p 8080:8080 docker.osgeo.org/geoserver:3.0.3
 
 # 验证
 curl -u admin:geoserver "http://localhost:8080/geoserver/rest/about/version.json"
@@ -154,7 +154,7 @@ QT_QPA_PLATFORM=offscreen qgis_process run native:buffer -- \
   INPUT=roads_3857.gpkg DISTANCE=500 SEGMENTS=8 OUTPUT=roads_buffer.gpkg
 ogrinfo -so roads_buffer.gpkg roads_buffer
 
-# 5：发布（GeoServer 3.0.2，默认 admin/geoserver）
+# 5：发布（GeoServer 3.0.3，默认 admin/geoserver）
 BASE=http://localhost:8080/geoserver/rest
 curl -u admin:geoserver -X POST "$BASE/workspaces" \
   -H 'Content-Type: application/json' \

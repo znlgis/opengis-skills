@@ -1,6 +1,6 @@
 ---
 name: docker-compose
-description: "Use when orchestrating multi-container Docker apps from one compose.yaml — services/networks/volumes, build vs image, ports and bind mounts, env_file and ${VAR} interpolation, depends_on with healthcheck conditions, profiles, deploy.resources limits. Docker Compose v5.7.1 CLI (docker compose up/down/ps/logs/watch). Also for \"docker: 'compose' is not a docker command\", \"port is already allocated\", containers starting before the DB is ready, and data lost after \"down -v\"."
+description: "Use when orchestrating multi-container Docker apps from one compose.yaml — services/networks/volumes, build vs image, ports and bind mounts, env_file and ${VAR} interpolation, depends_on with healthcheck conditions, profiles, deploy.resources limits. Docker Compose v5.8.1 CLI (docker compose up/down/ps/logs/watch). Also for \"docker: 'compose' is not a docker command\", \"port is already allocated\", containers starting before the DB is ready, and data lost after \"down -v\"."
 license: MIT
 metadata:
   category: others
@@ -13,9 +13,9 @@ metadata:
 >
 > **许可证：** Apache-2.0
 >
-> **包管理器：** Docker Compose v2+ 插件（`docker-compose-plugin` / Docker Desktop 自带）/ 源码（最新 v5.7.1，截至 2026-11）
+> **包管理器：** Docker Compose v2+ 插件（`docker-compose-plugin` / Docker Desktop 自带）/ 源码（最新 v5.8.1，截至 2026-12）
 >
-> **版本：** v5.7.1（2026-11-11，[GitHub Releases](https://github.com/docker/compose/releases)；上一版 v5.7.0 为 2026-11-02 的功能版，v5.7.1 是紧随其后的补丁修复）
+> **版本：** v5.8.1（2026-11-27，[Release v5.8.1](https://github.com/docker/compose/releases/tag/v5.8.1)；修复 `up --wait` 等待每副本就绪、`watch` 批量同步删除、`pre_stop` 钩子执行顺序与 OCI 缓存加载等）
 
 ## 概述
 
@@ -59,7 +59,7 @@ sudo yum install docker-compose-plugin
 
 ```bash
 docker compose version
-# 预期输出：Docker Compose version v5.7.1
+# 预期输出：Docker Compose version v5.8.1
 ```
 
 > 独立的 `docker-compose`（v1，Python 实现）已停止维护，请使用 v2+ 的 `docker compose` 子命令。
@@ -288,7 +288,7 @@ services:
 | 问题 | 解决 |
 |------|------|
 | 提示 `docker: 'compose' is not a docker command` | 安装 compose 插件（v2+），并确认使用 `docker compose`（空格）而非旧版 `docker-compose` |
-| `Bind for 0.0.0.0:8080 failed: port is already allocated` | 宿主端口已被其它进程/容器占用 | `docker ps` 与 `lsof -i :8080`（Windows 用 `netstat -ano`）定位占用者；改映射端口或先停占用进程 |
+| `Bind for 0.0.0.0:8080 failed: port is already allocated` | 宿主端口已被其它进程/容器占用；用 `docker ps` 与 `lsof -i :8080`（Windows 用 `netstat -ano`）定位占用者，改映射端口或先停占用进程 |
 | `depends_on` 后应用仍连接失败 | 短语法不等待就绪，改用 `condition: service_healthy` 并配置 `healthcheck` |
 | `down` 后数据库数据丢失 | `down -v` 会删除命名卷；日常清理不要加 `-v`，或先备份卷 |
 | 修改代码后容器未更新 | 用 `up -d --build` 重建，或使用 `docker compose watch` |

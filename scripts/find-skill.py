@@ -59,8 +59,9 @@ FIELD_WEIGHTS = (
     ("description", 2.0),
 )
 # A skill only "mentions" a tool in passing; that must not outrank the skill that
-# owns it. Latin query words (the tool names themselves) therefore act as an
-# anchor: a candidate has to match at least one of them.
+# owns it. When a query contains a long Latin token (a tool name), candidates
+# that match none of its Latin terms are rejected; matching at least one ASCII
+# query term is enough to stay in the ranking.
 ANCHOR_FIELDS = ("name", "tags", "keywords")
 
 # English function words carry no routing signal; Chinese filler bigrams are the
@@ -81,8 +82,8 @@ WORD_RE = re.compile(r"[a-z0-9][a-z0-9.+#_-]*")
 NORMALIZE = (
     ("c++", "cpp"),
     ("c#", "csharp"),
-    (".net", "dotnet"),
     ("asp.net", "aspnet"),
+    (".net", "dotnet"),
     ("node.js", "nodejs"),
     ("vue3", "vue"),
     ("3d-tiles", "3dtiles"),
@@ -169,7 +170,14 @@ def build_index(entries):
 
 
 def field_match(term, words, field=""):
-    return term in words
+    if term in words:
+        return True
+    # Allow inflection/compound prefixes for longer Latin terms
+    # (goroutine -> goroutines, postgres -> postgresql), but keep short
+    # acronyms exact so "react" does not match "reactor".
+    if not term.isascii() or len(term) < 6:
+        return False
+    return any(word.startswith(term) for word in words if word.isascii())
 
 
 def score_entry(fields, terms, idf):
@@ -199,11 +207,19 @@ def unknown_latin_tokens(terms, idf, latin_words):
 
     A request that names a product the corpus does not mention at all is out of
     scope here, however many generic words it shares with a skill summary.
+    search() keeps a single unknown qualifier only when a candidate owns the
+    query's product by name ("ffmpeg 提取 音频 mp3").
     """
     def known(word):
         if word in idf:
             return True
-        return any(len(candidate) > len(word) and word in candidate for candidate in latin_words)
+        # A query word may be a prefix of an indexed word (goroutine ->
+        # goroutines, hexagon -> hexagonlayer) or a split form of a compound
+        # identifier. Do not treat arbitrary substrings as known: "unity" must
+        # not pass because some unrelated word contains it.
+        if len(word) >= 6:
+            return any(candidate.startswith(word) for candidate in latin_words)
+        return False
 
     unknown = []
     for term in terms:
@@ -246,7 +262,9 @@ def search(entries, query="", tag=None, category=None):
     in_vocabulary = [term for term in terms if term in idf and idf[term] >= MIN_TERM_IDF]
     total_weight = sum(idf[term] for term in in_vocabulary)
     anchor_terms = [term for term in in_vocabulary if term.isascii() and len(term) >= ANCHOR_MIN_LEN]
+    fields_by_path = {entry["path"]: fields for entry, fields in docs}
     coarse = []
+    anchor_owned_hit = {}
     for entry, fields in docs:
         if tag and tag not in [item.lower() for item in entry.get("tags", [])]:
             continue
@@ -258,7 +276,8 @@ def search(entries, query="", tag=None, category=None):
         score, matched, hits = score_entry(fields, in_vocabulary, idf)
         if not matched:
             continue
-        if anchor_terms and not any(term.isascii() for term in matched):
+        anchor_matched = [term for term in anchor_terms if term in hits]
+        if anchor_terms and not anchor_matched:
             continue
         matched_weight = sum(idf[term] for term in matched)
         coverage = matched_weight / total_weight if total_weight else 0.0
@@ -272,20 +291,46 @@ def search(entries, query="", tag=None, category=None):
         if len(matched) == 1 and not name_hit and strongest < STRONG_IDF:
             continue
 
-        if not name_hit and coverage < MIN_COVERAGE:
+        anchor_owned = any("name" in hits[term] or "tags" in hits[term] for term in anchor_matched)
+        if not (name_hit or anchor_owned) and coverage < MIN_COVERAGE:
             continue
-        # A query that names a tool (Latin token) and asks for something else:
-        # a candidate must cover most of it, not just share one generic word.
-        if anchor_terms and not name_hit and coverage < NONSTRUCTURAL_COVERAGE:
-            continue
+        # A query that names one or more tools (Latin tokens) must not win on
+        # a single generic word. Multi-anchor queries have to match every
+        # anchor, or own one by full name with enough anchor IDF covered.
+        if anchor_terms:
+            normalized_query = re.sub(r"[^a-z0-9]+", "", query.lower())
+            normalized_name = re.sub(r"[^a-z0-9]+", "", entry["name"].lower())
+            full_name = len(normalized_name) >= 3 and normalized_name in normalized_query
+            if len(anchor_terms) >= 2:
+                anchor_covered = sum(idf[t] for t in anchor_matched) / max(sum(idf[t] for t in anchor_terms), 1e-9)
+                name_anchor = any("name" in hits[t] for t in anchor_matched)
+                if len(anchor_matched) < len(anchor_terms):
+                    if not full_name and not (name_anchor and anchor_covered >= 0.5):
+                        continue
+            elif len(matched) == 1 and not (name_hit or structural) and coverage < 0.75:
+                continue
+            elif not full_name and not anchor_owned and coverage < 0.5:
+                continue
         coarse.append((entry, score, coverage, matched, structural))
     selected = _drop_weak_mentions(coarse)
     # A request that names a tool the library never discusses is out of scope,
     # even when its generic words ("游戏", "数据库", "配置") appear somewhere.
     # A term is only unknown when no field contains it, so PMTiles (a tag on
-    # gis/maplibre-gl-js) still routes normally.
-    if unknown_latin_tokens(terms, idf, latin_words):
-        return []
+    # gis/maplibre-gl-js) still routes normally. One exception keeps real
+    # requests useful: when a single unknown word only qualifies a product the
+    # query owns by name ("ffmpeg 提取 音频 mp3"), keep the name-owning
+    # candidates instead of discarding a strong match.
+    unknown = unknown_latin_tokens(terms, idf, latin_words)
+    if unknown:
+        if len(unknown) > 1:
+            return []
+        owned = [
+            row for row in selected
+            if any(term in fields_by_path[row[0]["path"]]["name"] for term in row[3])
+        ]
+        if not owned:
+            return []
+        selected = owned
     selected.sort(key=lambda row: (-row[1], -row[2], row[0]["path"]))
     return selected
 
@@ -321,11 +366,19 @@ def explain(entries, query, results, limit=DEFAULT_LIMIT):
                 + " matched=" + ", ".join(matched)
             )
         return "\n".join(lines)
-    docs, idf, _latin_words = build_index(entries)
-    terms = tokenize(query)
+    docs, idf, latin_words = build_index(entries)
+    terms = []
+    seen = set()
+    for term in tokenize(query):
+        if term not in seen:
+            seen.add(term)
+            terms.append(term)
     lines = ["no hit", "  terms: " + ", ".join(terms)]
-    in_vocabulary = [term for term in terms if term in idf]
+    in_vocabulary = [term for term in terms if term in idf and idf[term] >= MIN_TERM_IDF]
     lines.append("  in-vocab: " + ", ".join(term + "(" + format(idf[term], ".2f") + ")" for term in in_vocabulary))
+    unknown = unknown_latin_tokens(terms, idf, latin_words)
+    if unknown:
+        lines.append("  out-of-scope latin tokens: " + ", ".join(unknown))
     raw = []
     for entry, fields in docs:
         score, matched, _hits = score_entry(fields, in_vocabulary, idf)
@@ -341,8 +394,24 @@ def load_entries(root):
     index_path = root / "index" / "skills.json"
     if not index_path.is_file():
         return None
-    payload = json.loads(index_path.read_text(encoding="utf-8"))
-    return payload.get("skills", [])
+    try:
+        payload = json.loads(index_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise ValueError("cannot read " + str(index_path) + ": " + str(error)) from error
+    skills = payload.get("skills") if isinstance(payload, dict) else None
+    if not isinstance(skills, list):
+        raise ValueError(str(index_path) + " has no 'skills' list")
+    return skills
+
+
+def positive_int(value):
+    try:
+        number = int(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError("must be an integer: " + value) from error
+    if number < 1:
+        raise argparse.ArgumentTypeError("must be >= 1")
+    return number
 
 
 def main():
@@ -354,13 +423,17 @@ def main():
     parser.add_argument("query", nargs="*", help="keywords (Chinese or English)")
     parser.add_argument("--tag", help="only skills carrying this tag")
     parser.add_argument("--category", help="only this category (gis, cad, ...)")
-    parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT, help="max hits (default " + str(DEFAULT_LIMIT) + ")")
+    parser.add_argument("--limit", type=positive_int, default=DEFAULT_LIMIT, help="max hits, >= 1 (default " + str(DEFAULT_LIMIT) + ")")
     parser.add_argument("--json", action="store_true", help="machine-readable output")
     parser.add_argument("--explain", action="store_true", help="show score, coverage and matched terms")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parent.parent
-    entries = load_entries(root)
+    try:
+        entries = load_entries(root)
+    except ValueError as error:
+        print("invalid skill index: " + str(error), file=sys.stderr)
+        return 1
     if entries is None:
         print("skill index not found: " + str(root / "index" / "skills.json") + " (run: python scripts/build-index.py .)", file=sys.stderr)
         return 1
@@ -369,7 +442,7 @@ def main():
         print("give a keyword, --tag or --category; total skills: " + str(len(entries)), file=sys.stderr)
         return 1
 
-    limit = max(1, args.limit)
+    limit = args.limit
     results = search(entries, query, args.tag, args.category)
     if args.explain:
         print(explain(entries, query, results, limit))

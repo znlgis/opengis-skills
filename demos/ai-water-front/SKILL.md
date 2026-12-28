@@ -11,9 +11,9 @@ metadata:
 >
 > **教程：** <https://znlgis.github.io/demos/ai-water-front/>
 >
-> **最新版本：** 无发布版本（快照工程，`package.json` 仍为 0.0.0）；依赖 Vue 3.3 / Vite 4 / ol 8.1 / axios 1.7，未跟随上游升到 ol 10（取自仓库 [`package.json`](https://github.com/znlgis/ai-water-front/blob/main/package.json)，截至 2026-11）
+> **最新版本：** 无发布版本（快照工程，`package.json` 仍为 0.0.0）；依赖 Vue 3.3 / Vite 4 / ol 8.1 / axios 1.7，未跟随上游升到 ol 10（取自仓库 [`package.json`](https://github.com/znlgis/ai-water-front/blob/main/package.json)，截至 2026-12）
 >
-> **许可证：** LGPL-2.1（仓库根 `LICENSE` 为 GNU LGPL v2.1，截至 2026-11）
+> **许可证：** LGPL-2.1（仓库根 `LICENSE` 为 GNU LGPL v2.1，截至 2026-12）
 
 ## 概述
 

@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** <https://sourceforge.net/p/polyclipping/wiki/Home/>
 >
-> **最新版本：** V6 末版 **6.4.2**（冻结，不再新增功能；pyclipper 1.4.0 内嵌的即为该版，截至 2026-11，见 [SourceForge](https://sourceforge.net/p/polyclipping/)）。原 GitHub 仓库 `github.com/AngusJohnson/Clipper` 已重定向到 Clipper2
+> **最新版本：** V6 末版 **6.4.2**（冻结，不再新增功能；pyclipper 1.4.0 内嵌的即为该版，截至 2026-12，见 [SourceForge](https://sourceforge.net/p/polyclipping/)）。原 GitHub 仓库 `github.com/AngusJohnson/Clipper` 已重定向到 Clipper2
 >
 > **包管理器：** NuGet `Clipper` 6.4.0（Angus Johnson 发布）｜ PyPI `pyclipper` 1.4.0（封装 Clipper 6.4.2）｜ npm `js-clipper` 1.0.1
 >

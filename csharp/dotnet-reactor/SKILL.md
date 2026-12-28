@@ -15,7 +15,7 @@ metadata:
 >
 > **下载：** <https://www.eziriz.com/downloads.htm>
 >
-> **最新版本：** 7.7.0.0（Release date 2026-11-10；商业闭源、不在 NuGet 分发；截至 2026-11 实测，[官网下载页](https://www.eziriz.com/downloads.htm)、[版本历史](https://www.eziriz.com/reactor_history.htm)）
+> **最新版本：** 7.7.5.0（Release date 2026-12-17；商业闭源、不在 NuGet 分发；截至 2026-12 实测，[官网下载页](https://www.eziriz.com/downloads.htm)、[版本历史](https://www.eziriz.com/reactor_history.htm)）。7.7.5.0 新增混合主密钥（RSA-3072 + ML-DSA-87 后量子签名）、强化 Anti Tampering 并修复合并 satellite DLL 的问题；使用 LicenseGen 签发授权时需同步升级 LicenseGenerator NuGet 包，旧主密钥不会自动更换
 >
 > **许可证：** 商业（提供个人/企业/全球许可证）
 
@@ -44,7 +44,7 @@ metadata:
 
 ### 方式一：官网安装包（推荐）
 
-1. 打开 <https://www.eziriz.com/downloads.htm>，下载 .NET Reactor 7.7.0.0（Demo 版可先试用）
+1. 打开 <https://www.eziriz.com/downloads.htm>，下载 .NET Reactor 7.7.5.0（Demo 版可先试用）
 2. 安装后启动，输入购买的 License 完成激活
 3. 主界面：左侧选项卡（Files / Protection / Native EXE File / License Manager / ...）
 

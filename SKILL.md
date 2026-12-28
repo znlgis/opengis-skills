@@ -20,8 +20,8 @@ metadata:
 
 ## 分类导航
 
-| 分类 | 数量 | 覆盖领域 |
-|------|------|---------|
+| 分类 | 覆盖领域 |
+|------|---------|
 | [GIS（46）](./gis/SKILL.md) | 空间数据、地图服务、空间数据库、几何运算、Web 地图 |
 | [CAD（21）](./cad/SKILL.md) | 几何内核、参数化建模、2D 制图、BIM/IFC、PCB、AutoCAD 二次开发 |
 | [C#（12）](./csharp/SKILL.md) | .NET 框架、ORM、Office 文件、日志/弹性/后台任务、监控与代码保护 |
@@ -58,6 +58,6 @@ Web 2D / 3D 地图                            ->  gis/openlayers、gis/cesiumjs
 
 ## 维护者
 
-- 新增或修改技能后：`python scripts/build-index.py .` 重建索引，`python scripts/validate-skills.py .` 校验，`python scripts/eval-retrieval.py .` 跑检索基线，`python scripts/check-upstream.py . --audit` 核对上游来源（均与 CI 一致）
+- 新增或修改技能后：`python scripts/build-index.py .` 重建索引，`python -m unittest discover -s tests` 跑脚本回归，`python scripts/validate-skills.py .` 校验，`python scripts/eval-retrieval.py .` 跑检索基线，`python scripts/check-upstream.py . --audit` 核对上游来源（均与 CI 一致）
 - 上下文预算：根入口 ≤6000 字符；分类索引 ≤4000 字符；单技能 ≤14000 字符且 ≤500 行；超出必须拆到 `reference/`
 - 编写规范：[AUTHORING.md](./AUTHORING.md)

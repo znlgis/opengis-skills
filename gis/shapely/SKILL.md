@@ -13,7 +13,7 @@ metadata:
 >
 > **PyPI：** <https://pypi.org/project/shapely/>
 >
-> **最新版本：** 2.2.0（截至 2026-11，[PyPI](https://pypi.org/project/shapely/)；[GitHub Release](https://github.com/shapely/shapely/releases)）
+> **最新版本：** 2.2.0（截至 2026-12，[PyPI](https://pypi.org/project/shapely/)；[GitHub Release](https://github.com/shapely/shapely/releases)）
 >
 > **版本判定：** 上游 main 分支已打 `2.3.0.dev0` 开发版标签，属于未发布开发版，PyPI 稳定版仍是 2.2.0，本文按 2.2.0 写
 >
@@ -21,11 +21,11 @@ metadata:
 
 ## 概述
 
-Shapely 是 Python 计算几何的核心库，基于 GEOS（Geometry Engine - Open Source）的 C++ 几何引擎。它为 PostGIS、GeoPandas、PyQGIS 等众多开源 GIS 项目提供几何计算底层支持。核心能力：
+Shapely 是 Python 计算几何的核心库，基于 GEOS（Geometry Engine - Open Source）的 C++ 几何引擎。它为 PostGIS、GeoPandas、PyQGIS 等众多开源 GIS 项目提供几何计算底层支持；常用于矢量叠加分析、求并集（union）与缓冲区等空间分析。核心能力：
 
 - **几何对象模型**：Point、LineString、Polygon、Multi*、GeometryCollection
 - **空间关系判断**：contains、intersects、within、touches、covers、disjoint、relate（DE-9IM）
-- **集合运算**：intersection、union、difference、symmetric_difference
+- **集合运算（矢量叠加/求并集）**：intersection（相交）、union（并集）、difference、symmetric_difference；矢量叠加与求并集常用 `union_all` / `intersection`
 - **构造操作**：buffer、simplify、convex_hull、delaunay_triangles、voronoi_polygons、make_valid
 - **几何度量**：area、length、distance、hausdorff_distance、frechet_distance
 - **空间索引**：STRtree，加速批量空间查询
@@ -169,7 +169,7 @@ shapely.is_prepared(geom)
 
 12. **`shapely.ops.transform` 已弃用**：2.2 起改用 `shapely.transform`（按坐标逐点）或 `shapely.transform_coordseq`（按坐标序列）；`multithreading_enabled` 装饰器同样已弃用。
 
-## 典型工作流
+## 典型工作流：几何叠加、求并集与 GeoJSON 输出
 
 端到端：WKT 读入 → 有效性修复 → 裁剪/缓冲 → 写回 GeoJSON，全程用函数式 API。
 
@@ -227,12 +227,14 @@ idx = tree.query(polygon, predicate="intersects")
 inside_points = pts[idx]                        # 落面内的点
 ```
 
-### 批量合并大量多边形
+### 批量合并大量多边形（求并集 union / 叠加 overlay）
 ```python
 import shapely
 
 result = shapely.union_all(polygon_array)
 ```
+
+面图层叠加分析常用 `shapely.overlay(a, b, how="union")` 或 `intersection`/`difference`；按属性汇总的叠加可先用 `shapely.union_all` 求并集，再转回 GeoDataFrame。
 
 ### 坐标投影（配合 pyproj）
 ```python
@@ -279,9 +281,9 @@ left_idx, right_idx = tree.query(left_geoms, predicate="intersects")
 | WKB 序列化丢失 LinearRing | WKB 规范不支持 LinearRing，会自动转为 LineString |
 | `to_geojson` 丢失 Z 坐标 | GeoJSON 标准不支持 Z，改用 WKB 或自定义序列化 |
 | `shapely.ops.transform` 弃用警告 | 2.2 起弃用，改用 `shapely.transform` 或 `shapely.transform_coordseq` |
-| `AttributeError: module 'shapely' has no attribute 'minimum_width'` / `get_segments` | 装的是 2.2 之前的版本，这两个函数 2.2.0 才加入顶层命名空间 | `python -c "import shapely; print(shapely.__version__)"` 确认 >= 2.2.0 |
-| `UnsupportedGEOSVersionError` 调 `coverage_clean` / `coverage_simplify` | 底层 GEOS 太旧（`coverage_clean` 需 GEOS >= 3.14、coverage 系列多数需 >= 3.12） | `shapely.geos_version` 核对；升级 shapely wheel（自带 GEOS 3.14.1）而不是只升级系统 GEOS |
-| `multithreading_enabled` 装饰器告警 | 2.2 起弃用且不再内部使用，线程安全需自行保证不并发改同一批几何 | 去掉装饰器；多线程只读同一不可变几何数组时用 `shapely` 函数即可，需写时按线程切分数组 |
+| `AttributeError: module 'shapely' has no attribute 'minimum_width'` / `get_segments` | 装的是 2.2 之前的版本，这两个函数 2.2.0 才加入顶层命名空间；用 `python -c "import shapely; print(shapely.__version__)"` 确认 >= 2.2.0 |
+| `UnsupportedGEOSVersionError` 调 `coverage_clean` / `coverage_simplify` | 底层 GEOS 太旧（`coverage_clean` 需 GEOS >= 3.14、coverage 系列多数需 >= 3.12）；用 `shapely.geos_version` 核对，升级 shapely wheel（自带 GEOS 3.14.1）而不是只升级系统 GEOS |
+| `multithreading_enabled` 装饰器告警 | 2.2 起弃用且不再内部使用，线程安全需自行保证不并发改同一批几何；去掉装饰器，多线程只读同一不可变几何数组时用 `shapely` 函数即可，需写时按线程切分数组 |
 
 ---
 

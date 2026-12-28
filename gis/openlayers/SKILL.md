@@ -15,7 +15,7 @@ metadata:
 >
 > **示例：** <https://openlayers.org/en/latest/examples/>
 >
-> **最新版本：** 10.11.0（截至 2026-11，[npm `ol`](https://www.npmjs.com/package/ol) 与 [GitHub Release](https://github.com/openlayers/openlayers/releases) 一致）
+> **最新版本：** 10.11.0（截至 2026-12，[npm `ol`](https://www.npmjs.com/package/ol) 与 [GitHub Release](https://github.com/openlayers/openlayers/releases) 一致）
 >
 > **许可证：** BSD-2-Clause
 

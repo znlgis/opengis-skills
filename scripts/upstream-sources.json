@@ -3,6 +3,36 @@
   "generatedBy": "hand-written; read by scripts/check-upstream.py --audit",
   "note": "One entry per skill whose SKILL.md head has no GitHub URL. repo/pypi/npm/nuget declares a machine-checkable source; none records why no public version feed exists.",
   "skills": {
+    "ai/oh-my-openagent": {
+      "npm": "omo-ai"
+    },
+    "ai/openclaw": {
+      "npm": "openclaw"
+    },
+    "ai/opencode": {
+      "npm": "@opencode/cli"
+    },
+    "ai/pi": {
+      "npm": "@earendil-works/pi-coding-agent"
+    },
+    "ai/superpowers-zh": {
+      "npm": "superpowers-zh"
+    },
+    "cad/xbim": {
+      "nuget": "Xbim.Essentials"
+    },
+    "csharp/sentry": {
+      "nuget": "Sentry"
+    },
+    "csharp/serilog": {
+      "nuget": "Serilog"
+    },
+    "csharp/sqlsugar": {
+      "nuget": "SqlSugarCore"
+    },
+    "gis/geometry-api-java": {
+      "maven": "com.esri.geometry:esri-geometry-api"
+    },
     "others/ffmpeg": {
       "repo": "FFmpeg/FFmpeg"
     },

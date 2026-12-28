@@ -11,11 +11,11 @@ metadata:
 >
 > **官方文档：** <https://pdal.io/>
 >
-> **最新版本：** 2.10.2（截至 2026-11，[GitHub Release](https://github.com/PDAL/PDAL/releases)；conda-forge `pdal` 同为 2.10.2）
+> **最新版本：** 2.10.2（截至 2026-12，[GitHub Release](https://github.com/PDAL/PDAL/releases)；conda-forge `pdal` 同为 2.10.2）
 >
 > **构建依赖：** 最低要求 GDAL 3.8（`cmake/gdal.cmake` 里硬校验；发行版二进制包已自带匹配的 GDAL，无需自己编）
 >
-> **PyPI：** `pdal`（Python 绑定，最新 3.5.5，截至 2026-11；版本号与主库独立）
+> **PyPI：** `pdal`（Python 绑定，最新 3.5.5，截至 2026-12；版本号与主库独立）
 >
 > **许可证：** BSD-3-Clause
 
@@ -329,8 +329,8 @@ for las_file in glob.glob("tiles/*.las"):
 | 重投影后坐标精度变差 | 在 writer 中设置 `scale_x/y/z` 与 `offset_x/y/z: "auto"` |
 | 地面分类效果不佳 | 调整 smrf 的 window/slope/threshold/scalar，先检查数据坐标系与高程单位 |
 | 报 `Couldn't create <cls> stage of type '<type>'.` | stage 名拼错或该版本没有此 stage：先 `pdal --drivers` 确认存在，再核对 `readers.*`/`filters.*`/`writers.*` 前缀 |
-| 编译报 `Could not find GDAL` / `Required at least GDAL version 3.8` | PDAL 当前最低要求 GDAL 3.8，版本低于它 CMake 直接报错 | 升级 GDAL，或直接用 conda-forge / Docker 二进制包省去编译 |
-| 用 `filters.range` 时收到建议迁移的提示 | 官方建议 2.5.x+ 新代码用 `filters.expression`，`filters.range` 自 PDAL 3.0 起弃用 | 新 pipeline 一律写 `{"type": "filters.expression", "expression": "..."}` |
+| 编译报 `Could not find GDAL` / `Required at least GDAL version 3.8` | PDAL 当前最低要求 GDAL 3.8，版本低于它 CMake 直接报错；升级 GDAL，或直接用 conda-forge / Docker 二进制包省去编译 |
+| 用 `filters.range` 时收到建议迁移的提示 | 官方建议 2.5.x+ 新代码用 `filters.expression`，`filters.range` 自 PDAL 3.0 起弃用；新 pipeline 一律写 `{"type": "filters.expression", "expression": "..."}` |
 
 ## AI 使用建议
 

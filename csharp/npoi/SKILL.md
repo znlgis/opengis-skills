@@ -11,7 +11,7 @@ metadata:
 >
 > **NuGet：** `NPOI`
 >
-> **最新版本：** 2.8.1（截至 2026-11，[NuGet 实测](https://www.nuget.org/packages/NPOI)；包内提供 net472 / netstandard2.0 / netstandard2.1 / net8.0 / net10.0 资产）
+> **最新版本：** 2.8.2（2026-12-19 发布，截至 2026-12，[NuGet 实测](https://www.nuget.org/packages/NPOI)；包内提供 net472 / netstandard2.0 / netstandard2.1 / net8.0 / net10.0 资产）
 >
 > **官方文档：** <https://github.com/nissl-lab/npoi/wiki>
 >
@@ -47,14 +47,14 @@ dotnet add package NPOI
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="NPOI" Version="2.8.1" />
+  <PackageReference Include="NPOI" Version="2.8.2" />
 </ItemGroup>
 ```
 
 ### 方式三：包管理器控制台
 
 ```powershell
-Install-Package NPOI -Version 2.8.1
+Install-Package NPOI -Version 2.8.2
 ```
 
 ### 验证安装

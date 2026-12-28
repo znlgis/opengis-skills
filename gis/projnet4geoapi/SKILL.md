@@ -9,7 +9,7 @@ metadata:
 
 > **项目地址：** <https://github.com/NetTopologySuite/ProjNet4GeoAPI>
 >
-> **最新版本：** 2.1.0（截至 2026-11，[NuGet `ProjNet`](https://www.nuget.org/packages/ProjNet)，netstandard2.0 / netstandard2.1）
+> **最新版本：** 2.1.0（截至 2026-12，[NuGet `ProjNet`](https://www.nuget.org/packages/ProjNet)，netstandard2.0 / netstandard2.1）
 >
 > **NuGet（1.x，旧版）：** `ProjNet4GeoAPI` 1.4.1（面向 GeoAPI 接口的项目，如 SharpMap 1.2）
 >

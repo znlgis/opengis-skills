@@ -11,7 +11,7 @@ metadata:
 >
 > **Maven Central：** `org.locationtech.jts:jts-core`
 >
-> **最新版本：** 1.20.0（截至 2026-11，[Maven Central](https://central.sonatype.com/artifact/org.locationtech.jts/jts-core)）
+> **最新版本：** 1.20.0（截至 2026-12，[Maven Central](https://central.sonatype.com/artifact/org.locationtech.jts/jts-core)）
 >
 > **许可证：** Eclipse Public License 2.0 / Eclipse Distribution License 1.0（BSD 风格）
 >

@@ -13,7 +13,7 @@ metadata:
 >
 > **NuGet：** `SqlSugar` / `SqlSugarCore`
 >
-> **最新版本：** SqlSugarCore 5.1.4.221（.NET）/ SqlSugar 5.1.4.207（.NET Framework）（截至 2026-11，[NuGet 实测](https://www.nuget.org/packages/SqlSugarCore)；GitHub 上另有 5.9.x 标签但 NuGet 未发布对应稳定包，以 NuGet 为准）
+> **最新版本：** SqlSugarCore 5.1.4.222（.NET）/ SqlSugar 5.1.4.207（.NET Framework）（截至 2026-12，[NuGet 实测](https://www.nuget.org/packages/SqlSugarCore)；GitHub 上另有 5.9.x 标签但 NuGet 未发布对应稳定包，以 NuGet 为准）
 >
 > **许可证：** MIT
 
@@ -47,14 +47,14 @@ dotnet add package SqlSugar         # .NET Framework
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="SqlSugarCore" Version="5.1.4.221" />
+  <PackageReference Include="SqlSugarCore" Version="5.1.4.222" />
 </ItemGroup>
 ```
 
 ### 方式三：包管理器控制台
 
 ```powershell
-Install-Package SqlSugarCore -Version 5.1.4.221
+Install-Package SqlSugarCore -Version 5.1.4.222
 ```
 
 ### 验证安装

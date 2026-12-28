@@ -48,7 +48,6 @@
     "package.json",
     "publish.ts",
     "publishwriter",
-    "使用",
     "动画",
     "变换",
     "开发",
@@ -79,7 +78,8 @@
     "export-popup.ts",
     "exportchoices",
     "exporttype",
-    "faq"
+    "faq",
+    "fetchuser"
    ],
    "mentions": [
     "https",
@@ -225,7 +225,6 @@
    "mentions": [
     "https",
     "import",
-    "默认",
     "cubemap",
     "photo-sphere-viewer.js.org",
     "缩放",
@@ -255,8 +254,6 @@
     "状图",
     "移动",
     "立体",
-    "说明",
-    "需要",
     "0-100",
     "3d",
     "image",
@@ -282,7 +279,10 @@
     "读取",
     "载完",
     "过渡",
-    "选项"
+    "选项",
+    "速度",
+    "1.5",
+    "1024"
    ]
   },
   {
@@ -369,7 +369,6 @@
     "skill.md",
     "https",
     "add",
-    "所有",
     "生成",
     "api-reference.md",
     "cad",
@@ -394,11 +393,9 @@
     "回新",
     "坐标",
     "打包",
-    "方法",
     "流程",
     "目录",
     "脚本",
-    "需要",
     "64",
     "ara3d.io.ply",
     "bash",
@@ -425,7 +422,10 @@
     "工程",
     "底层",
     "式转",
-    "引擎"
+    "引擎",
+    "指针",
+    "提供",
+    "改为"
    ]
   },
   {
@@ -662,7 +662,6 @@
     "wr",
     "仓库",
     "坐标",
-    "需要",
     "cad",
     "github.com",
     "文件",
@@ -707,9 +706,10 @@
     "法线",
     "溢出",
     "矩阵",
-    "示例",
     "积累",
-    "等式"
+    "等式",
+    "类型",
+    "累等"
    ]
   },
   {
@@ -787,9 +787,9 @@
     "几何",
     "基础",
     "安装",
-    "支持",
     "法线",
-    "础操"
+    "础操",
+    "读取"
    ],
    "mentions": [
     "as",
@@ -869,7 +869,7 @@
     "self-hosted",
     "chatbot"
    ],
-   "description": "Use when self-hosting an LLM app platform with visual orchestration — docker compose up in dify/docker, knowledge bases with hybrid retrieval + rerank, Chatflow/Workflow nodes (Knowledge Retrieval, Code, HTTP Request, Iteration), custom tools from OpenAPI schema, /v1/chat-messages and /v1/workflows/run API keys; also for `host.docker.internal` Ollama unreachable in Docker, embedding model errors, empty retrieval from bad chunking, and SSE streaming vs blocking. Dify 1.19.0.",
+   "description": "Use when self-hosting an LLM app platform with visual orchestration — docker compose up in dify/docker, knowledge bases with hybrid retrieval + rerank, Chatflow/Workflow nodes (Knowledge Retrieval, Code, HTTP Request, Iteration), custom tools from OpenAPI schema, /v1/chat-messages and /v1/workflows/run API keys; also for `host.docker.internal` Ollama unreachable in Docker, embedding model errors, empty retrieval from bad chunking, and SSE streaming vs blocking. Dify 1.21.1.",
    "keywords": [
     "作流",
     "工作",
@@ -890,14 +890,12 @@
     "场景",
     "多模",
     "工具",
-    "常见",
     "建议",
     "日志",
     "用类",
     "类型",
     "调试",
     "选择",
-    "0.6.14-local",
     "11434",
     "add-host",
     "ai",
@@ -917,7 +915,6 @@
     "node_id.field#",
     "oh-my-openagent",
     "openapi",
-    "password_pepper",
     "post",
     "postgresql",
     "rbac",
@@ -930,50 +927,53 @@
     "storage",
     "superpowers-zh",
     "text2vec",
-    "token"
+    "token",
+    "v1",
+    "v1.21",
+    "volumes"
    ],
    "mentions": [
     "dify",
-    "agent",
     "https",
+    "agent",
     "嵌入",
+    "1.21.1",
     "chatbot",
     "分支",
     "启用",
     "生成",
-    "llm",
     "skill.md",
     "中文",
-    "自动",
+    "github.com",
     "key",
-    "python",
+    "llm",
     "上传",
     "向量",
     "对话",
+    "自动",
     "bash",
     "chart",
     "chatflow",
     "knowledge",
+    "langgenius",
+    "python",
     "上下",
     "下文",
     "入模",
-    "外部",
+    "数据",
     "网络",
     "generator",
-    "github.com",
     "ollama",
     "query",
     "request",
     "retrieval",
     "text",
     "yaml",
-    "内置",
     "动生",
+    "外部",
     "必须",
     "报销",
     "推理",
-    "支持",
-    "数据",
     "是否",
     "服务",
     "标注",
@@ -983,9 +983,9 @@
     "混合",
     "用版",
     "结果",
+    "运行",
     "返回",
     "迭代",
-    "需要",
     "aggregator",
     "app-xxxxx",
     "application",
@@ -1038,7 +1038,6 @@
     "不要",
     "命令",
     "安装",
-    "常见",
     "模型",
     "版本",
     "记忆",
@@ -1071,7 +1070,8 @@
     "langchain-openai",
     "langchain.memory",
     "langchain_openai",
-    "langsmith_api_key"
+    "langsmith_api_key",
+    "langsmith_tracing"
    ],
    "mentions": [
     "python",
@@ -1121,7 +1121,6 @@
     "区集",
     "只读",
     "回答",
-    "如何",
     "异常",
     "文件",
     "构建",
@@ -1130,10 +1129,11 @@
     "载器",
     "运行",
     "返回",
-    "2026-11",
     "3.11",
     "api-reference.md",
-    "as"
+    "as",
+    "calling",
+    "chunk_overlap"
    ]
   },
   {
@@ -1181,7 +1181,6 @@
     "场景",
     "安装",
     "对齐",
-    "常见",
     "接口",
     "数据",
     "最小",
@@ -1214,22 +1213,23 @@
     "llama_index.vector_stores.chroma",
     "load_dotenv",
     "memory",
-    "node"
+    "node",
+    "openai_api_key"
    ],
    "mentions": [
     "python",
     "模型",
-    "llm",
     "https",
+    "llm",
     "集成",
     "openai",
     "向量",
     "入模",
+    "0.14.26",
     "from",
     "坐标",
     "调用",
     "量库",
-    "0.14.25",
     "framework",
     "llamaindex",
     "外部",
@@ -1240,7 +1240,6 @@
     "元包",
     "参数",
     "查询",
-    "独立",
     "解析",
     "返回",
     "bash",
@@ -1259,6 +1258,7 @@
     "单轮",
     "封装",
     "本地",
+    "独立",
     "确认",
     "空间",
     "节点",
@@ -1295,7 +1295,7 @@
     "gpu",
     "embeddings"
    ],
-   "description": "Use when running local LLMs — ollama pull/run/ps, Modelfile templates, /api/generate|chat|embed NDJSON streaming, OpenAI-compatible /v1/chat/completions and /v1/responses, tuning num_ctx/num_gpu/keep_alive and OLLAMA_* env vars; also for `connection refused` on 127.0.0.1:11434, OOM on a model that does not fit VRAM, CPU-only inference despite a GPU, and pull timeouts behind a proxy. Ollama v0.40.16.",
+   "description": "Use when running local LLMs — ollama pull/run/ps, Modelfile templates, /api/generate|chat|embed NDJSON streaming, OpenAI-compatible /v1/chat/completions and /v1/responses, tuning num_ctx/num_gpu/keep_alive and OLLAMA_* env vars; also for `connection refused` on 127.0.0.1:11434, OOM on a model that does not fit VRAM, CPU-only inference despite a GPU, and pull timeouts behind a proxy. Ollama v0.40.26.",
    "keywords": [
     "ollama",
     "api",
@@ -1323,7 +1323,6 @@
     "run",
     "stream",
     "场景",
-    "方式",
     "流式",
     "环境",
     "5m",
@@ -1356,14 +1355,13 @@
     "json",
     "localhost",
     "num_predict",
-    "ollama_keep_alive"
+    "ollama_keep_alive",
+    "ollama_max_loaded_models"
    ],
    "mentions": [
-    "默认",
     "https",
     "运行",
     "bash",
-    "支持",
     "post",
     "地模",
     "docs.ollama.com",
@@ -1399,6 +1397,7 @@
     "is",
     "processor",
     "skill.md",
+    "v0.40.26",
     "交互",
     "分摊",
     "列出",
@@ -1412,13 +1411,14 @@
     "自动",
     "避免",
     "重新",
-    "需要",
     "驻留",
     "arm",
     "delta",
     "dify",
     "dockerfile",
-    "flush"
+    "flush",
+    "for",
+    "get"
    ]
   },
   {
@@ -1437,7 +1437,7 @@
     "embeddings",
     "model-hub"
    ],
-   "description": "Use when running or fine-tuning Hugging Face Transformers models in Python — pipeline() inference, AutoModel/AutoTokenizer from_pretrained, device_map + dtype memory management, Trainer fine-tuning, BGE embeddings for Chinese RAG; also for CUDA out of memory on load, transformers 5.22 requires Python 3.11 or newer, pipeline summarization task removed in v5, and ImportError after upgrading. transformers 5.22.2 + PyTorch.",
+   "description": "Use when running or fine-tuning Hugging Face Transformers models in Python — pipeline() inference, AutoModel/AutoTokenizer from_pretrained, device_map + dtype memory management, Trainer fine-tuning, BGE embeddings for Chinese RAG; also for CUDA out of memory on load, transformers 5.27 requires Python 3.11 or newer, pipeline summarization task removed in v5, and ImportError after upgrading. transformers 5.27.1 + PyTorch.",
    "keywords": [
     "auto",
     "device_map",
@@ -1485,7 +1485,6 @@
     "加载",
     "嵌入",
     "工作",
-    "常见",
     "推荐",
     "文本",
     "离线",
@@ -1498,7 +1497,8 @@
     "autoclass",
     "automatic-speech-recognition",
     "cannot",
-    "datasets"
+    "datasets",
+    "evaluate"
    ],
    "mentions": [
     "python",
@@ -1520,11 +1520,9 @@
     "llm",
     "return_tensors",
     "seq2seq",
-    "定义",
     "序列",
     "权重",
     "检索",
-    "默认",
     "cuda",
     "data_collator",
     "load_dataset",
@@ -1543,7 +1541,6 @@
     "自动",
     "自定",
     "话模",
-    "需要",
     "8bit",
     "args",
     "baai",
@@ -1553,14 +1550,17 @@
     "distilbert",
     "embed",
     "enc",
+    "github.com",
     "google",
     "hub",
+    "huggingface",
     "input_ids",
     "langchain",
     "mdl",
     "skip_special_tokens",
     "this",
-    "下载"
+    "下载",
+    "别名"
    ]
   },
   {
@@ -1583,15 +1583,16 @@
     "hermes",
     "install",
     "plugins",
+    "update",
     "技能",
     "honcho",
     "memory",
     "model",
     "serve",
     "skills",
-    "update",
     "习闭",
     "作流",
+    "历史",
     "学习",
     "工作",
     "记忆",
@@ -1601,7 +1602,6 @@
     "pip",
     "tools",
     "uv",
-    "历史",
     "3.11",
     "3.15",
     "bin",
@@ -1644,20 +1644,20 @@
    "mentions": [
     "https",
     "配置",
+    "cli",
     "tui",
     "目录",
     "脚本",
     "bash",
-    "cli",
     "skill.md",
     "wsl2",
     "接入",
     "cron",
+    "github.com",
     "python",
     "回退",
     "执行",
     "文件",
-    "github.com",
     "mib",
     "venv",
     "上下",
@@ -1670,17 +1670,22 @@
     "api",
     "hermes-agent.nousresearch.com",
     "linux",
+    "v1.1.2",
     "whatsapp",
     "不到",
     "与模",
     "事实",
+    "云端",
     "写入",
+    "发布",
+    "官方",
     "对话",
     "扩展",
     "持续",
     "排错",
     "新插",
     "更新",
+    "汇总",
     "自己",
     "装脚",
     "跑安",
@@ -1691,17 +1696,12 @@
     "android",
     "curl",
     "desktop",
+    "docker",
     "docs",
     "macos",
     "nix",
     "nous",
-    "nousresearch.com",
-    "plastic-labs",
-    "research",
-    "toolset",
-    "v0.23.0",
-    "web",
-    "windows"
+    "nousresearch.com"
    ]
   },
   {
@@ -1729,7 +1729,6 @@
     "pnpm",
     "ui",
     "暴露",
-    "通道",
     "bash",
     "beta",
     "browser",
@@ -1740,15 +1739,17 @@
     "status",
     "与沙",
     "外暴",
-    "多通",
     "对外",
     "是否",
     "本地",
     "沙箱",
+    "注意",
     "节点",
     "语音",
     "运行",
+    "通道",
     "2026.11.3",
+    "2026.12",
     "ai",
     "allow-scripts",
     "approve",
@@ -1768,6 +1769,7 @@
     "hermes-agent",
     "install",
     "install-daemon",
+    "multi-channel",
     "node",
     "npm",
     "opencode",
@@ -1777,41 +1779,38 @@
     "sessions",
     "tsx",
     "version",
-    "vyyyy.m.d",
-    "watch",
-    "write"
+    "vyyyy.m.d"
    ],
    "mentions": [
     "https",
     "docs.openclaw.ai",
-    "配置",
-    "agent",
     "workspace",
-    "skill.md",
-    "执行",
+    "agent",
+    "配置",
     "releases",
+    "skill.md",
+    "官方",
+    "执行",
+    "github.com",
     "security",
+    "丁版",
     "命令",
+    "备份",
     "更新",
+    "聊天",
+    "补丁",
     "账号",
     "24.x",
     "exposure",
-    "github.com",
     "runbook",
     "telegram",
-    "丁版",
+    "v2026.12.21",
     "不同",
     "会话",
-    "升级",
-    "备份",
     "安全",
-    "官方",
     "推荐",
-    "支持",
     "文件",
     "桌面",
-    "聊天",
-    "补丁",
     "访问",
     "18789",
     "24.16.0+",
@@ -1821,27 +1820,28 @@
     "configuration",
     "remote",
     "sandboxing",
+    "tag",
     "tailscale",
     "whatsapp",
-    "一个",
     "修复",
     "全补",
     "公网",
     "平台",
     "按需",
+    "由到",
     "直接",
     "确认",
     "终端",
+    "网关",
     "设备",
     "超时",
+    "重置",
+    "需重",
     "11.16+",
     "12",
+    "2026.12.22",
     "22",
-    "23",
-    "25",
-    "channels",
-    "chat",
-    "computer"
+    "23"
    ]
   },
   {
@@ -1859,7 +1859,7 @@
     "extension",
     "pi"
    ],
-   "description": "Use when you need a minimal, extensible terminal AI coding agent harness in TypeScript — npm @earendil-works/pi-coding-agent 1.5.2, extensions/skills/prompt templates, multi-provider (OpenAI/Anthropic/Google) routing, container isolation (Docker/Gondolin/OpenShell); also for `pi: command not found`, Node 22.19.0 or newer engine errors, and EACCES on a global install. Pi: minimalist terminal coding agent.",
+   "description": "Use when you need a minimal, extensible terminal AI coding agent harness in TypeScript — npm @earendil-works/pi-coding-agent 1.12.0, extensions/skills/prompt templates, multi-provider (OpenAI/Anthropic/Google) routing, container isolation (Docker/Gondolin/OpenShell); also for `pi: command not found`, Node 22.19.0 or newer engine errors, and EACCES on a global install. Pi: minimalist terminal coding agent.",
    "keywords": [
     "npm",
     "pi",
@@ -1876,7 +1876,6 @@
     "legacy-node20",
     "resume",
     "update",
-    "使用",
     "参考",
     "团队",
     "安装",
@@ -1920,11 +1919,12 @@
     "set",
     "skipped",
     "sudo",
-    "superpowers-zh"
+    "superpowers-zh",
+    "true"
    ],
    "mentions": [
-    "https",
     "工具",
+    "https",
     "模型",
     "权限",
     "会话",
@@ -1933,10 +1933,10 @@
     "启动",
     "容器",
     "目录",
+    "bash",
     "任务",
     "流程",
     "统一",
-    "bash",
     "github.com",
     "node",
     "pi.dev",
@@ -1948,8 +1948,6 @@
     "更新",
     "沙箱",
     "配置",
-    "1.5.1",
-    "1.5.2",
     "api",
     "latest",
     "monorepo",
@@ -1963,6 +1961,7 @@
     "局安",
     "开发",
     "接入",
+    "提示",
     "方案",
     "模式",
     "源码",
@@ -1974,6 +1973,8 @@
     "运行",
     "验证",
     "0.74.2",
+    "1.5.1",
+    "1.5.2",
     "anthropic",
     "docker",
     "docs",
@@ -1981,8 +1982,7 @@
     "gondolin",
     "key",
     "openshell",
-    "prompt",
-    "vllm"
+    "prompt"
    ]
   },
   {
@@ -2038,7 +2038,6 @@
     "undo",
     "updated",
     "v2",
-    "v2.2.7",
     "vcs.init",
     "webfetch",
     "上下",
@@ -2050,7 +2049,6 @@
     "命令",
     "坏性",
     "型无",
-    "定义",
     "性变",
     "无关",
     "核心",
@@ -2061,7 +2059,9 @@
     "自定",
     "action",
     "add",
-    "agents"
+    "agents",
+    "allow",
+    "artifact"
    ],
    "mentions": [
     "https",
@@ -2074,8 +2074,8 @@
     "任务",
     "启动",
     "提供",
-    "支持",
     "生成",
+    "anomalyco",
     "anthropic",
     "不再",
     "主题",
@@ -2086,7 +2086,6 @@
     "插件",
     "数组",
     "文件",
-    "anomalyco",
     "claude-sonnet-5-5",
     "config.json",
     "github",
@@ -2108,10 +2107,12 @@
     "键位",
     "2.2.7",
     "edit",
+    "github.com",
     "http",
     "install",
     "npm",
     "offset",
+    "tag",
     "为准",
     "代快",
     "依赖",
@@ -2122,7 +2123,6 @@
     "基于",
     "境变",
     "对象",
-    "当前",
     "撤销"
    ]
   },
@@ -2184,10 +2184,8 @@
     "to_lang",
     "ui",
     "xls",
-    "使用",
     "形态",
     "文档",
-    "方式",
     "术语",
     "格式",
     "模型",
@@ -2203,14 +2201,15 @@
     "60",
     "8000",
     "add",
-    "ass"
+    "ass",
+    "bool",
+    "chinese"
    ],
    "mentions": [
     "https",
     "github.com",
     "xunbu",
     "token",
-    "默认",
     "端口",
     "releases",
     "skill.md",
@@ -2245,7 +2244,6 @@
     "用户",
     "离线",
     "识别",
-    "说明",
     "限速",
     "api.openai.com",
     "apimanage",
@@ -2265,7 +2263,9 @@
     "replace",
     "sync",
     "v1",
-    "windows"
+    "windows",
+    "不支",
+    "不翻"
    ]
   },
   {
@@ -2282,7 +2282,7 @@
     "orchestration",
     "migration"
    ],
-   "description": "Use when installing or running OmO (oh-my-openagent) 5.1.69 — the standalone omo CLI built on senpi, migrating an older OpenCode-plugin install with omo setup, choosing thinking levels with /thinking, or switching native/legacy editions; also when omo --version still prints 4.19.x because a stale global omo shadows omo-ai, the curl installer falls back to GitHub Releases, or provider keys and MCP servers must come across from OpenCode. npm omo-ai, SUL-1.0.",
+   "description": "Use when installing or running OmO (oh-my-openagent) 5.1 — the standalone omo CLI built on senpi, migrating an older OpenCode-plugin install with omo setup, choosing thinking levels with /thinking, or switching native/legacy editions; also when omo --version still prints 4.19.x because a stale global omo shadows omo-ai, the curl installer falls back to GitHub Releases, or provider keys and MCP servers must come across from OpenCode. npm omo-ai, SUL-1.0.",
    "keywords": [
     "omo",
     "doctor",
@@ -2314,7 +2314,6 @@
     "https",
     "install.sh",
     "lazycodex",
-    "方式",
     "迁移",
     "4.19.x",
     "bin",
@@ -2343,33 +2342,36 @@
     "独立",
     "考档",
     "24",
-    "5.1.1"
+    "5.1.1",
+    "5.1.1xx"
    ],
    "mentions": [
     "provider",
     "skill.md",
     "类别",
     "4.x",
-    "agent",
     "github.com",
+    "文件",
+    "agent",
+    "code-yeongyu",
     "omo.dev",
+    "releases",
     "旧安",
     "选择",
     "顺序",
     "5.x",
-    "code-yeongyu",
     "docs",
+    "github",
     "不是",
     "什么",
     "全局",
     "可用",
     "引擎",
     "才是",
-    "文件",
     "确认",
     "设备",
-    "github",
     "skills",
+    "windows",
     "个模",
     "会先",
     "切换",
@@ -2387,9 +2389,10 @@
     "校验",
     "残留",
     "没有",
+    "清理",
     "的是",
     "24+",
-    "5.1.69",
+    "5.1.164",
     "blob",
     "cli",
     "deepseek",
@@ -2399,13 +2402,10 @@
     "license",
     "mcp",
     "powershell",
-    "releases",
+    "shell",
     "sul-1.0",
     "sustainable",
-    "use",
-    "windows",
-    "一套",
-    "上一"
+    "use"
    ]
   },
   {
@@ -2432,7 +2432,6 @@
     "hermes",
     "ai",
     "工作",
-    "方式",
     "claude",
     "commands",
     "cursor",
@@ -2443,7 +2442,6 @@
     "using-superpowers",
     "windsurf",
     "安装",
-    "方法",
     "法论",
     "直接",
     "20.0.0",
@@ -2472,7 +2470,6 @@
     "仓共",
     "作方",
     "作流",
-    "使用",
     "先想",
     "全仓",
     "全局",
@@ -2484,7 +2481,10 @@
     "参考",
     "发描",
     "可证",
-    "名称"
+    "名称",
+    "后用",
+    "命令",
+    "团队"
    ],
    "mentions": [
     "代码",
@@ -2505,7 +2505,6 @@
     "方案",
     "测试",
     "编码",
-    "1.8.0",
     "20",
     "codex",
     "copilot",
@@ -2536,7 +2535,6 @@
     "完整",
     "执行",
     "提交",
-    "支持",
     "整汉",
     "文版",
     "构建",
@@ -2546,7 +2544,9 @@
     "用户",
     "目录",
     "目标",
-    "系统"
+    "系统",
+    "统化",
+    "设计"
    ]
   },
   {
@@ -2584,7 +2584,6 @@
     "deepseek-harness-sdk",
     "dump-config",
     "port",
-    "一个",
     "8080",
     "acp",
     "deepseek-ai",
@@ -2595,7 +2594,6 @@
     "patch",
     "python",
     "scratch-plugin",
-    "方式",
     "模式",
     "127.0.0.1",
     "3080",
@@ -2626,11 +2624,12 @@
     "args",
     "args.name",
     "bash",
-    "bundle"
+    "bundle",
+    "chat",
+    "choose"
    ],
    "mentions": [
     "https",
-    "需要",
     "cordis",
     "deepseek-harness",
     "skill.md",
@@ -2675,7 +2674,6 @@
     "管理",
     "输入",
     "进程",
-    "默认",
     "agent",
     "deepseek-harness.github.io",
     "description",
@@ -2688,7 +2686,9 @@
     "作区",
     "依赖",
     "加载",
-    "可用"
+    "可用",
+    "合树",
+    "器里"
    ]
   },
   {
@@ -2716,25 +2716,24 @@
     "opencode.jsonc",
     "oracle",
     "agents",
-    "config",
     "deepseek-flash",
     "limit.input",
     "agents.md",
+    "config",
     "light-orchestrator",
     "作流",
     "只读",
     "工作",
-    "agent",
     "deep-worker",
     "deepseek",
     "scripts",
     "skills",
+    "agent",
     "deep",
     "deny",
     "git",
     "review",
     "sync-config.ps1",
-    "thinking",
     "配置",
     "action",
     "ask",
@@ -2753,6 +2752,7 @@
     "resource",
     "solo",
     "temperature",
+    "thinking",
     "true",
     "v2",
     "validate-jsonc.js",
@@ -2771,7 +2771,6 @@
    ],
    "mentions": [
     "文件",
-    "默认",
     "github.com",
     "skill",
     "路径",
@@ -2787,6 +2786,7 @@
     "生效",
     "触发",
     "输出",
+    "迁移",
     "path",
     "reasoning",
     "znlgis",
@@ -2795,9 +2795,9 @@
     "规则",
     "读写",
     "读升",
-    "迁移",
     "00",
     "key",
+    "tag",
     "会话",
     "保持",
     "写作",
@@ -2817,11 +2817,10 @@
     "独立",
     "轻量",
     "重型",
-    "2026-11",
+    "2026-12",
     "peak",
     "powershell",
     "superpowers",
-    "tag",
     "to",
     "不是",
     "为准",
@@ -2829,7 +2828,8 @@
     "作类",
     "内容",
     "出现",
-    "列表"
+    "列表",
+    "初检"
    ]
   },
   {
@@ -2869,7 +2869,6 @@
     "serve",
     "tensor-parallel-size",
     "uv",
-    "方式",
     "离线",
     "8000",
     "api",
@@ -2908,11 +2907,11 @@
     "conda",
     "cu129",
     "cuda",
-    "curl"
+    "curl",
+    "cuxxx"
    ],
    "mentions": [
     "https",
-    "默认",
     "skill.md",
     "bash",
     "qwen",
@@ -2921,9 +2920,9 @@
     "prompt",
     "qwen2.5-1.5b-instruct",
     "prompts",
-    "支持",
     "鉴权",
     "en",
+    "github.com",
     "is",
     "latest",
     "linux",
@@ -2931,19 +2930,17 @@
     "rocm",
     "samplingparams",
     "temperature",
-    "一个",
+    "vllm-project",
     "匹配",
     "编译",
     "api_key",
     "empty",
-    "github.com",
     "gpu",
     "max_tokens",
     "messages",
     "the",
     "tp",
     "vllm-metal",
-    "vllm-project",
     "windows",
     "吞吐",
     "启动",
@@ -2970,7 +2967,10 @@
     "一句",
     "仓库",
     "单机",
-    "句话"
+    "句话",
+    "处理",
+    "多卡",
+    "延迟"
    ]
   },
   {
@@ -3039,17 +3039,17 @@
     "process.sequential",
     "roads.gpkg",
     "sequential",
-    "一个",
     "代码",
     "化输",
     "官方",
-    "定义",
     "手架",
     "推荐",
-    "方式",
     "构化",
     "模式",
-    "环境"
+    "环境",
+    "生产",
+    "编排",
+    "脚手"
    ],
    "mentions": [
     "https",
@@ -3058,7 +3058,6 @@
     "import",
     "分支",
     "文件",
-    "默认",
     "def",
     "description",
     "from",
@@ -3111,7 +3110,8 @@
     "the",
     "verdict",
     "with",
-    "you"
+    "you",
+    "下游"
    ]
   },
   {
@@ -3161,7 +3161,6 @@
     "tasks",
     "torch",
     "uv",
-    "方式",
     "环境",
     "设备",
     "4.1",
@@ -3191,7 +3190,8 @@
     "sdk",
     "server",
     "uploads",
-    "vllm"
+    "vllm",
+    "后端"
    ],
    "mentions": [
     "显式",
@@ -3199,10 +3199,8 @@
     "bash",
     "https",
     "结果",
-    "需要",
     "windows",
     "接口",
-    "支持",
     "移除",
     "skill.md",
     "下载",
@@ -3253,7 +3251,9 @@
     "单文",
     "处理",
     "复用",
-    "安装"
+    "安装",
+    "定向",
+    "已移"
    ]
   },
   {
@@ -3301,7 +3301,6 @@
     "stepcontrol_writer",
     "throw",
     "transferroots",
-    "使用",
     "几何",
     "建模",
     "模式",
@@ -3333,7 +3332,8 @@
     "freecad",
     "gp_pnt",
     "gp_vec",
-    "igescontrol"
+    "igescontrol",
+    "instance"
    ],
    "mentions": [
     "include",
@@ -3583,7 +3583,6 @@
     "jtsquare",
     "polyfilltype",
     "pyclipper",
-    "使用",
     "偏移",
     "官方",
     "尔运",
@@ -3615,7 +3614,8 @@
     "intersect",
     "js-clipper",
     "librecad",
-    "miterlimit"
+    "miterlimit",
+    "orientation"
    ],
    "mentions": [
     "new",
@@ -3697,7 +3697,7 @@
     "ifc",
     "freecad"
    ],
-   "description": "Use when scripting FreeCAD 1.1.4 in Python or driving it headless — Part/PartDesign BREP modeling, Sketcher constraints, Arch/BIM and IFC, TechDraw, CAM, FEM, freecadcmd batch runs, Import.export to STEP. Also for ModuleNotFoundError when importing Part from system Python, Toponaming breakage after changing a sketch dimension, and character-encoding problems on Chinese file paths.",
+   "description": "Use when scripting FreeCAD 26.3 in Python or driving it headless — Part/PartDesign BREP modeling, Sketcher constraints, Arch/BIM and IFC, TechDraw, CAM, FEM, freecadcmd batch runs, Import.export to STEP. Also for ModuleNotFoundError when importing Part from system Python, Toponaming breakage after changing a sketch dimension, and character-encoding problems on Chinese file paths.",
    "keywords": [
     "freecadcmd",
     "part",
@@ -3731,7 +3731,7 @@
     "新建",
     "模式",
     "装配",
-    "1.1.4",
+    "26.3",
     "ai",
     "app.closedocument",
     "app.newdocument",
@@ -3770,7 +3770,6 @@
     "50",
     "solid",
     "参数",
-    "releases",
     "模块",
     "避免",
     "30",
@@ -3782,37 +3781,37 @@
     "数化",
     "文件",
     "显示",
+    "本号",
     "检查",
     "求解",
-    "系列",
     "选择",
-    "1.1.x",
+    "1.1.4",
     "appimage",
     "arch",
     "as",
     "csv",
     "float",
     "mesh",
+    "releases",
     "template",
     "tmp",
     "toponaming",
     "utf-8",
     "view",
-    "一个",
     "不是",
     "创建",
+    "升级",
     "后续",
     "基于",
     "属性",
     "引用",
-    "支持",
-    "本号",
     "束求",
     "路径",
     "适合",
     "零件",
     "颜色",
-    "2026-09-28",
+    "2026-12-03",
+    "27.1",
     "app",
     "base",
     "bash",
@@ -3820,7 +3819,8 @@
     "box.length",
     "box.width",
     "brep",
-    "cad"
+    "cad",
+    "csg"
    ]
   },
   {
@@ -3890,7 +3890,7 @@
     "数化",
     "模块",
     "模式",
-    "2026.11-rc0",
+    "2026.11-rc1",
     "2d",
     "3d",
     "a3",
@@ -3908,7 +3908,6 @@
     "2026.11",
     "渲染",
     "系列",
-    "需要",
     "skill.md",
     "格式",
     "openscad.org",
@@ -3956,11 +3955,12 @@
     "snapshots",
     "sp",
     "windows",
-    "一个",
     "中文",
     "二进",
     "只有",
-    "可用"
+    "可用",
+    "圆滑",
+    "尔输"
    ]
   },
   {
@@ -4084,7 +4084,6 @@
     "求解",
     "添加",
     "退化",
-    "通过",
     "顶点",
     "颜色",
     "0.7",
@@ -4101,7 +4100,8 @@
     "dxf",
     "github",
     "gltf",
-    "hole_d"
+    "hole_d",
+    "loft"
    ]
   },
   {
@@ -4204,9 +4204,7 @@
     "new",
     "由度",
     "自由",
-    "需要",
     "驱动",
-    "默认",
     "dxf",
     "install",
     "releases",
@@ -4222,7 +4220,6 @@
     "p2",
     "res",
     "svg",
-    "一个",
     "不收",
     "任意",
     "修复",
@@ -4242,7 +4239,10 @@
     "重合",
     "闭合",
     "面上",
-    "2d"
+    "2d",
+    "all",
+    "analyze",
+    "assemble"
    ]
   },
   {
@@ -4347,7 +4347,6 @@
     "模型",
     "特征",
     "绑定",
-    "需要",
     "3d",
     "as",
     "coep",
@@ -4380,10 +4379,11 @@
     "助手",
     "器内",
     "声明",
-    "定义",
     "实体",
     "实现",
-    "布尔"
+    "布尔",
+    "打开",
+    "拖拽"
    ]
   },
   {
@@ -4485,7 +4485,6 @@
     "in",
     "依赖",
     "修饰",
-    "发布",
     "场景",
     "执行",
     "饰器",
@@ -4526,7 +4525,8 @@
     "不加",
     "中间",
     "修改",
-    "准库"
+    "准库",
+    "出器"
    ]
   },
   {
@@ -4544,7 +4544,7 @@
     "ecmascript",
     "cli"
    ],
-   "description": "Use when editing or batch-converting DXF/DWG drawings with QCAD 27.0 — RAddObjectsOperation scripting, dwginfo/dwg2pdf/dwg2svg console tools, or version conversion through `qcad -no-gui -autostart SaveAs.js -filter`; also when dwg2pdf/dwg2svg are missing because they ship only with QCAD Professional, when a PDF export drops white entities, or when `-no-gui` runs never exit. QCAD: 2D CAD whose native format is DXF, scriptable via ECMAScript.",
+   "description": "Use when editing or batch-converting DXF/DWG drawings with QCAD 27.1 — RAddObjectsOperation scripting, dwginfo/dwg2pdf/dwg2svg console tools, or version conversion through `qcad -no-gui -autostart SaveAs.js -filter`; also when dwg2pdf/dwg2svg are missing because they ship only with QCAD Professional, when a PDF export drops white entities, or when `-no-gui` runs never exit. QCAD: 2D CAD whose native format is DXF, scriptable via ECMAScript.",
    "keywords": [
     "qcad",
     "dwg2pdf",
@@ -4625,7 +4625,6 @@
     "导入",
     "导出",
     "指定",
-    "支持",
     "装目",
     "输入",
     "line",
@@ -4657,8 +4656,6 @@
     "插件",
     "改用",
     "添加",
-    "通过",
-    "需要",
     "2d",
     "changelog",
     "cjk",
@@ -4667,7 +4664,10 @@
     "saveas",
     "saveas.js",
     "下是",
-    "中文"
+    "中文",
+    "二次",
+    "入名",
+    "区版"
    ]
   },
   {
@@ -4780,7 +4780,6 @@
     "图纸",
     "多段",
     "打开",
-    "支持",
     "段线",
     "没有",
     "相对",
@@ -4793,6 +4792,7 @@
     "osnap",
     "python",
     "ttf",
+    "v2.2.1.7",
     "不可",
     "个输",
     "仓库",
@@ -4913,7 +4913,6 @@
     "工程",
     "引用",
     "进程",
-    "通过",
     "autocad",
     "https",
     "oda",
@@ -4922,10 +4921,8 @@
     "windows",
     "为准",
     "从官",
-    "支持",
     "文件",
     "未公",
-    "示例",
     "软件",
     "404",
     "bim",
@@ -4950,7 +4947,10 @@
     "解压",
     "访问",
     "输入",
-    "道取"
+    "道取",
+    "道软",
+    "http",
+    "threejs4net"
    ]
   },
   {
@@ -5008,7 +5008,6 @@
     "插件",
     "模式",
     "目地",
-    "示例",
     "编译",
     "项目",
     "ai",
@@ -5030,7 +5029,8 @@
     "lawn",
     "layoutcmds.cs",
     "lcelement",
-    "lightbim.sln"
+    "lightbim.sln",
+    "lightcad.core"
    ],
    "mentions": [
     "provider",
@@ -5064,7 +5064,6 @@
     "变换",
     "唯一",
     "完整",
-    "定义",
     "建筑",
     "形状",
     "目录",
@@ -5092,7 +5091,8 @@
     "的飞",
     "类型",
     "顺序",
-    "17.5.5+"
+    "17.5.5+",
+    "2022"
    ]
   },
   {
@@ -5126,7 +5126,6 @@
     "验收",
     "03d",
     "path",
-    "使用",
     "基线",
     "水线",
     "流水",
@@ -5171,12 +5170,12 @@
     "工作",
     "差度",
     "度量",
-    "技能"
+    "技能",
+    "方互"
    ],
    "mentions": [
     "reference",
     "pipeline.md",
-    "示例",
     "crosswalk",
     "pdf",
     "几何",
@@ -5233,7 +5232,8 @@
     "任务",
     "双载",
     "同一",
-    "哪个"
+    "哪个",
+    "图层"
    ]
   },
   {
@@ -5274,7 +5274,6 @@
     "symbol",
     "vector2i",
     "wxpoint",
-    "使用",
     "动化",
     "原理",
     "模式",
@@ -5287,6 +5286,7 @@
     "0..7",
     "10.0.x",
     "10.99.0",
+    "11.0.0-rc1",
     "3d",
     "7+",
     "7.0",
@@ -5326,6 +5326,7 @@
     "坐标",
     "文件",
     "错误",
+    "10.0.9",
     "main.kicad_sch",
     "pick",
     "place",
@@ -5333,7 +5334,6 @@
     "中文",
     "分配",
     "导入",
-    "支持",
     "注释",
     "程序",
     "绑定",
@@ -5343,7 +5343,6 @@
     "运行",
     "重新",
     "10",
-    "10.0.8",
     "annotate",
     "cad",
     "cvpcb",
@@ -5372,7 +5371,8 @@
     "5.x",
     "bash",
     "csv",
-    "doxygen-python"
+    "doxygen-python",
+    "git"
    ]
   },
   {
@@ -5435,7 +5435,6 @@
     "常用",
     "建议",
     "推荐",
-    "方式",
     "模式",
     "视化",
     "间结",
@@ -5450,7 +5449,8 @@
     "creds",
     "ctx.write",
     "dispose",
-    "file"
+    "file",
+    "freecad"
    ],
    "mentions": [
     "https",
@@ -5466,7 +5466,6 @@
     "esent",
     "windows",
     "xbimessentials",
-    "支持",
     "linux",
     "net",
     "可用",
@@ -5512,7 +5511,8 @@
     "平台",
     "建后",
     "式指",
-    "指定"
+    "指定",
+    "接口"
    ]
   },
   {
@@ -5612,18 +5612,15 @@
     "别名",
     "加入",
     "执行",
-    "通过",
     "if",
     "inspirefunction",
     "package",
-    "一个",
     "中望",
     "件编",
     "依赖",
     "原厂",
     "同一",
     "提供",
-    "方法",
     "条件",
     "直接",
     "运行",
@@ -5642,7 +5639,6 @@
     "再取",
     "加载",
     "台一",
-    "定义",
     "展方",
     "属性",
     "差异",
@@ -5652,7 +5648,11 @@
     "类型",
     "自动",
     "进程",
-    "钢筋"
+    "钢筋",
+    "0.9.12",
+    "0.9.9",
+    "100",
+    "25.0.1"
    ]
   },
   {
@@ -5687,7 +5687,6 @@
     "创建",
     "初始",
     "始化",
-    "定义",
     "工作",
     "平台",
     "技术",
@@ -5713,6 +5712,7 @@
     "libredwg",
     "lightning",
     "lt",
+    "nts",
     "tongwen",
     "url",
     "上游",
@@ -5727,13 +5727,13 @@
     "优化",
     "位置",
     "体系",
-    "使用",
     "关技",
     "关键",
     "具包",
     "典型",
     "准备",
-    "准深"
+    "准深",
+    "出统"
    ],
    "mentions": [
     "插件",
@@ -5857,7 +5857,6 @@
     "图纸",
     "技术",
     "插件",
-    "支持",
     "核心",
     "版本",
     "能力",
@@ -5876,7 +5875,8 @@
     "cm",
     "config",
     "csv",
-    "deepseek-v4-fast"
+    "deepseek-v4-fast",
+    "dwg"
    ],
    "mentions": [
     "net",
@@ -5908,7 +5908,6 @@
     "api",
     "https",
     "json",
-    "当前",
     "数据",
     "本地",
     "格式",
@@ -5931,14 +5930,15 @@
     "软件",
     "面运",
     "顺序",
-    "默认",
     "4.8",
     "windows",
     "一致",
     "下载",
     "作台",
     "关联",
-    "功能"
+    "功能",
+    "字实",
+    "完整"
    ]
   },
   {
@@ -5955,7 +5955,7 @@
     "conversion",
     "cli"
    ],
-   "description": "Use when reading or writing AutoCAD DWG files programmatically with LibreDWG 0.14 — entity extraction, DWG to DXF/JSON/GeoJSON conversion, or dwg2dxf / dxf2dwg / dwgread batch pipelines; also when dwg2dxf blocks on an overwrite prompt (add -y), a R2021+ DWG will not load, or the CLI is missing on Linux because distro repos ship no libredwg package. C library (dwg_read_file, dwg_get_block_header, dwg_add_LINE) plus SWIG bindings.",
+   "description": "Use when reading or writing AutoCAD DWG files programmatically with LibreDWG 0.15 — entity extraction, DWG to DXF/JSON/GeoJSON conversion, or dwg2dxf / dxf2dwg / dwgread batch pipelines; also when dwg2dxf blocks on an overwrite prompt (add -y), a R2021+ DWG will not load, or the CLI is missing on Linux because distro repos ship no libredwg package. C library (dwg_read_file, dwg_get_block_header, dwg_add_LINE) plus SWIG bindings.",
    "keywords": [
     "dwg2dxf",
     "dwgread",
@@ -5964,13 +5964,13 @@
     "libredwg",
     "out",
     "dwg.object",
+    "dwg2svg",
     "fixedtype",
     "作流",
     "工作",
     "block_header",
     "disable-write",
     "dwg.h",
-    "dwg2svg",
     "dwg_get_block_header",
     "dwg_read_file",
     "dxb",
@@ -6011,8 +6011,8 @@
     "行工",
     "0-9",
     "0..num_objects",
-    "0.14",
-    "0.14.8xxx",
+    "0.15",
+    "0.15.96xx",
     "50",
     "ai",
     "api",
@@ -6026,7 +6026,6 @@
     "源码",
     "稳定",
     "return",
-    "支持",
     "确认",
     "0.0",
     "bash",
@@ -6053,9 +6052,7 @@
     "解析",
     "软件",
     "遍历",
-    "需要",
     "高版",
-    "默认",
     "configure",
     "data",
     "debian",
@@ -6077,8 +6074,11 @@
     "启用",
     "大文",
     "开源",
-    "当前",
-    "指定"
+    "指定",
+    "数据",
+    "标版",
+    "格式",
+    "模块"
    ]
   },
   {
@@ -6269,7 +6269,6 @@
     "化响",
     "响应",
     "定时",
-    "方式",
     "时任",
     "鉴权",
     "add",
@@ -6297,14 +6296,15 @@
     "事件",
     "件总",
     "依赖",
-    "启动"
+    "启动",
+    "安装"
    ],
    "mentions": [
     "public",
     "csharp",
     "class",
-    "user",
     "https",
+    "user",
     "skill.md",
     "自动",
     "true",
@@ -6321,9 +6321,7 @@
     "package",
     "暴露",
     "返回",
-    "通过",
-    "默认",
-    "4.9.9.100",
+    "4.9.9.101",
     "bash",
     "dbconnectionstring",
     "furion.net",
@@ -6341,7 +6339,6 @@
     "匹配",
     "口自",
     "后端",
-    "所有",
     "日志",
     "有接",
     "注册",
@@ -6359,7 +6356,10 @@
     "interface",
     "itemgroup",
     "ordercreatedeventsubscriber",
-    "orm"
+    "orm",
+    "packages",
+    "userservice",
+    "validissuer"
    ]
   },
   {
@@ -6429,14 +6429,14 @@
     "web",
     "yitter.idgenerator",
     "件开",
-    "使用",
     "后端",
     "在线",
     "实体",
     "工程",
-    "常见",
     "开发",
-    "控制"
+    "控制",
+    "插件",
+    "数据"
    ],
    "mentions": [
     "据库",
@@ -6467,20 +6467,16 @@
     "动注",
     "微信",
     "接口",
-    "支持",
     "注册",
-    "默认",
     "class",
     "sqlite",
     "依赖",
     "动建",
     "字段",
-    "定义",
     "实现",
     "库建",
     "库连",
     "建表",
-    "方法",
     "用层",
     "的实",
     "访问",
@@ -6498,7 +6494,11 @@
     "sdk",
     "sql",
     "一键",
-    "事件"
+    "事件",
+    "付宝",
+    "克隆",
+    "决方",
+    "务代"
    ]
   },
   {
@@ -6570,13 +6570,13 @@
     "在线",
     "境准",
     "境变",
-    "常见",
     "建部",
     "新增",
     "权限",
     "版本",
     "理器",
-    "线文"
+    "线文",
+    "组件"
    ],
    "mentions": [
     "后端",
@@ -6593,7 +6593,6 @@
     "upstream",
     "websocket",
     "大小",
-    "定义",
     "小写",
     "开发",
     "必须",
@@ -6607,7 +6606,6 @@
     "后重",
     "否则",
     "完整",
-    "支持",
     "敏感",
     "模板",
     "理界",
@@ -6631,14 +6629,16 @@
     "对应",
     "成的",
     "新生",
-    "方式",
     "显示",
     "服务",
     "样式",
     "的组",
     "类型",
     "自定",
-    "通知"
+    "通知",
+    "10.x",
+    "2026-12",
+    "404"
    ]
   },
   {
@@ -6684,7 +6684,6 @@
     "updateable",
     "实体",
     "批量",
-    "方式",
     "charset",
     "crud",
     "db.aop.onlogexecuting",
@@ -6697,16 +6696,13 @@
     "users",
     "事务",
     "佳实",
-    "使用",
     "写分",
     "分离",
     "分表",
     "创建",
     "安装",
-    "定义",
     "实践",
     "客户",
-    "常见",
     "建客",
     "建库",
     "建表",
@@ -6716,7 +6712,11 @@
     "数据",
     "最佳",
     "特性",
-    "表名"
+    "表名",
+    "表达",
+    "读写",
+    "达式",
+    "量操"
    ],
    "mentions": [
     "new",
@@ -6746,7 +6746,7 @@
     "更新",
     "生成",
     "连接",
-    "5.1.4.221",
+    "5.1.4.222",
     "age",
     "class",
     "db.updateable",
@@ -6834,7 +6834,6 @@
     "update",
     "体类",
     "多数",
-    "方式",
     "查询",
     "模式",
     "app.config",
@@ -6849,14 +6848,15 @@
     "事务",
     "分页",
     "安装",
-    "常见",
     "建实",
     "监控",
     "连接",
     "admin-net-backend",
     "ai",
     "api",
-    "appsettings"
+    "appsettings",
+    "appsettings.json",
+    "cli"
    ],
    "mentions": [
     "sod",
@@ -6873,7 +6873,6 @@
     "public",
     "同一",
     "实例",
-    "支持",
     "没有",
     "生成",
     "6.0.3",
@@ -6892,7 +6891,6 @@
     "操作",
     "类型",
     "继承",
-    "通过",
     "10",
     "6+",
     "connectionstring",
@@ -6918,7 +6916,9 @@
     "读走",
     "达梦",
     "金仓",
-    "20"
+    "20",
+    "2026-12",
+    "bash"
    ]
   },
   {
@@ -6957,7 +6957,6 @@
     "wb.createcellstyle",
     "xssfworkbook",
     "公式",
-    "方式",
     "日期",
     "格式",
     "64000",
@@ -6988,7 +6987,6 @@
     "大文",
     "安装",
     "导出",
-    "常见",
     "数字",
     "流式",
     "百万",
@@ -6996,7 +6994,9 @@
     "1000",
     "256",
     "65536",
-    "ai"
+    "ai",
+    "api",
+    "autosizecolumn"
    ],
    "mentions": [
     "var",
@@ -7030,7 +7030,7 @@
     "显示",
     "读写",
     "1048576",
-    "2.8.1",
+    "2.8.2",
     "20",
     "cellrangeaddress",
     "icell",
@@ -7086,7 +7086,6 @@
     "suspenduiupdates",
     "winforms",
     "公式",
-    "方式",
     "样式",
     "验证",
     "a2",
@@ -7116,7 +7115,6 @@
     "安装",
     "导出",
     "工作",
-    "常见",
     "性能",
     "打印",
     "批注",
@@ -7135,7 +7133,9 @@
     "dockstyle.fill",
     "dotnet",
     "dpi",
-    "dropdownlistcell"
+    "dropdownlistcell",
+    "error",
+    "frameworkreference"
    ],
    "mentions": [
     "new",
@@ -7152,7 +7152,6 @@
     "sh",
     "条件",
     "编译",
-    "需要",
     "c1",
     "https",
     "skill.md",
@@ -7178,7 +7177,6 @@
     "区版",
     "填充",
     "导入",
-    "支持",
     "生成",
     "社区",
     "95",
@@ -7197,7 +7195,9 @@
     "可用",
     "启用",
     "官方",
-    "实现"
+    "实现",
+    "打包",
+    "据透"
    ]
   },
   {
@@ -7233,7 +7233,6 @@
     "virtualization",
     "加密",
     "可证",
-    "支持",
     "程序",
     "集成",
     "aot",
@@ -7254,7 +7253,6 @@
     "publish",
     "代码",
     "令行",
-    "使用",
     "反射",
     "反篡",
     "反调",
@@ -7264,36 +7262,38 @@
     "失效",
     "安装",
     "官网",
-    "常见",
     "序列",
     "序集",
     "排除",
     "推荐",
-    "方式",
     "混淆",
     "生成",
     "目标",
     "篡改",
     "调试",
-    "资源"
+    "资源",
+    "3072",
+    "5+",
+    "admin-net-backend",
+    "aftertargets"
    ],
    "mentions": [
     "7.7",
     "护后",
-    "方法",
     "https",
     "skill.md",
     "商业",
     "运行",
+    "dll",
     "il",
     "www.eziriz.com",
-    "dll",
     "后的",
     "选项",
     "windows",
     "xml",
     "依赖",
     "可能",
+    "密钥",
     "属性",
     "执行",
     "的类",
@@ -7303,41 +7303,41 @@
     "配置",
     "项卡",
     "linux",
+    "nuget",
     "产物",
+    "升级",
     "控制",
+    "新增",
     "服务",
+    "签发",
     "编译",
+    "自动",
     "行时",
     "除被",
+    "7.7.5.0",
     "add",
     "csharp",
     "downloads.htm",
     "json",
-    "nuget",
     "public",
     "业闭",
+    "主密",
     "仓库",
     "保存",
     "再保",
     "列表",
-    "升级",
     "单文",
     "原生",
     "官方",
-    "密钥",
     "成的",
-    "新增",
     "显示",
     "权校",
     "没有",
     "直接",
     "破坏",
     "确认",
-    "签发",
-    "自动",
     "装目",
-    "解释",
-    "译为"
+    "解释"
    ]
   },
   {
@@ -7365,7 +7365,6 @@
     "sentry",
     "安装",
     "性能",
-    "方式",
     "dotnet",
     "false",
     "senddefaultpii",
@@ -7373,6 +7372,7 @@
     "sentry.entityframework",
     "sentry.opentelemetry",
     "sentry_dsn",
+    "sentrysdk.init",
     "usesentrytracing",
     "作流",
     "动采",
@@ -7381,6 +7381,7 @@
     "托管",
     "样率",
     "核心",
+    "注意",
     "能追",
     "自动",
     "自托",
@@ -7389,6 +7390,7 @@
     "隐私",
     "0.1",
     "0.1-0.3",
+    "7.0",
     "add",
     "ai",
     "api",
@@ -7413,44 +7415,46 @@
     "sentry-cli",
     "sentry.aspnetcore.blazor.webassembly",
     "sentry.diagnosticsource",
-    "sentry.maui",
-    "sentry.profiling",
-    "sentry_secret_key"
+    "sentry.maui"
    ],
    "mentions": [
     "https",
     "ef",
-    "transaction",
     "net",
+    "transaction",
     "skill.md",
     "var",
     "查询",
+    "7.1.0",
     "csharp",
     "http",
     "无需",
     "设置",
-    "6.12.1",
     "diagnosticsource",
     "docs.sentry.io",
     "ex",
+    "getsentry",
+    "github.com",
     "orders",
+    "sentry-dotnet",
     "web",
     "变量",
     "数据",
     "bash",
     "ef6",
-    "getsentry",
-    "github.com",
     "id",
     "key",
+    "maui",
     "o.dsn",
     "o.tracessamplerate",
     "platforms",
-    "sentry-dotnet",
     "version",
     "代码",
+    "启动",
     "境变",
+    "日志",
     "生产",
+    "统一",
     "请求",
     "1.0",
     "6.x",
@@ -7463,10 +7467,8 @@
     "exception",
     "files",
     "from",
-    "github",
     "host",
     "itemgroup",
-    "maui",
     "new",
     "o.environment",
     "o.release",
@@ -7475,9 +7477,7 @@
     "otel",
     "packages",
     "pdb",
-    "program.cs",
-    "select",
-    "self-hosted"
+    "program.cs"
    ]
   },
   {
@@ -7514,7 +7514,6 @@
     "serilog.settings.configuration",
     "useserilogrequestlogging",
     "writeto.file",
-    "方式",
     "配置",
     "验证",
     "asp.net",
@@ -7544,18 +7543,19 @@
     "writeto",
     "writeto.async",
     "writeto.console",
-    "一个",
     "启动",
     "安装",
     "属性",
-    "常见",
     "息模",
     "构化",
     "模板",
     "消息",
     "结构",
     "输出",
-    "退出"
+    "退出",
+    "01",
+    "12",
+    "12.3"
    ],
    "mentions": [
     "csharp",
@@ -7583,7 +7583,6 @@
     "声明",
     "磁盘",
     "跟随",
-    "默认",
     "10",
     "app.mapcontrollers",
     "builder",
@@ -7604,7 +7603,8 @@
     "间件",
     "10.x",
     "1024",
-    "4.4.0",
+    "2026-12",
+    "4.4.2",
     "5080",
     "8.x",
     "9.x",
@@ -7670,10 +7670,8 @@
     "内层",
     "外层",
     "安装",
-    "常见",
     "必须",
     "打开",
-    "方式",
     "版本",
     "策略",
     "管道",
@@ -7696,7 +7694,9 @@
     "event",
     "eventname",
     "execute",
-    "failureratio"
+    "failureratio",
+    "furion",
+    "handleresult"
    ],
    "mentions": [
     "失败",
@@ -7715,7 +7715,6 @@
     "日志",
     "注册",
     "限流",
-    "需要",
     "8.9.1",
     "bash",
     "csharp",
@@ -7746,7 +7745,6 @@
     "pipeline",
     "pipelinebuilder",
     "version",
-    "一个",
     "一次",
     "上限",
     "判定",
@@ -7758,7 +7756,9 @@
     "直接",
     "编译",
     "而不",
-    "自动"
+    "自动",
+    "返回",
+    "错误"
    ]
   },
   {
@@ -7792,7 +7792,6 @@
     "pathmatch",
     "queue",
     "usehangfiredashboard",
-    "方式",
     "重试",
     "鉴权",
     "验证",
@@ -7821,7 +7820,6 @@
     "安全",
     "安装",
     "实例",
-    "常见",
     "序列",
     "形态",
     "必须",
@@ -7836,7 +7834,9 @@
     "authorization",
     "backgroundjob.continuejobwith",
     "backgroundjob.delete",
-    "backgroundjob.requeue"
+    "backgroundjob.requeue",
+    "backgroundjobserver",
+    "been"
    ],
    "mentions": [
     "csharp",
@@ -7844,7 +7844,6 @@
     "worker",
     "1.8.25",
     "https",
-    "一个",
     "服务",
     "add",
     "cron",
@@ -7898,7 +7897,8 @@
     "直接",
     "确认",
     "覆盖",
-    "退避"
+    "退避",
+    "1.0.2"
    ]
   },
   {
@@ -7954,14 +7954,12 @@
     "useappstate.ts",
     "v1",
     "与地",
-    "使用",
     "全景",
     "分解",
     "到端",
     "双向",
     "向联",
     "场景",
-    "常见",
     "景与",
     "标记",
     "添加",
@@ -7978,7 +7976,9 @@
     "项目",
     "20.19.0",
     "22.12.0",
-    "360"
+    "360",
+    "8080",
+    "ai"
    ],
    "mentions": [
     "number",
@@ -7988,7 +7988,6 @@
     "纬度",
     "https",
     "yaw",
-    "默认",
     "pitch",
     "leaflet",
     "scene",
@@ -8013,7 +8012,6 @@
     "同步",
     "导出",
     "景图",
-    "通过",
     "link",
     "marker",
     "图热",
@@ -8040,7 +8038,9 @@
     "入导",
     "同一",
     "字段",
-    "恢复"
+    "恢复",
+    "描述",
+    "文档"
    ]
   },
   {
@@ -8100,7 +8100,6 @@
     "xlsx",
     "到端",
     "回调",
-    "常见",
     "数据",
     "架构",
     "核心",
@@ -8119,7 +8118,8 @@
     "base",
     "baseurl",
     "cache",
-    "cesiumjs"
+    "cesiumjs",
+    "clean"
    ],
    "mentions": [
     "人员",
@@ -8163,7 +8163,6 @@
     "检查",
     "渲染",
     "生成",
-    "通过",
     "首字",
     "from",
     "gis",
@@ -8181,7 +8180,8 @@
     "刷新",
     "卡片",
     "员数",
-    "失败"
+    "失败",
+    "展示"
    ]
   },
   {
@@ -8237,7 +8237,6 @@
     "代理",
     "启动",
     "地图",
-    "常见",
     "核心",
     "版本",
     "项目",
@@ -8261,7 +8260,8 @@
     "cache",
     "clean",
     "cleargeojsonlayers",
-    "components"
+    "components",
+    "config"
    ],
    "mentions": [
     "图层",
@@ -8290,7 +8290,6 @@
     "结束",
     "自动",
     "闪烁",
-    "默认",
     "10",
     "export",
     "layer",
@@ -8323,7 +8322,8 @@
     "测试",
     "理层",
     "生产",
-    "确认"
+    "确认",
+    "管理"
    ]
   },
   {
@@ -8395,7 +8395,6 @@
     "vue",
     "vue3-openlayers",
     "wms",
-    "常见",
     "版本",
     "组件",
     "项目",
@@ -8404,7 +8403,8 @@
     "100",
     "11.2.0",
     "22",
-    "3.5"
+    "3.5",
+    "about.getmanifest"
    ],
    "mentions": [
     "图层",
@@ -8415,7 +8415,6 @@
     "import",
     "ref",
     "层组",
-    "默认",
     "api",
     "layer.name",
     "openlayers-vue3-demo",
@@ -8466,7 +8465,8 @@
     "层切",
     "挂载",
     "换器",
-    "样式"
+    "样式",
+    "瓦片"
    ]
   },
   {
@@ -8498,7 +8498,6 @@
     "矢量",
     "ogrinfo",
     "vector",
-    "使用",
     "创建",
     "check",
     "dataset",
@@ -8546,15 +8545,16 @@
     "path",
     "pip",
     "proj_lib",
-    "recognized"
+    "recognized",
+    "reproject"
    ],
    "mentions": [
     "bash",
     "input.tif",
     "文件",
     "skill.md",
-    "epsg",
     "https",
+    "epsg",
     "output.tif",
     "输出",
     "geojson",
@@ -8569,7 +8569,6 @@
     "shp",
     "一次",
     "基本",
-    "所有",
     "10",
     "3857",
     "4326",
@@ -8582,7 +8581,6 @@
     "shapefile",
     "不要",
     "属性",
-    "示例",
     "等价",
     "访问",
     "读取",
@@ -8595,6 +8593,7 @@
     "contours.shp",
     "deflate",
     "en",
+    "github.com",
     "in",
     "input",
     "input1.tif",
@@ -8606,6 +8605,7 @@
     "wgs84",
     "入口",
     "分块",
+    "发布",
     "坐标",
     "多个",
     "字塔"
@@ -8707,8 +8707,6 @@
     "epsg",
     "transform",
     "完整",
-    "定义",
-    "示例",
     "srcsrs",
     "几何",
     "推荐",
@@ -8721,6 +8719,7 @@
     "4326",
     "double",
     "drivers",
+    "github.com",
     "linux",
     "windows",
     "参数",
@@ -8731,7 +8730,6 @@
     "116.4",
     "39.9",
     "dst_srs",
-    "github.com",
     "install",
     "mercator",
     "net",
@@ -8748,10 +8746,12 @@
     "式转",
     "投影",
     "时包",
+    "查询",
     "标系",
     "的完",
     "行时",
-    "选项"
+    "选项",
+    "释放"
    ]
   },
   {
@@ -8843,7 +8843,6 @@
     "加载",
     "指定",
     "类型",
-    "说明",
     "路径",
     "目录",
     "github.com",
@@ -8884,17 +8883,18 @@
     "出结",
     "列表",
     "已安",
-    "支持",
     "数据",
     "枚举",
     "用插",
     "索引",
     "自动",
-    "默认",
-    "3.44.15",
-    "4.2.3",
+    "3.44.16",
+    "4.4.0",
     "algorithm_details",
-    "base"
+    "base",
+    "buffered",
+    "c++",
+    "cartography_tools"
    ]
   },
   {
@@ -8982,9 +8982,7 @@
     "数据",
     "skill.md",
     "参数",
-    "说明",
     "输出",
-    "yaml",
     "空间",
     "键参",
     "geopipeagent",
@@ -9016,7 +9014,6 @@
     "几何",
     "字段",
     "存在",
-    "当前",
     "是否",
     "查看",
     "用步",
@@ -9037,7 +9034,10 @@
     "false",
     "geopipeagent.git",
     "knowledge.md",
-    "read"
+    "pipeline",
+    "read",
+    "readme",
+    "save"
    ]
   },
   {
@@ -9057,7 +9057,7 @@
     "wkt",
     "gis"
    ],
-   "description": "Use when transforming coordinates or inspecting CRS definitions from the command line — cs2cs, projinfo -s/-t, proj projection math, cct, EPSG lookup, datum shift with grid files, WKT/PROJJSON export, or debugging \"Cannot find proj.db\" and latitude-first axis order. PROJ 9.9.0: the OSGeo engine behind GDAL/QGIS, with the proj.db SQLite database.",
+   "description": "Use when transforming coordinates or inspecting CRS definitions from the command line — cs2cs, projinfo -s/-t, proj projection math, cct, EPSG lookup, datum shift with grid files, WKT/PROJJSON export, or debugging \"Cannot find proj.db\" and latitude-first axis order. PROJ 9.9.1: the OSGeo engine behind GDAL/QGIS, with the proj.db SQLite database.",
    "keywords": [
     "proj",
     "epsg",
@@ -9095,7 +9095,6 @@
     "wkt1",
     "wkt2",
     "代码",
-    "使用",
     "命令",
     "字符",
     "安装",
@@ -9118,7 +9117,8 @@
     "32650",
     "3857",
     "39.907",
-    "3d"
+    "3d",
+    "56"
    ],
    "mentions": [
     "bash",
@@ -9133,7 +9133,6 @@
     "标转",
     "经度",
     "apps",
-    "定义",
     "4547",
     "install",
     "反转",
@@ -9180,7 +9179,8 @@
     "解析",
     "进入",
     "退回",
-    "114.0"
+    "114.0",
+    "2e"
    ]
   },
   {
@@ -9276,13 +9276,11 @@
     "自动",
     "crs",
     "dem",
-    "支持",
     "范围",
     "osgeo",
     "permanent",
     "创建",
     "删除",
-    "当前",
     "结束",
     "维栅",
     "输出",
@@ -9300,8 +9298,6 @@
     "掩膜",
     "时间",
     "退出",
-    "通过",
-    "8.5.0",
     "aspect",
     "dem.tif",
     "ndvi",
@@ -9318,11 +9314,15 @@
     "确认",
     "返回",
     "100",
+    "8.6.0",
     "conda-forge",
     "dem_project",
     "elev",
     "github.com",
-    "grass-gis"
+    "grass-gis",
+    "mapname",
+    "nc_basic_spm_grass7.zip",
+    "ndvi_202601"
    ]
   },
   {
@@ -9368,7 +9368,6 @@
     "scale_x",
     "stage",
     "validate",
-    "方法",
     "装方",
     "过滤",
     "10000",
@@ -9402,10 +9401,10 @@
     "地面",
     "官方",
     "常用",
-    "执行"
+    "执行",
+    "投影"
    ],
    "mentions": [
-    "默认",
     "输出",
     "input.las",
     "bash",
@@ -9425,7 +9424,6 @@
     "en",
     "epsg",
     "stable",
-    "支持",
     "文件",
     "直接",
     "filter",
@@ -9464,7 +9462,9 @@
     "列出",
     "压缩",
     "多波",
-    "大文"
+    "大文",
+    "对象",
+    "弃用"
    ]
   },
   {
@@ -9522,7 +9522,6 @@
     "产物",
     "客户",
     "户端",
-    "方式",
     "环境",
     "admin",
     "data",
@@ -9538,6 +9537,7 @@
     "orthophoto-resolution",
     "postgis",
     "run",
+    "tif",
     "tiles",
     "token-auth",
     "version",
@@ -9560,8 +9560,6 @@
     "json",
     "skill.md",
     "空三",
-    "默认",
-    "一个",
     "坐标",
     "生成",
     "纹理",
@@ -9607,7 +9605,9 @@
     "看器",
     "管理",
     "路径",
-    "辨率"
+    "辨率",
+    "hub.docker.com",
+    "json.load"
    ]
   },
   {
@@ -9676,7 +9676,6 @@
     "产物",
     "前端",
     "务端",
-    "常见",
     "必须",
     "批量",
     "接入",
@@ -9688,7 +9687,8 @@
     "200",
     "3.11",
     "8000",
-    "ai"
+    "ai",
+    "api"
    ],
    "mentions": [
     "https",
@@ -9723,7 +9723,6 @@
     "元数",
     "直接",
     "资产",
-    "通过",
     "采样",
     "重采",
     "cogeotiff",
@@ -9750,7 +9749,8 @@
     "进程",
     "集合",
     "0.25.0",
-    "0.9.1"
+    "0.9.1",
+    "1.16.0"
    ]
   },
   {
@@ -9791,7 +9791,6 @@
     "listtools",
     "wd",
     "whiteboxgeo.com",
-    "方式",
     "编译",
     "accum.tif",
     "altitude",
@@ -9821,7 +9820,6 @@
     "参数",
     "命令",
     "工具",
-    "常见",
     "探测",
     "版本",
     "环境",
@@ -9831,7 +9829,9 @@
     "accum",
     "ai",
     "aspect",
-    "cargo"
+    "cargo",
+    "cell_size",
+    "command"
    ],
    "mentions": [
     "https",
@@ -9863,7 +9863,6 @@
     "readme",
     "不一",
     "坦区",
-    "定义",
     "平坦",
     "手册",
     "格式",
@@ -9893,7 +9892,8 @@
     "laz",
     "pour_pts_snapped.shp",
     "rust",
-    "snake_case"
+    "snake_case",
+    "上游"
    ]
   },
   {
@@ -9913,7 +9913,7 @@
     "wkt",
     "wkb"
    ],
-   "description": "Use when extending PostgreSQL with PostGIS 3.7.0 — geometry/geography/raster types, GiST and KNN distance-operator indexes, ST_Intersects/ST_Buffer/ST_Transform/ST_AsMVT, shp2pgsql -I and raster2pgsql import, and fixing \"Operation on mixed SRID\", slow spatial joins, and invalid polygons with ST_MakeValid.",
+   "description": "Use when extending PostgreSQL with PostGIS 3.7.1 — geometry/geography/raster types, GiST and KNN distance-operator indexes, ST_Intersects/ST_Buffer/ST_Transform/ST_AsMVT, shp2pgsql -I and raster2pgsql import, and fixing \"Operation on mixed SRID\", slow spatial joins, and invalid polygons with ST_MakeValid.",
    "keywords": [
     "geom",
     "空间",
@@ -9987,14 +9987,15 @@
     "where",
     "geos",
     "poi_with_district",
-    "postgis.net",
     "主版",
     "报错",
     "确认",
     "count",
     "p.geom",
+    "postgis.net",
     "proj",
     "命令",
+    "3.7.1",
     "and",
     "bash",
     "d.geom",
@@ -10031,7 +10032,6 @@
     "落在",
     "距离",
     "面几",
-    "10",
     "100",
     "116",
     "117",
@@ -10203,7 +10203,6 @@
    "keywords": [
     "空间",
     "spatialite",
-    "方式",
     "步骤",
     "数据",
     "addgeometrycolumn",
@@ -10260,7 +10259,8 @@
     "geopackage",
     "geopandas",
     "geosmakevalid",
-    "help"
+    "help",
+    "load_extension"
    ],
    "mentions": [
     "select",
@@ -10299,7 +10299,6 @@
     "目录",
     "触发",
     "返回",
-    "需要",
     "0.02",
     "a.geom",
     "apt",
@@ -10322,7 +10321,8 @@
     "con.load_extension",
     "false",
     "fetchone",
-    "geometry"
+    "geometry",
+    "geos"
    ]
   },
   {
@@ -10445,13 +10445,11 @@
     "安全",
     "工厂",
     "效性",
-    "方法",
     "构建",
     "的工",
     "程安",
     "简化",
     "输出",
-    "进行",
     "量空",
     "闭合",
     "间查",
@@ -10464,7 +10462,9 @@
     "boolean",
     "buffered",
     "central.sonatype.com",
-    "eclipse"
+    "eclipse",
+    "false",
+    "gf.createpoint"
    ]
   },
   {
@@ -10554,7 +10554,6 @@
     "https",
     "skill.md",
     "处理",
-    "方法",
     "冲区",
     "发布",
     "缓冲",
@@ -10605,7 +10604,8 @@
     "经纬",
     "结果",
     "100.0",
-    "116.4"
+    "116.4",
+    "2026-10-09"
    ]
   },
   {
@@ -10665,7 +10665,6 @@
     "多边",
     "大地",
     "官方",
-    "常见",
     "序列",
     "建与",
     "技能",
@@ -10685,7 +10684,8 @@
     "api",
     "bin",
     "binary",
-    "cd"
+    "cd",
+    "console"
    ],
    "mentions": [
     "var",
@@ -10714,7 +10714,6 @@
     "double",
     "内部",
     "相交",
-    "示例",
     "自相",
     "路径",
     "输入",
@@ -10747,7 +10746,8 @@
     "后再",
     "基类",
     "安装",
-    "实际"
+    "实际",
+    "异常"
    ]
   },
   {
@@ -10783,10 +10783,13 @@
     "shapely.ops.transform",
     "to_geojson",
     "参考",
+    "叠加",
     "向对",
     "坐标",
+    "并集",
     "数式",
     "模式",
+    "求并",
     "环境",
     "面向",
     "2.2",
@@ -10798,6 +10801,7 @@
     "geoms",
     "geos",
     "handle_nan",
+    "intersection",
     "intersects",
     "multithreading_enabled",
     "nan",
@@ -10813,20 +10817,16 @@
     "shapely.ops.split",
     "shapely.transform",
     "shapely.transform_coordseq",
+    "shapely.union_all",
     "split",
+    "union",
     "何对",
     "典型",
     "分析",
     "判断",
     "处理",
     "官方",
-    "忽略",
-    "批量",
-    "技能",
-    "效性",
-    "文档",
-    "方文",
-    "有效"
+    "忽略"
    ],
    "mentions": [
     "https",
@@ -10846,12 +10846,10 @@
     "coords",
     "etc",
     "from",
-    "geojson",
     "linestring",
     "oop",
     "project",
     "wkt",
-    "支持",
     "30",
     "array",
     "geom1",
@@ -10863,32 +10861,34 @@
     "同一",
     "数据",
     "查询",
+    "相交",
     "计算",
     "谓词",
     "输入",
-    "需要",
     "3.14",
     "3.14.1",
     "clipped",
-    "difference",
     "features",
     "geometrycollection",
     "github.com",
     "if",
-    "intersection",
     "points",
     "pts",
     "pypi.org",
     "shapely.__version",
     "shapely.from_wkt",
     "shapely.readthedocs.io",
-    "union",
     "一致",
     "低版",
     "修复",
     "入几",
     "平面",
-    "指定"
+    "指定",
+    "提供",
+    "改用",
+    "时用",
+    "显式",
+    "确认"
    ]
   },
   {
@@ -10966,8 +10966,8 @@
     "处理",
     "安装",
     "官方",
-    "常见",
-    "指南"
+    "指南",
+    "构造"
    ],
    "mentions": [
     "geosgeometry",
@@ -10981,7 +10981,6 @@
     "返回",
     "结果",
     "释放",
-    "默认",
     "20",
     "geos_msg_handler",
     "reader",
@@ -11006,7 +11005,7 @@
     "标序",
     "矢量",
     "3.15",
-    "3.15.0",
+    "3.15.1",
     "factory",
     "fmt",
     "geoswktreader",
@@ -11025,11 +11024,12 @@
     "size_t",
     "sudo",
     "windows",
-    "一个",
     "不是",
     "函数",
     "升级",
-    "参数"
+    "参数",
+    "后端",
+    "实现"
    ]
   },
   {
@@ -11047,7 +11047,7 @@
     "io",
     "visualization"
    ],
-   "description": "Use when doing vector spatial analysis in Python — gpd.read_file/to_file via pyogrio (GPKG, Shapefile, GeoParquet 2.0), sjoin/sjoin_nearest, overlay, clip, dissolve, make_grid, to_crs vs set_crs, gdf.plot choropleth; also for CRSError from a missing PROJ data dir, area/distance computed in degrees, or GeoDataFrame geometry-column conflicts. GeoPandas 1.2.0 extends pandas DataFrames with geometry columns.",
+   "description": "Use when doing vector spatial analysis in Python — gpd.read_file/to_file via pyogrio (GPKG, Shapefile, GeoParquet 2.0), sjoin/sjoin_nearest, overlay, clip, dissolve, make_grid, to_crs vs set_crs, gdf.plot choropleth; also for CRSError from a missing PROJ data dir, area/distance computed in degrees, or GeoDataFrame geometry-column conflicts. GeoPandas 1.2.1 extends pandas DataFrames with geometry columns.",
    "keywords": [
     "set_crs",
     "空间",
@@ -11086,7 +11086,6 @@
     "shapely",
     "to_file",
     "to_parquet",
-    "使用",
     "依赖",
     "典型",
     "可视",
@@ -11098,12 +11097,13 @@
     "方文",
     "本技",
     "模块",
+    "统计",
     "裁剪",
     "视化",
     "连接",
     "间连",
     "1.0.0",
-    "1.2.0",
+    "1.2.1",
     "1000",
     "2.0.0",
     "3.11",
@@ -11117,9 +11117,7 @@
     "skill.md",
     "epsg",
     "ax",
-    "支持",
     "文件",
-    "默认",
     "as",
     "column",
     "series",
@@ -11128,6 +11126,7 @@
     "color",
     "figsize",
     "gpd",
+    "gpd.read_file",
     "grid_size",
     "shapefile",
     "投影",
@@ -11142,35 +11141,36 @@
     "分类",
     "参数",
     "处理",
+    "多边",
     "提供",
     "新增",
     "标系",
     "核心",
     "确认",
     "绘图",
+    "边形",
     "运算",
-    "需要",
     "12",
     "bool",
     "conda",
     "conda-forge",
+    "district",
+    "districts",
     "float",
     "gdf.plot",
     "geopandas.org",
     "gpd.clip",
     "gpd.options.io_engine",
-    "gpd.read_file",
+    "gpd.sjoin",
     "kwargs",
     "layer",
     "name",
+    "pois",
     "polygon",
     "population",
     "provider",
     "result",
-    "utm",
-    "变换",
-    "命令",
-    "多边"
+    "utm"
    ]
   },
   {
@@ -11190,10 +11190,11 @@
     "pytorch-geometric",
     "morphology"
    ],
-   "description": "Use when building, combining, or analysing urban and spatial networks in Python with City2Graph 1.2.0: street networks, building-street morphological tessellations, GTFS/GBFS and OpenStreetMap synthetic public transport, origin-destination mobility flows, proximity and contiguity graphs, multi-layer metapaths, isochrones, shortest-path facility accessibility, centrality, and conversion among GeoPandas, NetworkX, rustworkx, and PyTorch Geometric.",
+   "description": "Use when building, combining, or analysing urban and spatial networks in Python with City2Graph 1.2.1: street networks, building-street morphological tessellations, GTFS/GBFS and OpenStreetMap synthetic public transport, origin-destination mobility flows, proximity and contiguity graphs, multi-layer metapaths, isochrones, shortest-path facility accessibility, centrality, and conversion among GeoPandas, NetworkX, rustworkx, and PyTorch Geometric.",
    "keywords": [
     "true",
     "directed",
+    "bridge_nodes",
     "create_isochrone",
     "edge_attr",
     "gdf_to_pyg",
@@ -11202,12 +11203,14 @@
     "segments_to_graph",
     "作流",
     "工作",
-    "bridge_nodes",
+    "add_metapaths",
+    "add_metapaths_by_weight",
     "c2g",
     "dual_graph",
     "edges",
     "false",
     "filter_graph_by_distance",
+    "load_overture_data",
     "morphological_graph",
     "network_costs",
     "oneway",
@@ -11217,8 +11220,6 @@
     "性与",
     "网络",
     "达性",
-    "add_metapaths",
-    "add_metapaths_by_weight",
     "additional_node_cols",
     "area",
     "as",
@@ -11233,7 +11234,6 @@
     "group_nodes",
     "ignore_index",
     "import",
-    "load_overture_data",
     "morphological_graphs",
     "movement",
     "network_cost_matrix",
@@ -11258,13 +11258,12 @@
     "https",
     "生成",
     "geopandas",
-    "支持",
     "时间",
     "构图",
-    "通过",
     "gpd.read_file",
     "to_crs",
     "步行",
+    "静默",
     "duckdb",
     "facilities",
     "homes",
@@ -11275,29 +11274,31 @@
     "必须",
     "投影",
     "有向",
+    "检查",
+    "路径",
     "边形",
-    "静默",
     "00",
     "27700",
     "costs",
     "geometric",
     "install",
+    "networkx",
     "overture",
     "skill.md",
     "保留",
     "假设",
     "关键",
     "函数",
+    "参数",
     "安装",
     "建筑",
+    "异构",
     "成本",
     "无向",
     "显式",
-    "检查",
     "节点",
     "街段",
     "距离",
-    "路径",
     "连接",
     "驾车",
     "20261104",
@@ -11309,7 +11310,6 @@
     "github.com",
     "graph",
     "maps",
-    "networkx",
     "pip",
     "rustworkx",
     "set_geometry",
@@ -11333,7 +11333,7 @@
     "map",
     "web"
    ],
-   "description": "Use when deploying GeoServer 3.0.x to publish WMS/WFS/WMTS/WCS/MVT, or configuring SLD/CSS styles, RBAC security, and GeoWebCache seeding. Covers geoserver-3.0.2-bin.zip, docker.osgeo.org/geoserver:3.0.2 on Java 17/21, /rest/about/version.json, blank GetMap from wrong native bounds, and Shapefile charset mojibake.",
+   "description": "Use when deploying GeoServer 3.0.x to publish WMS/WFS/WMTS/WCS/MVT, or configuring SLD/CSS styles, RBAC security, and GeoWebCache seeding. Covers geoserver-3.0.3-bin.zip, docker.osgeo.org/geoserver:3.0.3 on Java 17/21, /rest/about/version.json, blank GetMap from wrong native bounds, and Shapefile charset mojibake.",
    "keywords": [
     "geoserver",
     "数据",
@@ -11348,7 +11348,6 @@
     "发布",
     "图层",
     "安全",
-    "常见",
     "性能",
     "服务",
     "样式",
@@ -11362,7 +11361,8 @@
     "17",
     "200",
     "21",
-    "3.0.2",
+    "3.0.3",
+    "about",
     "admin",
     "ai",
     "css",
@@ -11397,19 +11397,18 @@
     "recurse"
    ],
    "mentions": [
-    "store",
     "https",
+    "store",
     "skill.md",
     "wms",
     "8080",
     "gwc",
     "http",
     "poi",
-    "rest",
     "srs",
+    "启动",
     "layer",
     "service",
-    "启动",
     "空间",
     "512",
     "curl",
@@ -11438,6 +11437,7 @@
     "latest",
     "layers",
     "png",
+    "release",
     "request",
     "tile",
     "xml",
@@ -11449,14 +11449,14 @@
     "计算",
     "设置",
     "重启",
-    "默认",
     "1.1.0",
     "3.0.x",
     "caching",
     "cookbook",
     "cssparameter",
     "data",
-    "epsg"
+    "epsg",
+    "featuretypestyle"
    ]
   },
   {
@@ -11476,7 +11476,7 @@
     "geoserver",
     "json"
    ],
-   "description": "Use when automating GeoServer 3.0.2 over REST — POST /rest/workspaces, datastores, featuretypes, PUT Shapefile ZIP to file.shp, GeoTIFF to coveragestores, upload SLD as application/vnd.ogc.sld+xml, ?recurse=true deletes. curl -u admin:geoserver, single-key JSON like {\"workspace\":{...}}, 401 on POST but 200 on GET, GWC cache masking style changes.",
+   "description": "Use when automating GeoServer 3.0.3 over REST — POST /rest/workspaces, datastores, featuretypes, PUT Shapefile ZIP to file.shp, GeoTIFF to coveragestores, upload SLD as application/vnd.ogc.sld+xml, ?recurse=true deletes. curl -u admin:geoserver, single-key JSON like {\"workspace\":{...}}, 401 on POST but 200 on GET, GWC cache masking style changes.",
    "keywords": [
     "rest",
     "application",
@@ -11542,21 +11542,21 @@
    "mentions": [
     "localhost",
     "8080",
-    "name",
     "https",
+    "name",
     "put",
     "服务",
     "bash",
     "配置",
     "skill.md",
     "key",
+    "github.com",
     "net",
     "user",
     "确认",
     "basic",
     "docs.geoserver.org",
     "en",
-    "github.com",
     "layer",
     "xpost",
     "znlgis",
@@ -11571,7 +11571,7 @@
     "失败",
     "缓存",
     "返回",
-    "通过",
+    "3.0.3",
     "401",
     "auth",
     "buildings",
@@ -11619,7 +11619,7 @@
     "microservices",
     "spring-cloud"
    ],
-   "description": "Use when deploying GeoServer Cloud 3.0.2.1 on Docker Compose or Kubernetes — gateway serving WMS/WFS/WCS/WPS/GWC microservices under /geoserver/cloud, PgConfig vs datadir backends, RabbitMQ config-bus sync, Helm chart geoservercloud 3.0.3, and diagnosing 502s via actuator/health and Consul registration.",
+   "description": "Use when deploying GeoServer Cloud 3.0.3 on Docker Compose or Kubernetes — gateway serving WMS/WFS/WCS/WPS/GWC microservices under /geoserver/cloud, PgConfig vs datadir backends, RabbitMQ config-bus sync, Helm chart geoservercloud 3.0.3, and diagnosing 502s via actuator/health and Consul registration.",
    "keywords": [
     "geoserver",
     "cloud",
@@ -11642,6 +11642,7 @@
     "kubectl",
     "kubernetes",
     "pgconfig",
+    "true",
     "wcs",
     "wps",
     "兼容",
@@ -11652,7 +11653,7 @@
     "置同",
     "置后",
     "部署",
-    "3.0.2.1",
+    "3.0.3",
     "9090",
     "admin",
     "ai",
@@ -11679,8 +11680,7 @@
     "geoserver-cloud-rest",
     "geoserver-cloud-wcs",
     "geoserver-cloud-webui",
-    "geoserver-cloud-wfs",
-    "geoserver-cloud-wms"
+    "geoserver-cloud-wfs"
    ],
    "mentions": [
     "https",
@@ -11691,10 +11691,10 @@
     "up",
     "yaml",
     "仓库",
-    "3.0.3",
     "geoserver.org",
     "helm-geoserver-cloud",
     "repo",
+    "spring",
     "update",
     "values.yaml",
     "一致",
@@ -11710,17 +11710,16 @@
     "get",
     "github.com",
     "k8s",
-    "spring",
     "ui",
     "健康",
     "像标",
-    "所有",
     "独立",
     "确认",
     "缓存",
     "502",
     "about",
     "add",
+    "boot",
     "camptocamp",
     "compose.yml",
     "create-namespace",
@@ -11733,7 +11732,6 @@
     "ogc",
     "pull",
     "pvc",
-    "releases",
     "scale",
     "schema",
     "spring_profiles_active",
@@ -11742,7 +11740,9 @@
     "version.json",
     "下载",
     "仅供",
-    "供开"
+    "供开",
+    "先查",
+    "写在"
    ]
   },
   {
@@ -11761,7 +11761,7 @@
     "cgi",
     "web"
    ],
-   "description": "Use when publishing WMS/WFS/WCS/OGC API Features from a MapServer 8.6.6 .map mapfile — MAP/LAYER/CLASS/STYLE objects, STATUS/PROJECTION/EXTENT errors, WEB.METADATA wms_enable_request and wfs_enable_request, SLD binding, FastCGI plus MS_MAP_PATTERN hardening, and blank GetMap / \"No query information to decode\" symptoms.",
+   "description": "Use when publishing WMS/WFS/WCS/OGC API Features from a MapServer 8.6.7 .map mapfile — MAP/LAYER/CLASS/STYLE objects, STATUS/PROJECTION/EXTENT errors, WEB.METADATA wms_enable_request and wfs_enable_request, SLD binding, FastCGI plus MS_MAP_PATTERN hardening, and blank GetMap / \"No query information to decode\" symptoms.",
    "keywords": [
     "map",
     "name",
@@ -11787,8 +11787,6 @@
     "postgis",
     "web",
     "wfs_enable_request",
-    "方式",
-    "示例",
     "请求",
     "bbox",
     "cgi",
@@ -11822,7 +11820,9 @@
     "文档",
     "服务",
     "样式",
-    "求示"
+    "求示",
+    "版本",
+    "环境"
    ],
    "mentions": [
     "https",
@@ -11840,10 +11840,8 @@
     "path",
     "polygon",
     "开头",
-    "支持",
     "是否",
     "返回",
-    "默认",
     "180",
     "4326",
     "90",
@@ -11858,9 +11856,6 @@
     "必须",
     "母开",
     "矢量",
-    "说明",
-    "通过",
-    "需要",
     "255",
     "4.6",
     "60",
@@ -11878,13 +11873,18 @@
     "包含",
     "可执",
     "安装",
-    "定义",
     "对应",
     "常用",
     "指向",
     "指定",
     "提供",
-    "栅格"
+    "栅格",
+    "检查",
+    "注记",
+    "用户",
+    "的图",
+    "的字",
+    "目录"
    ]
   },
   {
@@ -11907,10 +11907,10 @@
    "keywords": [
     "server",
     "服务",
-    "qgis",
     "map",
     "项目",
     "getmap",
+    "qgis",
     "qgz",
     "getfeatureinfo",
     "getprint",
@@ -11933,7 +11933,6 @@
     "qgis_server_parallel_rendering",
     "true",
     "xvfb",
-    "方式",
     "日志",
     "版本",
     "环境",
@@ -11964,43 +11963,39 @@
     "qgis_server_project_cache_size",
     "qgs",
     "queryable",
-    "serviceexceptionreport"
+    "serviceexceptionreport",
+    "transaction"
    ],
    "mentions": [
     "图层",
     "https",
     "data",
+    "发布",
     "docs",
     "docs.qgis.org",
     "en",
+    "latest",
     "server_manual",
     "skill.md",
     "world.qgz",
     "参数",
-    "发布",
     "可用",
-    "支持",
     "1.3.0",
     "勾选",
     "设置",
-    "ltr",
     "输出",
     "countries",
     "crs",
+    "ltr",
     "与项",
-    "通过",
-    "默认",
     "fastcgi",
     "layer",
     "数据",
     "的服",
     "直接",
-    "路径",
     "返回",
-    "镜像",
     "1.0.0",
-    "3.44",
-    "4.2",
+    "4.4",
     "as",
     "bash",
     "http",
@@ -12026,7 +12021,12 @@
     "布局",
     "废弃",
     "或容",
-    "手册"
+    "接执",
+    "暴露",
+    "查询",
+    "样式",
+    "端口",
+    "路径"
    ]
   },
   {
@@ -12048,35 +12048,35 @@
    "keywords": [
     "qgis.core",
     "qgis",
-    "processing",
     "python",
+    "processing",
     "processing.run",
     "参考",
-    "3.44",
-    "4.2",
     "crs",
-    "pyqgis",
     "项目",
+    "3.44",
     "api",
     "apps",
     "field",
     "gdal",
     "offscreen",
     "path",
+    "pyqgis",
     "python312",
     "qgis._3d",
     "qt_qpa_platform",
     "to",
-    "使用",
     "变换",
     "图层",
     "坐标",
+    "开发",
     "手册",
     "独立",
     "环境",
     "脚本",
     "表达",
     "达式",
+    "4.4",
     "4326",
     "epsg",
     "example.com",
@@ -12090,6 +12090,7 @@
     "qgsapplication",
     "qgsdistancearea",
     "qgsmapsettings",
+    "qgsprocessingalgorithm",
     "reference",
     "url",
     "wfs",
@@ -12102,7 +12103,6 @@
     "图渲",
     "地图",
     "导出",
-    "开发",
     "执行",
     "技能",
     "控制"
@@ -12111,28 +12111,29 @@
     "skill.md",
     "print",
     "用途",
-    "示例",
     "目录",
     "feature",
+    "ltr",
     "windows",
     "初始",
     "始化",
-    "方法",
     "空间",
     "data",
-    "false",
-    "geojson",
-    "ltr",
-    "context",
     "docs",
     "en",
+    "false",
+    "geojson",
+    "qgis.org",
+    "处理",
+    "context",
     "exp",
+    "pyqgis_developer_cookbook",
     "result",
     "上下",
     "下文",
     "不要",
     "任务",
-    "处理",
+    "安装",
     "属性",
     "工具",
     "布局",
@@ -12152,7 +12153,6 @@
     "output",
     "png",
     "postgis",
-    "pyqgis_developer_cookbook",
     "qgs",
     "qgs.exitqgis",
     "qgs.initqgis",
@@ -12160,14 +12160,14 @@
     "sys",
     "true",
     "usr",
+    "为准",
     "代码",
     "写出",
     "印布",
     "命令",
     "存在",
-    "安装",
     "完整",
-    "定义"
+    "实际"
    ]
   },
   {
@@ -12186,7 +12186,7 @@
     "web",
     "visualization"
    ],
-   "description": "Use when building browser-based 3D globes, 3D Tiles, CZML/time-dynamic data, or glTF models with npm cesium 1.147.0 — Viewer, Cesium3DTileset, Ion token (Cesium.Ion.defaultAccessToken), CESIUM_BASE_URL for Workers/Assets/Widgets, GCJ-02 tile offset, or debugging a black screen after a Vite/Webpack build.",
+   "description": "Use when building browser-based 3D globes, 3D Tiles, CZML/time-dynamic data, or glTF models with npm cesium 1.148.1 — Viewer, Cesium3DTileset, Ion token (Cesium.Ion.defaultAccessToken), CESIUM_BASE_URL for Workers/Assets/Widgets, GCJ-02 tile offset, or debugging a black screen after a Vite/Webpack build.",
    "keywords": [
     "cesium",
     "npm",
@@ -12223,9 +12223,7 @@
     "产物",
     "加载",
     "参考",
-    "常见",
     "数据",
-    "方式",
     "模型",
     "版本",
     "证产",
@@ -12247,7 +12245,9 @@
     "curl.exe",
     "data",
     "datasource",
-    "dynamicscreenspaceerror"
+    "dynamicscreenspaceerror",
+    "geojsondatasource.load",
+    "geoserver"
    ],
    "mentions": [
     "const",
@@ -12256,7 +12256,7 @@
     "skill.md",
     "js",
     "new",
-    "1.147.0",
+    "1.148.1",
     "import",
     "要素",
     "静态",
@@ -12302,14 +12302,14 @@
     "地图",
     "导入",
     "摄影",
-    "支持",
     "斜摄",
     "服务",
     "构建",
     "椭球",
     "浏览",
     "物发",
-    "瓦片"
+    "瓦片",
+    "览器"
    ]
   },
   {
@@ -12370,7 +12370,6 @@
     "产物",
     "优化",
     "参考",
-    "常见",
     "底图",
     "性能",
     "投影",
@@ -12389,7 +12388,8 @@
     "ai",
     "api",
     "assertion",
-    "assets"
+    "assets",
+    "center"
    ],
    "mentions": [
     "import",
@@ -12439,7 +12439,6 @@
     "地图",
     "层不",
     "报错",
-    "支持",
     "标注",
     "纬度",
     "经纬",
@@ -12451,7 +12450,8 @@
     "apidoc",
     "circle",
     "cluster",
-    "clustersource"
+    "clustersource",
+    "doc"
    ]
   },
   {
@@ -12541,10 +12541,8 @@
     "调用",
     "geojson",
     "leafletjs.com",
-    "定义",
     "服务",
     "自定",
-    "默认",
     "console.log",
     "null",
     "skill.md",
@@ -12594,7 +12592,9 @@
     "式设",
     "弹窗",
     "打包",
-    "是否"
+    "是否",
+    "显示",
+    "标记"
    ]
   },
   {
@@ -12613,7 +12613,7 @@
     "style-spec",
     "access-token"
    ],
-   "description": "Use when building vector web maps with mapbox-gl 3.34.2 — WebGL rendering, Style Spec layers, data-driven expressions, setTerrain raster-dem, fill-extrusion, or debugging 401 'A valid Mapbox access token is required', 'Style is not done loading', and pk./sk. token handling. Note: v2+ is proprietary under Mapbox TOS and requires a token; MapLibre GL JS is the open-source fork.",
+   "description": "Use when building vector web maps with mapbox-gl 3.37.1 — WebGL rendering, Style Spec layers, data-driven expressions, setTerrain raster-dem, fill-extrusion, or debugging 401 'A valid Mapbox access token is required', 'Style is not done loading', and pk./sk. token handling. Note: v2+ is proprietary under Mapbox TOS and requires a token; MapLibre GL JS is the open-source fork.",
    "keywords": [
     "mapbox",
     "load",
@@ -12722,7 +12722,6 @@
     "览器",
     "计费",
     "设置",
-    "说明",
     "达式",
     "运行",
     "addto",
@@ -12736,7 +12735,8 @@
     "mapboxgl.map",
     "mapboxgl.popup",
     "ports-circle",
-    "restrictions"
+    "restrictions",
+    "sethtml"
    ]
   },
   {
@@ -12756,7 +12756,7 @@
     "terrain",
     "open-source"
    ],
-   "description": "Use when building open-source vector web maps with maplibre-gl 6.17.0 — Map/addSource/addLayer, Style Spec v25 layers, data-driven expressions, raster-dem terrain with setTerrain, setSky, setMissingStyleImageResolver, addProtocol for PMTiles, or debugging v6 ESM-only import errors, 'WebGL2 is required', blank maps after setStyle and style-spec expression warnings. MapLibre GL JS is the BSD-3-Clause fork of Mapbox GL JS and needs no access token.",
+   "description": "Use when building open-source vector web maps with maplibre-gl 6.23.1 — Map/addSource/addLayer, Style Spec v25 layers, data-driven expressions, raster-dem terrain with setTerrain, setSky, setMissingStyleImageResolver, addProtocol for PMTiles, or debugging v6 ESM-only import errors, 'WebGL2 is required', blank maps after setStyle and style-spec expression warnings. MapLibre GL JS is the BSD-3-Clause fork of Mapbox GL JS and needs no access token.",
    "keywords": [
     "maplibre-gl",
     "npm",
@@ -12814,10 +12814,10 @@
     "webgl2",
     "动样",
     "参考",
-    "常见",
     "式规",
     "数据",
-    "版本"
+    "版本",
+    "矢量"
    ],
    "mentions": [
     "https",
@@ -12834,10 +12834,8 @@
     "浏览",
     "缩放",
     "览器",
-    "6.17.0",
+    "6.23.1",
     "docs",
-    "定义",
-    "支持",
     "自定",
     "umd",
     "制台",
@@ -12866,7 +12864,6 @@
     "着色",
     "空白",
     "输出",
-    "默认",
     "await",
     "base",
     "cdn.jsdelivr.net",
@@ -12879,7 +12876,10 @@
     "releases",
     "server",
     "style.json",
-    "tile"
+    "tile",
+    "url",
+    "warning",
+    "上下"
    ]
   },
   {
@@ -12918,8 +12918,8 @@
     "style",
     "环境",
     "链路",
-    "13.5.4",
-    "13.7.1",
+    "13.5.5",
+    "13.8.1",
     "adb",
     "android-sdk",
     "app",
@@ -12946,8 +12946,9 @@
     "核心",
     "离线",
     "验证",
+    "13.5.x",
     "6.4.1",
-    "7.0.0",
+    "7.1.0",
     "addonstyleloadedlistener",
     "ai",
     "api",
@@ -12959,8 +12960,7 @@
     "center",
     "cesiumjs",
     "circlelayer",
-    "cllocationcoordinate2d",
-    "clone"
+    "cllocationcoordinate2d"
    ],
    "mentions": [
     "https",
@@ -12977,19 +12977,18 @@
     "512",
     "const",
     "err",
-    "github.com",
     "layer",
     "maven",
     "下载",
     "原生",
     "编译",
     "调用",
+    "github.com",
     "json",
     "native",
     "require",
     "内存",
     "区域",
-    "定义",
     "文件",
     "确认",
     "自定",
@@ -13010,19 +13009,20 @@
     "线区",
     "转发",
     "进制",
+    "7.0.0",
     "bazel",
     "book",
     "ci",
     "docs",
     "func",
-    "latest",
     "png",
-    "releases",
     "sdk",
     "style.json",
     "url",
     "不到",
-    "不要"
+    "不要",
+    "主题",
+    "仓库"
    ]
   },
   {
@@ -13042,7 +13042,7 @@
     "maplibre",
     "mapbox"
    ],
-   "description": "Use when visualizing large geospatial datasets in the browser with deck.gl 9.4.1 — ScatterplotLayer/GeoJsonLayer, HexagonLayer/ScreenGridLayer aggregation, MVTLayer/TileLayer, @deck.gl/mapbox MapboxOverlay over MapLibre, or debugging blank canvases, stale data props and mismatched @deck.gl/* subpackage versions.",
+   "description": "Use when visualizing large geospatial datasets in the browser with deck.gl 10.0.0 — ScatterplotLayer/GeoJsonLayer, HexagonLayer/ScreenGridLayer aggregation, MVTLayer/TileLayer, @deck.gl/mapbox MapboxOverlay over MapLibre, or debugging blank canvases, stale data props and mismatched @deck.gl/* subpackage versions.",
    "keywords": [
     "deck.gl",
     "data",
@@ -13050,6 +13050,7 @@
     "mapboxoverlay",
     "updatetriggers",
     "版本",
+    "core",
     "deck",
     "layers",
     "mapbox",
@@ -13059,7 +13060,6 @@
     "环境",
     "aggregation-layers",
     "build",
-    "core",
     "false",
     "filter",
     "geo-layers",
@@ -13072,12 +13072,13 @@
     "usedevicepixels",
     "visible",
     "保持",
-    "常见",
     "数据",
     "数量",
+    "注意",
     "验证",
+    "10.0",
+    "10.0.0",
     "5173",
-    "9.4.1",
     "accesstoken",
     "ai",
     "antialias",
@@ -13102,8 +13103,7 @@
     "gpuaggregation",
     "height",
     "http",
-    "install",
-    "json"
+    "install"
    ],
    "mentions": [
     "https",
@@ -13118,26 +13118,27 @@
     "点击",
     "矢量",
     "量瓦",
-    "需要",
     "from",
     "import",
     "new",
     "object",
     "tooltip",
+    "依赖",
     "改用",
     "整包",
     "新数",
     "独立",
     "画面",
     "设置",
-    "通过",
     "重建",
-    "默认",
     "canvas",
+    "github.com",
+    "luma.gl",
     "mvt",
+    "visgl",
+    "webgl2",
     "万级",
     "不要",
-    "依赖",
     "关闭",
     "创建",
     "基础",
@@ -13147,10 +13148,11 @@
     "悬停",
     "成本",
     "提供",
-    "支持",
     "是否",
     "显式",
+    "更新",
     "正确",
+    "浏览",
     "点位",
     "片底",
     "百万",
@@ -13158,14 +13160,12 @@
     "确认",
     "级点",
     "缓冲",
+    "览器",
     "页面",
     "122.45",
     "2d",
     "37.8",
-    "3d",
-    "api-reference",
-    "api-reference.md",
-    "const"
+    "3d"
    ]
   },
   {
@@ -13227,7 +13227,6 @@
     "state.maps",
     "theme",
     "true",
-    "常见",
     "版本",
     "组件",
     "0.4.0",
@@ -13246,7 +13245,8 @@
     "cannot",
     "center_map",
     "combinereducers",
-    "config.mapstate"
+    "config.mapstate",
+    "connect"
    ],
    "mentions": [
     "样式",
@@ -13260,8 +13260,6 @@
     "const",
     "maplibre",
     "渲染",
-    "需要",
-    "默认",
     "carto",
     "reducer",
     "子包",
@@ -13274,13 +13272,11 @@
     "必须",
     "挂载",
     "确认",
-    "通过",
     "docs.kepler.gl",
     "github.com",
     "notebook",
     "processors",
     "reducers",
-    "一个",
     "传入",
     "数组",
     "构建",
@@ -13308,7 +13304,11 @@
     "函数",
     "可直",
     "同一",
-    "同时"
+    "同时",
+    "否则",
+    "字符",
+    "对应",
+    "层与"
    ]
   },
   {
@@ -13351,6 +13351,7 @@
     "handleordinates",
     "isvalid",
     "microsoft.sqlserver.types",
+    "nts",
     "strtree",
     "topologyexception",
     "usenettopologysuite",
@@ -13387,8 +13388,7 @@
     "geometry-api-net",
     "geometrycollection",
     "intersection",
-    "io.geojson4stj",
-    "jsonserializer.deserialize"
+    "io.geojson4stj"
    ],
    "mentions": [
     "var",
@@ -13503,7 +13503,6 @@
     "底图",
     "建议",
     "据源",
-    "方式",
     "标变",
     "核心",
     "渲染",
@@ -13519,6 +13518,7 @@
     "csproj",
     "data",
     "dispose",
+    "gdi",
     "geom",
     "id",
     "ilayer",
@@ -13557,7 +13557,6 @@
     "true",
     "地图",
     "必须",
-    "通过",
     "2.x",
     "2021-03",
     "3857",
@@ -13592,7 +13591,8 @@
     "asp.net",
     "brutile.predefined",
     "color.red",
-    "conn"
+    "conn",
+    "countries"
    ]
   },
   {
@@ -13612,7 +13612,7 @@
     "wms",
     "tiles"
    ],
-   "description": "Use when embedding interactive 2D maps in .NET desktop (WPF/WinUI/WinForms) or mobile (MAUI/Avalonia/Blazor) apps with Mapsui 5.1.0 (net8.0/net9.0) — Mapsui.Wpf/Mapsui.Maui packages, Map and Layers, OpenStreetMap.CreateTileLayer, Shapefile/GeoJSON via Mapsui.Nts, SphericalMercator.FromLonLat, or fixing a blank MapControl.",
+   "description": "Use when embedding interactive 2D maps in .NET desktop (WPF/WinUI/WinForms) or mobile (MAUI/Avalonia/Blazor) apps with Mapsui 5.3.0 (net8.0/net9.0) — Mapsui.Wpf/Mapsui.Maui packages, Map and Layers, OpenStreetMap.CreateTileLayer, Shapefile/GeoJSON via Mapsui.Nts, SphericalMercator.FromLonLat, or fixing a blank MapControl.",
    "keywords": [
     "mapsui.wpf",
     "dotnet",
@@ -13637,12 +13637,11 @@
     "wms",
     "产物",
     "图层",
-    "常见",
     "数据",
     "样式",
     "矢量",
     "证产",
-    "5.1.0",
+    "5.3.0",
     "add",
     "addlayer",
     "ai",
@@ -13655,6 +13654,7 @@
     "dbf",
     "factory.createlinestring",
     "factory.createpolygon",
+    "gdi",
     "geojson",
     "geoserver",
     "getcapabilities",
@@ -13690,6 +13690,7 @@
     "地图",
     "渲染",
     "空白",
+    "maui",
     "style",
     "一致",
     "color.red",
@@ -13697,7 +13698,6 @@
     "epsg",
     "feature",
     "fill",
-    "maui",
     "net",
     "nuget",
     "pen",
@@ -13715,6 +13715,7 @@
     "mapsui.com",
     "mapsui.styles",
     "openstreetmap.createtilelayer",
+    "skiasharp",
     "ui",
     "v5",
     "不到",
@@ -13729,7 +13730,6 @@
     "视图",
     "赋值",
     "输出",
-    "通过",
     "10",
     "116.397",
     "39.908",
@@ -13829,7 +13829,6 @@
     "4547",
     "xy",
     "地理",
-    "说明",
     "cultureinfo.invariantculture",
     "基准",
     "接口",
@@ -13860,12 +13859,9 @@
     "影坐",
     "循环",
     "必须",
-    "支持",
     "标坐",
     "纬度",
     "调用",
-    "需要",
-    "默认",
     "bash",
     "cgcs2000",
     "ct",
@@ -13877,7 +13873,11 @@
     "version",
     "wiki",
     "www.nuget.org",
-    "xml"
+    "xml",
+    "东坐",
+    "代码",
+    "令行",
+    "单点"
    ]
   },
   {
@@ -13964,7 +13964,6 @@
     "var",
     "服务",
     "osm",
-    "需要",
     "6.0.0",
     "skill.md",
     "https",
@@ -13986,10 +13985,7 @@
     "tms",
     "原点",
     "地图",
-    "定义",
     "文件",
-    "说明",
-    "默认",
     "5.0.6",
     "6.x",
     "await",
@@ -13999,7 +13995,6 @@
     "netstandard2.0",
     "png",
     "version",
-    "一个",
     "原生",
     "发布",
     "必须",
@@ -14019,7 +14014,12 @@
     "与服",
     "与瓦",
     "件系",
-    "像素"
+    "像素",
+    "内容",
+    "加载",
+    "原因",
+    "取图",
+    "口范"
    ]
   },
   {
@@ -14111,7 +14111,6 @@
     "必须",
     "绑定",
     "错误",
-    "默认",
     "github.com",
     "引用",
     "校验",
@@ -14130,7 +14129,6 @@
     "模块",
     "用户",
     "类型",
-    "说明",
     "输入",
     "退出",
     "800",
@@ -14138,7 +14136,6 @@
     "data",
     "dpapi",
     "net",
-    "一个",
     "不同",
     "写入",
     "参与",
@@ -14162,7 +14159,10 @@
     "一致",
     "上下",
     "下文",
-    "与数"
+    "与数",
+    "中间",
+    "交会",
+    "件目"
    ]
   },
   {
@@ -14182,13 +14182,13 @@
     "tauri",
     "geospatial"
    ],
-   "description": "Use when scripting or self-hosting the GeoLibre GIS app — geolibre Python anywidget (Map/add_geojson/add_cog/save_project), geolibre-mcp stdio server for AI agents, ghcr.io/opengeos/geolibre Docker image, DuckDB-WASM SQL workspace, ?data= and ?url= deep links; also for a blank window on Linux WebKitGTK, sidecar path not allowed from GEOLIBRE_CONVERSION_ROOTS, and Jupyter relay not connected. GeoLibre 3.7.0.",
+   "description": "Use when scripting or self-hosting the GeoLibre GIS app — geolibre Python anywidget (Map/add_geojson/add_cog/save_project), geolibre-mcp stdio server for AI agents, ghcr.io/opengeos/geolibre Docker image, DuckDB-WASM SQL workspace, ?data= and ?url= deep links; also for a blank window on Linux WebKitGTK, sidecar path not allowed from GEOLIBRE_CONVERSION_ROOTS, and Jupyter relay not connected. GeoLibre 3.15.0.",
    "keywords": [
     "路径",
     "mcp",
     "python",
-    "步骤",
     "install",
+    "步骤",
     "版本",
     "sql",
     "工作",
@@ -14198,6 +14198,7 @@
     "add",
     "as",
     "docker",
+    "geolibre",
     "help",
     "html",
     "layer",
@@ -14215,6 +14216,7 @@
     "生成",
     "目录",
     "验证",
+    "3.16.0",
     "about",
     "ai",
     "amd64.deb",
@@ -14230,7 +14232,6 @@
     "engine",
     "flatpak",
     "flatpark",
-    "geolibre",
     "geolibre-bin",
     "geolibre-mcp",
     "geolibre.desktop",
@@ -14242,8 +14243,7 @@
     "opengeos.geolibre",
     "opengis-all",
     "openlayers",
-    "project",
-    "qgis-process"
+    "pip"
    ],
    "mentions": [
     "https",
@@ -14258,9 +14258,6 @@
     "root",
     "引擎",
     "map",
-    "pip",
-    "一个",
-    "需要",
     "geolibre.app",
     "import",
     "maps",
@@ -14268,13 +14265,13 @@
     "zoom",
     "本地",
     "矢量",
-    "3.7.0",
     "center",
     "claude",
     "ghcr.io",
     "latest",
     "none",
     "path",
+    "pypi",
     "不要",
     "允许",
     "启动",
@@ -14283,7 +14280,7 @@
     "网页",
     "覆盖",
     "页版",
-    "默认",
+    "3.15.0",
     "8080",
     "duckdb",
     "export_html",
@@ -14297,15 +14294,18 @@
     "web.geolibre.app",
     "windows",
     "一次",
+    "为准",
     "加载",
+    "发布",
+    "同步",
     "地文",
+    "处理",
     "底图",
     "扩展",
     "无头",
     "染引",
     "栅格",
-    "直接",
-    "窗口"
+    "直接"
    ]
   },
   {
@@ -14359,7 +14359,6 @@
     "uwsgi",
     "元数",
     "地址",
-    "方式",
     "环境",
     "资源",
     "验证",
@@ -14386,7 +14385,8 @@
     "src",
     "subtype",
     "title",
-    "token"
+    "token",
+    "true"
    ],
    "mentions": [
     "bash",
@@ -14400,7 +14400,6 @@
     "db",
     "github.com",
     "print",
-    "一个",
     "发布",
     "容器",
     "生成",
@@ -14429,7 +14428,6 @@
     "有数",
     "权限",
     "证书",
-    "默认",
     "8000",
     "bbox",
     "client",
@@ -14448,7 +14446,9 @@
     "url",
     "xml",
     "zip",
-    "不可"
+    "不可",
+    "任务",
+    "凭据"
    ]
   },
   {
@@ -14537,7 +14537,6 @@
     "github.com",
     "栅格",
     "cli",
-    "示例",
     "3.44",
     "bash",
     "from",
@@ -14563,7 +14562,7 @@
     "stable",
     "地图",
     "确认",
-    "3.0.2",
+    "3.0.3",
     "4.2.3",
     "apt-get",
     "buffer",
@@ -14590,7 +14589,8 @@
     "段一",
     "段二",
     "段四",
-    "生成"
+    "生成",
+    "用户"
    ]
   },
   {
@@ -14610,7 +14610,7 @@
     "rendering",
     "jts"
    ],
-   "description": "Use when building Java GIS apps on GeoTools 35.2 (JDK 17) — org.geotools:gt-main / gt-shapefile / gt-geopkg / gt-epsg-hsql from repo.osgeo.org (not Maven Central), CQL/ECQL filters, CRS.decode plus JTS.transform reprojection, StreamingRenderer PNG output, and disposing DataStore/SimpleFeatureIterator.",
+   "description": "Use when building Java GIS apps on GeoTools 35.3 (JDK 17) — org.geotools:gt-main / gt-shapefile / gt-geopkg / gt-epsg-hsql from repo.osgeo.org (not Maven Central), CQL/ECQL filters, CRS.decode plus JTS.transform reprojection, StreamingRenderer PNG output, and disposing DataStore/SimpleFeatureIterator.",
    "keywords": [
     "crs.decode",
     "mvn",
@@ -14646,7 +14646,6 @@
     "典型",
     "几何",
     "官方",
-    "常见",
     "技能",
     "据访",
     "数据",
@@ -14671,12 +14670,13 @@
     "crs.findmathtransform",
     "datastorefinder.getdatastore",
     "dependency",
-    "difference"
+    "difference",
+    "dincludes"
    ],
    "mentions": [
     "artifactid",
-    "import",
     "geotools",
+    "import",
     "geotools.version",
     "skill.md",
     "shapefile",
@@ -14684,6 +14684,7 @@
     "docs.geotools.org",
     "属性",
     "读写",
+    "35.3",
     "geojson",
     "transform",
     "wgs84",
@@ -14694,28 +14695,25 @@
     "geometry",
     "geopackage",
     "geotiff",
+    "github.com",
     "stable",
     "创建",
     "处理",
     "完整",
-    "示例",
     "线程",
     "117",
     "21",
-    "35.2",
     "35.x",
     "3857",
     "40",
     "coordinate",
     "gis",
-    "github.com",
     "null",
     "population",
     "projected",
     "source",
     "userguide",
     "入式",
-    "定义",
     "客户",
     "嵌入",
     "异常",
@@ -14733,7 +14731,9 @@
     "116.4",
     "20+",
     "39.9",
-    "and"
+    "and",
+    "api",
+    "classpath"
    ]
   },
   {
@@ -14865,7 +14865,6 @@
     "否则",
     "完整",
     "必须",
-    "示例",
     "素数",
     "编译",
     "装到",
@@ -14875,7 +14874,8 @@
     "3.13.x",
     "active_schema",
     "always",
-    "artifactid"
+    "artifactid",
+    "back"
    ]
   },
   {
@@ -14954,7 +14954,7 @@
     "几何",
     "参考",
     "工具",
-    "常见"
+    "建与"
    ],
    "mentions": [
     "net",
@@ -15013,10 +15013,10 @@
     "数与",
     "整内",
     "整文",
-    "方法",
     "目标",
-    "示例",
-    "符串"
+    "符串",
+    "筛选",
+    "素数"
    ]
   },
   {
@@ -15047,7 +15047,6 @@
     "network.country",
     "ssd1306",
     "thonny",
-    "常见",
     "125_000_000",
     "baudrate",
     "connect",
@@ -15071,7 +15070,6 @@
     "外设",
     "工作",
     "烧录",
-    "示例",
     "调试",
     "速查",
     "项目",
@@ -15092,7 +15090,9 @@
     "ag",
     "ai",
     "api",
-    "c++"
+    "c++",
+    "cp",
+    "dht.dht11"
    ],
    "mentions": [
     "python",
@@ -15114,7 +15114,6 @@
     "按住",
     "电机",
     "舵机",
-    "通过",
     "0.5",
     "bash",
     "dev",
@@ -15154,7 +15153,8 @@
     "adc.read_u16",
     "build",
     "d.temperature",
-    "distance"
+    "distance",
+    "docs.micropython.org"
    ]
   },
   {
@@ -15237,7 +15237,6 @@
     "工作"
    ],
    "mentions": [
-    "默认",
     "输出",
     "处理",
     "https",
@@ -15268,7 +15267,6 @@
     "请求",
     "输入",
     "user-guide",
-    "一个",
     "内存",
     "自动",
     "返回",
@@ -15295,8 +15293,10 @@
     "端点",
     "览器",
     "路径",
-    "通过",
-    "buffer"
+    "buffer",
+    "flow.set",
+    "github.com",
+    "module"
    ]
   },
   {
@@ -15351,7 +15351,6 @@
     "不要",
     "开发",
     "手改",
-    "方式",
     "状态",
     "要手",
     "验证",
@@ -15377,7 +15376,8 @@
     "storage",
     "timestamp",
     "token",
-    "ttyusb0"
+    "ttyusb0",
+    "yaml"
    ],
    "mentions": [
     "https",
@@ -15394,7 +15394,6 @@
     "localhost",
     "state",
     "www.home-assistant.io",
-    "一个",
     "一次",
     "事件",
     "升级",
@@ -15413,7 +15412,6 @@
     "dbus",
     "docs",
     "命令",
-    "定义",
     "执行",
     "标签",
     "用服",
@@ -15422,7 +15420,7 @@
     "返回",
     "适合",
     "200",
-    "2026.11.1",
+    "2026.12.3",
     "40",
     "asia",
     "head",
@@ -15439,7 +15437,9 @@
     "写进",
     "动作",
     "动后",
-    "动开"
+    "动开",
+    "变更",
+    "可能"
    ]
   },
   {
@@ -15486,7 +15486,6 @@
     "substitutions",
     "version",
     "yaml",
-    "方式",
     "验证",
     "api.encryption.key",
     "binary_sensor",
@@ -15518,9 +15517,10 @@
     "骨架",
     "192.168.1.100",
     "2001",
-    "2026.10.2",
+    "2026.12.2",
     "2mb",
-    "32mb"
+    "32mb",
+    "50ms"
    ],
    "mentions": [
     "bash",
@@ -15531,7 +15531,6 @@
     "room",
     "上传",
     "编译",
-    "默认",
     "skill.md",
     "构建",
     "living",
@@ -15574,15 +15573,16 @@
     "存在",
     "小写",
     "引脚",
-    "当前",
     "打印",
     "打开",
     "执行",
-    "支持",
     "是否",
     "最终",
     "次构",
-    "次给"
+    "次给",
+    "用户",
+    "目录",
+    "连接"
    ]
   },
   {
@@ -15601,7 +15601,7 @@
     "server",
     "cli"
    ],
-   "description": "Use when writing or debugging Go (go1.27.4) — goroutines/channels and context cancellation, net/http and ServeMux patterns, database/sql with MySQL/Postgres drivers, generics, go mod tidy / go work, table-driven tests and -race. Also for \"all goroutines are asleep - deadlock!\", data races on map writes, \"missing go.sum entry\", and slice aliasing surprises.",
+   "description": "Use when writing or debugging Go (go1.27.5) — goroutines/channels and context cancellation, net/http and ServeMux patterns, database/sql with MySQL/Postgres drivers, generics, go mod tidy / go work, table-driven tests and -race. Also for \"all goroutines are asleep - deadlock!\", data races on map writes, \"missing go.sum entry\", and slice aliasing surprises.",
    "keywords": [
     "go",
     "encoding",
@@ -15684,7 +15684,6 @@
     "reference",
     "参数",
     "循环",
-    "支持",
     "文件",
     "编译",
     "自动",
@@ -15693,6 +15692,7 @@
     "go-chi",
     "go-redis",
     "go.sum",
+    "go1.27.5",
     "local",
     "panic",
     "r.get",
@@ -15712,19 +15712,19 @@
     "完整",
     "工程",
     "环变",
-    "说明",
     "调用",
     "路由",
     "运行",
     "静态",
     "风格",
     "驱动",
-    "默认",
     "1.0",
     "1.18+",
     "1.21+",
     "1.22",
-    "1.22+"
+    "1.22+",
+    "2012",
+    "2024"
    ]
   },
   {
@@ -15744,7 +15744,7 @@
     "clipboard",
     "gui"
    ],
-   "description": "Use when automating desktop GUI in Go — robotgo.Move/Click/KeyTap, CaptureImg vs CaptureScreen, bitmap.Find template matching, gohook global hotkeys, gcv OpenCV matching, clipboard and window control. RobotGo v1.3.7: cross-platform Go desktop automation for macOS/Windows/Linux. Also for black screenshots or silently ignored input on macOS (missing accessibility/screen-recording grants), \"png.h not found\", clipboard errors without xsel/xclip, and Wayland needing -tags wayland/libei.",
+   "description": "Use when automating desktop GUI in Go — robotgo.Move/Click/KeyTap, CaptureImg vs CaptureScreen, bitmap.Find template matching, gohook global hotkeys, gcv OpenCV matching, clipboard and window control. RobotGo v1.3.9: cross-platform Go desktop automation for macOS/Windows/Linux. Also for black screenshots or silently ignored input on macOS (missing accessibility/screen-recording grants), \"png.h not found\", clipboard errors without xsel/xclip, and Wayland needing -tags wayland/libei.",
    "keywords": [
     "go",
     "作流",
@@ -15827,7 +15827,6 @@
     "hook.register",
     "img",
     "string",
-    "支持",
     "文件",
     "释放",
     "500",
@@ -15840,7 +15839,7 @@
     "import",
     "main",
     "robotn",
-    "v1.3.7",
+    "v1.3.9",
     "功能",
     "幕录",
     "录制",
@@ -15848,7 +15847,7 @@
     "目标",
     "系统",
     "100",
-    "2026-11",
+    "2026-12",
     "800",
     "at",
     "bash",
@@ -15867,7 +15866,8 @@
     "left",
     "ok",
     "result",
-    "results"
+    "results",
+    "robotgo.movesmooth"
    ]
   },
   {
@@ -15951,7 +15951,6 @@
     "cmd"
    ],
    "mentions": [
-    "默认",
     "https",
     "元素",
     "执行",
@@ -15972,7 +15971,6 @@
     "用户",
     "确认",
     "览器",
-    "说明",
     "10",
     "false",
     "go-vgo",
@@ -15983,13 +15981,11 @@
     "密码",
     "截取",
     "操作",
-    "支持",
     "检测",
     "模式",
     "流文",
     "源码",
     "秒数",
-    "通过",
     "1.0",
     "enter",
     "json-line",
@@ -16010,7 +16006,11 @@
     "保存",
     "具链",
     "协议",
-    "占位"
+    "占位",
+    "启用",
+    "字错",
+    "实现",
+    "待元"
    ]
   },
   {
@@ -16063,7 +16063,6 @@
     "域名",
     "容质",
     "工作",
-    "常见",
     "推荐",
     "监控",
     "端口",
@@ -16089,7 +16088,8 @@
     "docker-compose",
     "domain",
     "dovecot",
-    "gmail"
+    "gmail",
+    "go"
    ],
    "mentions": [
     "smtp",
@@ -16102,7 +16102,6 @@
     "变量",
     "名单",
     "密码",
-    "默认",
     "clone",
     "csv",
     "example.com",
@@ -16151,7 +16150,8 @@
     "认封",
     "访问",
     "避免",
-    "100"
+    "100",
+    "12"
    ]
   },
   {
@@ -16169,7 +16169,7 @@
     "seata",
     "vue"
    ],
-   "description": "Use when scaffolding a Java Spring Cloud microservice backend — Nacos discovery and config, Spring Cloud Gateway auth filter, Sentinel rate limiting, Seata distributed transactions, RBAC menus, code generator for CRUD plus Vue pages. RuoYi-Cloud v3.6.8 (master poms: Spring Boot 4.1.0, Spring Cloud 2025.1.2, Nacos 3.x, JDK 17). Also for services not registering in Nacos, 401 loops from token TTL drift, Seata rollback not firing on tx-service-group mismatch, and RuoYi UI vs Vue3 repo confusion.",
+   "description": "Use when scaffolding a Java Spring Cloud microservice backend — Nacos discovery and config, Spring Cloud Gateway auth filter, Sentinel rate limiting, Seata distributed transactions, RBAC menus, code generator for CRUD plus Vue pages. RuoYi-Cloud v3.6.9 (master poms: Spring Boot 4.1.2, Spring Cloud 2025.1.4, Nacos 3.x, JDK 17). Also for services not registering in Nacos, 401 loops from token TTL drift, Seata rollback not firing on tx-service-group mismatch, and RuoYi UI vs Vue3 repo confusion.",
    "keywords": [
     "docker",
     "模块",
@@ -16182,7 +16182,7 @@
     "sql",
     "启动",
     "ruoyi-modules-mybiz",
-    "v3.6.8",
+    "v3.6.9",
     "业务",
     "代码",
     "务模",
@@ -16198,7 +16198,6 @@
     "localhost",
     "namespace",
     "npm",
-    "pom.xml",
     "ruoyi-modules",
     "sentinel",
     "test",
@@ -16210,7 +16209,6 @@
     "分布",
     "基础",
     "布式",
-    "常见",
     "式事",
     "性能",
     "新增",
@@ -16230,7 +16228,9 @@
     "businesstype",
     "cacheevict",
     "clean",
-    "cli"
+    "cli",
+    "cloud",
+    "com.ruoyi"
    ],
    "mentions": [
     "mysql",
@@ -16268,6 +16268,8 @@
     "规则",
     "路由",
     "页面",
+    "2026-12",
+    "4.1.2",
     "bash",
     "cd",
     "entity",
@@ -16290,9 +16292,7 @@
     "否则",
     "工具",
     "必须",
-    "据库",
-    "期时",
-    "直接"
+    "据库"
    ]
   },
   {
@@ -16328,6 +16328,7 @@
     "dns_xxx",
     "encrypt",
     "error",
+    "force",
     "git",
     "hook",
     "install",
@@ -16341,7 +16342,6 @@
     "安装",
     "平台",
     "建议",
-    "方式",
     "服务",
     "目标",
     "签发",
@@ -16350,6 +16350,7 @@
     "通配",
     "配符",
     "验证",
+    "3.1.7",
     "acme-challenge",
     "ai",
     "api",
@@ -16360,18 +16361,17 @@
     "create",
     "docker-compose",
     "domain",
+    "ec-256",
+    "ec-384",
     "ecc",
     "email.com",
     "example.com",
     "faq",
-    "force",
     "found",
     "geoserver",
     "get.acme.sh",
     "gts",
-    "home",
-    "http-01",
-    "https"
+    "home"
    ],
    "mentions": [
     "bash",
@@ -16384,14 +16384,15 @@
     "github.com",
     "google",
     "容器",
+    "账户",
     "gis",
     "列表",
     "手动",
     "文件",
     "注册",
+    "3.1.8",
     "80",
     "apache",
-    "ec-256",
     "reload",
     "webroot",
     "升级",
@@ -16400,11 +16401,10 @@
     "环境",
     "生效",
     "触发",
-    "账户",
     "路径",
     "避免",
     "配置",
-    "2026-11",
+    "2026-12",
     "acme",
     "docker",
     "eab",
@@ -16422,8 +16422,10 @@
     "切换",
     "务商",
     "动升",
+    "域名",
     "复制",
     "截至",
+    "有证",
     "率限",
     "确认",
     "端口",
@@ -16431,9 +16433,7 @@
     "限制",
     "频率",
     "2048",
-    "3.1.6",
-    "30",
-    "auto-upgrade"
+    "30"
    ]
   },
   {
@@ -16508,11 +16508,11 @@
     "外壳",
     "容先",
     "对账",
-    "常见",
     "平台",
     "必须",
     "快速",
-    "戏包"
+    "戏包",
+    "核心"
    ],
    "mentions": [
     "https",
@@ -16593,7 +16593,7 @@
     "healthcheck",
     "profiles"
    ],
-   "description": "Use when orchestrating multi-container Docker apps from one compose.yaml — services/networks/volumes, build vs image, ports and bind mounts, env_file and ${VAR} interpolation, depends_on with healthcheck conditions, profiles, deploy.resources limits. Docker Compose v5.7.1 CLI (docker compose up/down/ps/logs/watch). Also for \"docker: 'compose' is not a docker command\", \"port is already allocated\", containers starting before the DB is ready, and data lost after \"down -v\".",
+   "description": "Use when orchestrating multi-container Docker apps from one compose.yaml — services/networks/volumes, build vs image, ports and bind mounts, env_file and ${VAR} interpolation, depends_on with healthcheck conditions, profiles, deploy.resources limits. Docker Compose v5.8.1 CLI (docker compose up/down/ps/logs/watch). Also for \"docker: 'compose' is not a docker command\", \"port is already allocated\", containers starting before the DB is ready, and data lost after \"down -v\".",
    "keywords": [
     "docker",
     "compose",
@@ -16604,6 +16604,7 @@
     "env_file",
     "healthcheck",
     "profiles",
+    "up",
     "volumes",
     "build",
     "config",
@@ -16612,7 +16613,6 @@
     "networks",
     "secrets",
     "services",
-    "up",
     "version",
     "多文",
     "文件",
@@ -16629,6 +16629,7 @@
     "ps",
     "service_healthy",
     "test",
+    "watch",
     "作流",
     "依赖",
     "分组",
@@ -16640,7 +16641,6 @@
     "就绪",
     "工作",
     "常用",
-    "常见",
     "管理",
     "编排",
     "顺序",
@@ -16664,11 +16664,12 @@
     "镜像",
     "bash",
     "名卷",
-    "定义",
     "语法",
-    "默认",
+    "v5.8.1",
     "停止",
+    "删除",
     "命名",
+    "执行",
     "目录",
     "网络",
     "重建",
@@ -16678,11 +16679,8 @@
     "shell",
     "sudo",
     "v2+",
-    "v5.7.1",
-    "删除",
     "占用",
     "宿主",
-    "执行",
     "指定",
     "日志",
     "校验",
@@ -16694,6 +16692,7 @@
     "myapp",
     "nginx",
     "skill.md",
+    "tag",
     "中的",
     "代码",
     "保证",
@@ -16716,7 +16715,8 @@
     "生产",
     "用的",
     "直接",
-    "短语"
+    "短语",
+    "统一"
    ]
   },
   {
@@ -16847,7 +16847,6 @@
     "奖励",
     "建产",
     "形状",
-    "所有",
     "数据",
     "文案",
     "状态",
@@ -16855,9 +16854,10 @@
     "自动",
     "自己",
     "规则",
-    "需要",
     "17",
-    "corepack"
+    "corepack",
+    "gamemanifest",
+    "node.js"
    ]
   },
   {
@@ -16874,7 +16874,7 @@
     "gis",
     "cli"
    ],
-   "description": "Use when converting, cutting, stitching or streaming video/audio from the command line — ffmpeg -i / -ss / -t, fps and scale filters, CRF and preset for H.264/H.265, -hwaccel decoding, hls muxer with hls_time and hls_segment_filename, RTSP/UDP ingestion, frame extraction for textures. FFmpeg 9.0.2. Also for \"moov atom not found\", non-monotonic DTS warnings, colour shifts from missing -pix_fmt/-color_range, and ffprobe checks before batch jobs.",
+   "description": "Use when converting, cutting, stitching or streaming video/audio from the command line — ffmpeg -i / -ss / -t, fps and scale filters, CRF and preset for H.264/H.265, -hwaccel decoding, hls muxer with hls_time and hls_segment_filename, RTSP/UDP ingestion, frame extraction for textures. FFmpeg 9.1. Also for \"moov atom not found\", non-monotonic DTS warnings, colour shifts from missing -pix_fmt/-color_range, and ffprobe checks before batch jobs.",
    "keywords": [
     "ffmpeg",
     "ffprobe",
@@ -16911,7 +16911,6 @@
     "包管",
     "参数",
     "官方",
-    "常见",
     "序列",
     "探测",
     "版本",
@@ -16923,7 +16922,6 @@
     "264",
     "50",
     "5000000",
-    "9.0",
     "af",
     "ai",
     "an",
@@ -16935,7 +16933,9 @@
     "cannot",
     "color_range",
     "colorspace",
-    "concat"
+    "concat",
+    "cuda",
+    "delete_segments"
    ],
    "mentions": [
     "编码",
@@ -16954,13 +16954,13 @@
     "23",
     "不同",
     "重编",
-    "需要",
     "30",
     "aac",
     "对齐",
     "常用",
     "统一",
     "色彩",
+    "9.1",
     "fps",
     "libx265",
     "of",
@@ -16995,7 +16995,7 @@
     "决定",
     "匹配",
     "区间",
-    "可以",
+    "发布",
     "可能",
     "否则"
    ]
@@ -17095,7 +17095,6 @@
     "审计",
     "文件",
     "生产",
-    "需要",
     "首屏",
     "11.22.0",
     "node",
@@ -17125,8 +17124,6 @@
     "依赖",
     "分支",
     "动态",
-    "当前",
-    "所有",
     "是否",
     "服务",
     "构建",
@@ -17139,7 +17136,10 @@
     "通关",
     "面板",
     "12",
-    "127.0.0.1"
+    "127.0.0.1",
+    "2026-12",
+    "24",
+    "5193"
    ]
   }
  ]

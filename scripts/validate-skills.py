@@ -18,7 +18,9 @@ must also carry a freshness marker ("截至 YYYY-MM") in the head region so stal
 version claims are visible.
 
 Indexes: root SKILL.md, category indexes and README.md cover every skill
-exactly once and advertised skill counts match reality.
+exactly once and advertised skill counts match reality. Code fences must be
+closed, reference/*.md files are also checked for relative links and fences,
+frontmatter keys may not repeat, and freshness months must be 01-12.
 
 Usage:
     python scripts/validate-skills.py .                     # full repository (CI)
@@ -53,6 +55,7 @@ ALLOWED_METADATA_KEYS = {"category", "tags"}
 
 FENCE = chr(96) * 3
 FENCE_RE = re.compile(r"^\s*(?:" + FENCE + r"|~~~)(.*)$")
+FENCE_OPEN_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})(.*)$")
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 TAG_RE = re.compile(r"^[a-z0-9][a-z0-9.-]*$")
 CJK_RE = re.compile("[\u4e00-\u9fff]")
@@ -114,6 +117,8 @@ def parse_frontmatter(lines, report, path):
     metadata = {}
     in_metadata = False
     metadata_indent = 0
+    seen_top = set()
+    seen_metadata = set()
     for line in lines:
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
@@ -125,6 +130,9 @@ def parse_frontmatter(lines, report, path):
                 key, raw = match.group(1), match.group(2)
                 if key not in ALLOWED_METADATA_KEYS:
                     report.error(path, "unexpected metadata key '" + key + "' (allowed: category, tags)")
+                if key in seen_metadata:
+                    report.error(path, "duplicate metadata key '" + key + "'")
+                seen_metadata.add(key)
                 metadata[key] = parse_scalar(raw)
                 continue
             report.error(path, "unparsable metadata line: " + repr(line))
@@ -135,6 +143,9 @@ def parse_frontmatter(lines, report, path):
         key, raw = match.group(1), match.group(2)
         if key not in ALLOWED_FIELDS:
             report.error(path, "unexpected frontmatter field '" + key + "' (allowed: " + ", ".join(sorted(ALLOWED_FIELDS)) + ")")
+        if key in seen_top:
+            report.error(path, "duplicate frontmatter field '" + key + "'")
+        seen_top.add(key)
         if key == "metadata":
             in_metadata = True
             metadata_indent = indent
@@ -218,6 +229,45 @@ def is_fence(line):
     return FENCE_RE.match(line) is not None
 
 
+def fenced_line_flags(lines):
+    """Return a boolean per input line: True when the line is code (incl. fences).
+
+    Shared by every scanner so 3+ backtick/tilde fences, longer closing fences
+    and unclosed fences are treated identically. A closing fence uses the same
+    character as the opener, is at least as long, and carries no info string.
+    """
+    flags = []
+    opener = None
+    for line in lines:
+        match = FENCE_OPEN_RE.match(line)
+        if opener is None:
+            if match:
+                opener = match.group(1)
+                flags.append(True)
+            else:
+                flags.append(False)
+        else:
+            flags.append(True)
+            if match and match.group(1)[0] == opener[0] and len(match.group(1)) >= len(opener) and not match.group(2).strip():
+                opener = None
+    return flags
+
+
+def unclosed_fence_line(lines):
+    """Return the 1-based line number of an unclosed fence opener, or 0."""
+    opener = None
+    open_line = 0
+    for number, line in enumerate(lines, 1):
+        match = FENCE_OPEN_RE.match(line)
+        if opener is None:
+            if match:
+                opener = match.group(1)
+                open_line = number
+        elif match and match.group(1)[0] == opener[0] and len(match.group(1)) >= len(opener) and not match.group(2).strip():
+            opener = None
+    return open_line if opener is not None else 0
+
+
 def validate_body(relative, text, report, is_skill):
     lines = text.splitlines()
     if len(lines) > MAX_SKILL_LINES:
@@ -228,21 +278,23 @@ def validate_body(relative, text, report, is_skill):
 
     in_code = False
     for number, line in enumerate(lines, 1):
-        if is_fence(line):
-            if not in_code:
-                in_code = True
-                marker = line.strip()[:3]
-                if line.strip() == marker:
-                    report.error(relative, "line " + str(number) + ": code fence without language")
-            else:
-                in_code = False
+        fence = FENCE_OPEN_RE.match(line)
+        if not fence:
+            continue
+        marker, info = fence.group(1), fence.group(2)
+        if not in_code:
+            in_code = True
+            if not info.strip():
+                report.error(relative, "line " + str(number) + ": code fence without language")
+            opener_char, opener_len = marker[0], len(marker)
+        elif marker[0] == opener_char and len(marker) >= opener_len and not info.strip():
+            in_code = False
+    if in_code:
+        unclosed = unclosed_fence_line(lines)
+        report.error(relative, "line " + str(unclosed) + ": unclosed code fence")
 
     headings = []
-    in_code = False
-    for line in lines:
-        if is_fence(line):
-            in_code = not in_code
-            continue
+    for line, in_code in zip(lines, fenced_line_flags(lines)):
         if in_code:
             continue
         if line.startswith("## "):
@@ -255,11 +307,7 @@ def validate_body(relative, text, report, is_skill):
 
     in_faq = False
     faq_rows = 0
-    in_code = False
-    for line in lines:
-        if is_fence(line):
-            in_code = not in_code
-            continue
+    for line, in_code in zip(lines, fenced_line_flags(lines)):
         if in_code:
             continue
         stripped = line.strip()
@@ -280,13 +328,12 @@ PLACEHOLDER_RE = re.compile(r"@@[A-Za-z0-9_]*@@")
 
 def validate_placeholders(relative, text, report):
     """Catch unresolved template tokens such as @@F@@ that break rendering."""
-    in_code = False
-    for number, line in enumerate(text.splitlines(), 1):
-        if is_fence(line):
-            in_code = not in_code
+    lines = text.splitlines()
+    for number, (line, in_code) in enumerate(zip(lines, fenced_line_flags(lines)), 1):
+        if in_code:
             continue
         match = PLACEHOLDER_RE.search(line)
-        if match and not in_code:
+        if match:
             report.error(relative, "line " + str(number) + ": unresolved placeholder token " + match.group(0))
 
 
@@ -337,16 +384,18 @@ def validate_freshness(relative, text, report):
                 lines = lines[index + 1:]
                 break
     head = "\n".join(lines[:HEAD_REGION_LINES])
-    if not FRESHNESS_RE.search(head):
+    matches = list(FRESHNESS_RE.finditer(head))
+    if not matches:
         report.error(relative, "missing freshness marker '截至 YYYY-MM' in the head region (state when the version claim was verified)")
+    for match in matches:
+        month = int(match.group(2))
+        if not 1 <= month <= 12:
+            report.error(relative, "invalid freshness month in '" + match.group(0) + "'")
 
 
 def validate_links(root, path, text, report):
-    in_code = False
-    for line in text.splitlines():
-        if is_fence(line):
-            in_code = not in_code
-            continue
+    lines = text.splitlines()
+    for line, in_code in zip(lines, fenced_line_flags(lines)):
         if in_code:
             continue
         for match in MARKDOWN_LINK_RE.finditer(line):
@@ -370,16 +419,22 @@ def validate_links(root, path, text, report):
                 report.error(path.relative_to(root), "broken relative link: " + href)
 
 
+def validate_reference_file(root, path, text, report):
+    """Reference files are reachable content too: check fences and links."""
+    relative = path.relative_to(root)
+    unclosed = unclosed_fence_line(text.splitlines())
+    if unclosed:
+        report.error(relative, "line " + str(unclosed) + ": unclosed code fence")
+    validate_links(root, path, text, report)
+
+
 def validate_reference_dir(root, skill_md, text, report):
     reference_dir = skill_md.parent / "reference"
     if not reference_dir.is_dir():
         return
     links = set()
-    in_code = False
-    for line in text.splitlines():
-        if is_fence(line):
-            in_code = not in_code
-            continue
+    lines = text.splitlines()
+    for line, in_code in zip(lines, fenced_line_flags(lines)):
         if in_code:
             continue
         for match in MARKDOWN_LINK_RE.finditer(line):
@@ -399,6 +454,7 @@ def validate_reference_dir(root, skill_md, text, report):
         if rel not in links:
             report.error(relative, "reference file is not linked from SKILL.md (orphan): reference/" + rel)
         ref_text = reference.read_text(encoding="utf-8")
+        validate_reference_file(root, reference, ref_text, report)
         if len(ref_text.splitlines()) > MAX_REFERENCE_WITHOUT_TOC:
             if not re.search(r"(?im)^##\s*(contents|目录)", ref_text):
                 report.error(relative, "reference file longer than " + str(MAX_REFERENCE_WITHOUT_TOC) + " lines needs a '## Contents' section")
@@ -443,11 +499,8 @@ def validate_tag_index(root, index_path, skills, report):
 
 def index_targets(root, index, text, report):
     targets = {}
-    in_code = False
-    for number, line in enumerate(text.splitlines(), 1):
-        if is_fence(line):
-            in_code = not in_code
-            continue
+    lines = text.splitlines()
+    for number, (line, in_code) in enumerate(zip(lines, fenced_line_flags(lines)), 1):
         if in_code:
             continue
         match = INDEX_ROW_RE.match(line)
@@ -484,7 +537,8 @@ def select_files(root, all_files, only):
             or path.relative_to(root).as_posix().startswith(prefix + "/")
         ]
         if not match:
-            print("warning: --only filter matched no files: " + prefix, file=sys.stderr)
+            print("error: --only filter matched no files: " + prefix, file=sys.stderr)
+            raise SystemExit(2)
         for path in match:
             if path not in wanted:
                 wanted.append(path)
@@ -566,6 +620,9 @@ def main():
         if report.errors:
             print("Skill validation failed:")
             print("\n".join("- " + error for error in report.errors))
+            return 1
+        if not skill_files:
+            print("Skill validation failed: --only filters matched no files", file=sys.stderr)
             return 1
         print(
             "Skill validation passed (--only " + ", ".join(args.only) + "): "
@@ -666,11 +723,9 @@ def main():
         readme_text = readme.read_text(encoding="utf-8")
         validate_count(readme_text, total, Path("README.md"), report)
         linked = set()
-        in_code = False
-        for line in readme.read_text(encoding="utf-8").splitlines():
-            if is_fence(line):
-                in_code = not in_code
-                continue
+        seen_rows = {}
+        lines = readme_text.splitlines()
+        for number, (line, in_code) in enumerate(zip(lines, fenced_line_flags(lines)), 1):
             if in_code:
                 continue
             for match in MARKDOWN_LINK_RE.finditer(line):
@@ -685,10 +740,23 @@ def main():
                     except ValueError:
                         continue
                     if len(parts) == 3:
-                        linked.add(parts[0] + "/" + parts[1])
+                        skill = parts[0] + "/" + parts[1]
+                        linked.add(skill)
+                        if line.lstrip().startswith("|"):
+                            if skill in seen_rows:
+                                report.error(
+                                    Path("README.md"),
+                                    "duplicate skill table row for " + skill
+                                    + " (lines " + str(seen_rows[skill]) + " and " + str(number) + ")",
+                                )
+                            else:
+                                seen_rows[skill] = number
         missing = sorted(set(skills) - linked)
+        extra = sorted(linked - set(skills))
         if missing:
             report.error(Path("README.md"), str(len(missing)) + " skills missing from README: " + ", ".join(missing[:8]))
+        if extra:
+            report.error(Path("README.md"), "README lists unknown skills: " + ", ".join(extra[:8]))
 
     for warning in report.warnings:
         print("warning: " + warning)

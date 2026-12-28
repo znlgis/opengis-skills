@@ -13,7 +13,7 @@ metadata:
 >
 > **Maven Central：** `com.esri.geometry:esri-geometry-api`
 >
-> **最新版本：** 2.2.4（Maven Central，截至 2026-11）；上游源码 2.3.1（2026-10-09），未发布到 Central
+> **最新版本：** 2.2.4（Maven Central，截至 2026-12）；上游源码 2.3.1（2026-10-09），未发布到 Central
 >
 > **许可证：** Apache-2.0
 

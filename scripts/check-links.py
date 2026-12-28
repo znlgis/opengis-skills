@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Check external links found in SKILL.md / reference files.
+"""Check external links found in the repository's Markdown files.
 
-Usage: python scripts/check-links.py [--timeout S] [--all]
-Reports non-2xx/3xx responses. Concurrency via threads.
+Usage: python scripts/check-links.py [root] [--timeout S] [--workers N] [--all]
+Reports broken, blocked and unverifiable links. Concurrency via threads.
 """
 import argparse
 import concurrent.futures
@@ -38,7 +38,29 @@ PLACEHOLDER_HOSTS = {
 RESERVED_SUFFIXES = (".example.com", ".example.org", ".example.net", ".local", ".invalid", ".test")
 
 
-INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
+# Built with chr(96) so the backtick cannot be swallowed by shell quoting or
+# markdown tooling; this regex must match what readers see as inline code.
+INLINE_CODE_RE = re.compile(chr(96) + r"[^" + chr(96) + r"\n]+" + chr(96))
+
+
+def clean_url(raw):
+    """Trim Markdown/trailing punctuation without breaking balanced parens.
+
+    URLs ending in a balanced ``)`` (for example Wikipedia ``Foo_(bar)``) keep
+    it; an unmatched closing paren belongs to the surrounding Markdown.
+    """
+    url = raw.rstrip(".,;:!?'\"*>")
+    while url.endswith("]"):
+        if url.count("]") > url.count("["):
+            url = url[:-1]
+        else:
+            break
+    while url.endswith(")"):
+        if url.count(")") > url.count("("):
+            url = url[:-1]
+        else:
+            break
+    return url
 
 
 def inline_code_spans(line):
@@ -67,7 +89,7 @@ def iter_urls(root: Path, include_inline_code=False):
         text = path.read_text(encoding="utf-8", errors="replace")
         in_code = False
         for line in text.splitlines():
-            if line.strip().startswith("```") or line.strip().startswith("~~~"):
+            if re.match(r"^\s{0,3}(`{3,}|~{3,})", line):
                 in_code = not in_code
                 continue
             if in_code:
@@ -76,7 +98,7 @@ def iter_urls(root: Path, include_inline_code=False):
             for match in URL_RE.finditer(line):
                 if not include_inline_code and inside_spans(match.start(), spans):
                     continue
-                url = match.group(0).rstrip(".,;:)]'\">")
+                url = clean_url(match.group(0))
                 host = urllib.parse.urlsplit(url).hostname or ""
                 if not host or host in SKIP_HOSTS or host in PLACEHOLDER_HOSTS:
                     continue
@@ -103,9 +125,10 @@ def check(url, timeout):
 def classify(status, err):
     """Split results into broken links versus links this runner cannot verify.
 
-    Anti-bot 403/429, TLS handshake failures and timeouts say nothing about
-    whether the URL is valid from a normal browser, so they must not fail the
-    check. Only 4xx/5xx that a browser would also hit count as broken.
+    Anti-bot 403/429, TLS handshake failures, timeouts and transient 5xx/525
+    responses say nothing about whether the URL is valid from a normal browser,
+    so they must not fail the check. Only deterministic client errors (other
+    than 401/403/405/406/429/451) count as broken.
     """
     if 200 <= status < 400:
         return "ok"
@@ -136,6 +159,10 @@ def main():
         help="also fail on links the runner could not verify (blocked or network error)",
     )
     args = parser.parse_args()
+    if args.timeout <= 0:
+        parser.error("--timeout must be > 0")
+    if args.workers < 1:
+        parser.error("--workers must be >= 1")
 
     root = Path(args.root).resolve()
     urls = iter_urls(root, args.include_inline_code)
@@ -185,4 +212,3 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

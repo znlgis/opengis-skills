@@ -1,6 +1,6 @@
 ---
 name: geoserver-rest-api
-description: "Use when automating GeoServer 3.0.2 over REST — POST /rest/workspaces, datastores, featuretypes, PUT Shapefile ZIP to file.shp, GeoTIFF to coveragestores, upload SLD as application/vnd.ogc.sld+xml, ?recurse=true deletes. curl -u admin:geoserver, single-key JSON like {\"workspace\":{...}}, 401 on POST but 200 on GET, GWC cache masking style changes."
+description: "Use when automating GeoServer 3.0.3 over REST — POST /rest/workspaces, datastores, featuretypes, PUT Shapefile ZIP to file.shp, GeoTIFF to coveragestores, upload SLD as application/vnd.ogc.sld+xml, ?recurse=true deletes. curl -u admin:geoserver, single-key JSON like {\"workspace\":{...}}, 401 on POST but 200 on GET, GWC cache masking style changes."
 license: MIT
 metadata:
   category: gis
@@ -13,7 +13,7 @@ metadata:
 >
 > **API 参考：** <https://docs.geoserver.org/stable/en/user/rest/api/index.html>
 >
-> **最新版本：** GeoServer 3.0.2（2026-10-19 发布，安全修复版；截至 2026-11，[官方下载](https://geoserver.org/release/stable/)）
+> **最新版本：** GeoServer 3.0.3（2026-12-16 发布；截至 2026-12，[官方下载](https://geoserver.org/release/stable/) / [Release notes](https://github.com/geoserver/geoserver/releases/tag/3.0.3)）
 >
 > **许可证：** GPL-2.0
 
@@ -356,7 +356,7 @@ await workspaceService.CreateWorkspaceAsync("myws");
 
 - **本技能的组织**：主文件给高频用法，完整参数表与高级示例在 `reference/endpoints.md`，需要时再展开；示例工程与生成的数据写到工作目录，不要改动技能目录本身。
 - **执行环境**：示例在终端 / shell 中执行（显式 `curl.exe`，Windows 的 `curl` 是别名、参数不同）；`\` 续行在 PowerShell 无效，压成单行；请求体先写成 `body.json`，用 `curl.exe --data "@body.json"` 传，避开各 shell 的引号差异。
-- **先探测版本**：`curl.exe -s -u admin:geoserver http://localhost:8080/geoserver/rest/about/version.json`，确认是 3.0.2 并顺带看到组件版本；返回 401 是凭据/安全规则问题，不是版本问题。
+- **先探测版本**：`curl.exe -s -u admin:geoserver http://localhost:8080/geoserver/rest/about/version.json`，确认是 3.0.3 并顺带看到组件版本；返回 401 是凭据/安全规则问题，不是版本问题。
 - **验证产物**：写操作后立刻 GET 回读同一资源（`.../rest/workspaces/myws.json`、`.../rest/layers/myws:roads.json`），再发一次 WMS `GetMap` 取 `image/png` 确认非空图；不要只凭 201 或退出码报告成功。
 - **幂等与坑**：同名资源重复 POST 会报已存在（重跑脚本前先 GET 判断或改 PUT）；改了样式记得清 GWC 缓存，否则瓦片还是旧的。
 - **安全与权限**：`admin:geoserver` 不要硬编码进脚本或回显到报告；`?recurse=true` 删除 workspace、`POST /rest/reset`、清缓存均不可逆，执行前向用户确认。

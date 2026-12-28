@@ -13,7 +13,7 @@ metadata:
 >
 > **许可证：** MIT
 >
-> **最新版本：** langchain 1.4.10、langchain-core 1.7.7（截至 2026-11，PyPI 实测，2026-11-10 发布；LangChain 已按包独立发版，GitHub Release 标签跟随最新发布包）
+> **最新版本：** langchain 1.4.10、langchain-core 1.7.7（截至 2026-12，PyPI 实测，2026-11-10 发布；LangChain 已按包独立发版，GitHub Release 标签跟随最新发布包）
 
 ## 概述
 

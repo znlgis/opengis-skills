@@ -13,7 +13,7 @@ metadata:
 >
 > **NuGet：** <https://www.nuget.org/packages/Sentry>
 >
-> **最新版本：** Sentry / Sentry.AspNetCore 6.12.1（截至 2026-11，[NuGet 实测](https://www.nuget.org/packages/Sentry)；GitHub 上已有 7.0.0-rc 预发布线，稳定版仍为 6.x）
+> **最新版本：** Sentry / Sentry.AspNetCore 7.1.0（截至 2026-12，[NuGet 实测](https://www.nuget.org/packages/Sentry)，[Release 7.1.0](https://github.com/getsentry/sentry-dotnet/releases/tag/7.1.0)）｜ **7.0 升级注意**：6.x→7.x 含破坏性变更（移除 `SentryOptions.EnableLogs`、统一由 `SentrySdk.Init`/`UseSentry` 初始化、日志集成不再启动 SDK；MAUI/Mobile 目标需 .NET 10+），先读官方 7.0 升级指南
 >
 > **许可证：** MIT
 
@@ -72,14 +72,14 @@ dotnet add package Sentry.Profiling           # 性能剖析
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Sentry.AspNetCore" Version="6.12.1" />
+  <PackageReference Include="Sentry.AspNetCore" Version="7.1.0" />
 </ItemGroup>
 ```
 
 #### 方式三：包管理器控制台
 
 ```powershell
-Install-Package Sentry.AspNetCore -Version 6.12.1
+Install-Package Sentry.AspNetCore -Version 7.1.0
 ```
 
 #### 验证安装

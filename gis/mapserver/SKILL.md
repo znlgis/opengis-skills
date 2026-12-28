@@ -1,6 +1,6 @@
 ---
 name: mapserver
-description: "Use when publishing WMS/WFS/WCS/OGC API Features from a MapServer 8.6.6 .map mapfile — MAP/LAYER/CLASS/STYLE objects, STATUS/PROJECTION/EXTENT errors, WEB.METADATA wms_enable_request and wfs_enable_request, SLD binding, FastCGI plus MS_MAP_PATTERN hardening, and blank GetMap / \"No query information to decode\" symptoms."
+description: "Use when publishing WMS/WFS/WCS/OGC API Features from a MapServer 8.6.7 .map mapfile — MAP/LAYER/CLASS/STYLE objects, STATUS/PROJECTION/EXTENT errors, WEB.METADATA wms_enable_request and wfs_enable_request, SLD binding, FastCGI plus MS_MAP_PATTERN hardening, and blank GetMap / \"No query information to decode\" symptoms."
 license: MIT
 metadata:
   category: gis
@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** <https://mapserver.org/>
 >
-> **最新版本：** 8.6.6（rel-8-6-6，2026-09-06 发布，截至 2026-11；[发布记录](https://github.com/MapServer/MapServer/releases)）
+> **最新版本：** 8.6.7（rel-8-6-7，安全修复版，截至 2026-12；[发布记录](https://github.com/MapServer/MapServer/releases/tag/rel-8-6-7)；修复 SQL 注入等多项安全通告）
 >
 > **许可证：** MIT
 
@@ -54,8 +54,8 @@ MapServer 8.0 起需要支持 C++11/C99 的编译器；8.4.0 起要求 CMake 3.1
 sudo apt install -y build-essential cmake libgdal-dev libproj-dev \
   libpng-dev libfreetype6-dev zlib1g-dev libcurl4-openssl-dev
 
-curl -fLO https://download.osgeo.org/mapserver/mapserver-8.6.6.tar.gz
-tar -zxvf mapserver-8.6.6.tar.gz
+curl -fLO https://download.osgeo.org/mapserver/mapserver-8.6.7.tar.gz
+tar -zxvf mapserver-8.6.7.tar.gz
 cd mapserver-8.6.6 && mkdir build && cd build
 cmake -DCMAKE_INSTALL_PREFIX=/opt \
       -DWITH_CURL=ON -DWITH_CLIENT_WFS=ON -DWITH_CLIENT_WMS=ON \
@@ -72,7 +72,7 @@ sudo make install
 
 ```bash
 mapserv -v
-# 输出应包含 MapServer version 8.6.6 与 SUPPORTS=WMS_SERVER,WMS_CLIENT,WFS_SERVER...
+# 输出应包含 MapServer version 8.6.7 与 SUPPORTS=WMS_SERVER,WMS_CLIENT,WFS_SERVER...
 ```
 
 若缺少某个服务，对应 `SUPPORTS=` 字段不会出现，说明编译时未启用该库。
@@ -265,7 +265,7 @@ ogr2ogr -f GPKG clip.gpkg countries.gpkg -clipsrc 100 20 130 50
 ## AI 使用建议
 
 - **执行环境**：命令在终端 / shell 中执行（Windows 用 OSGeo4W 的 `mapserv.exe`）；`sudo apt`、`tar -zxvf` 不跨平台，Windows 改 `Expand-Archive`，装包或改系统目录前先问用户。
-- **先探测版本**：`mapserv -v`，确认输出含 `MapServer version 8.6.6` 且 `SUPPORTS=` 里有需要的 `WMS_SERVER`/`WFS_SERVER`；缺项说明该构建没编进对应库，改 mapfile 无用。
+- **先探测版本**：`mapserv -v`，确认输出含 `MapServer version 8.6.7` 且 `SUPPORTS=` 里有需要的 `WMS_SERVER`/`WFS_SERVER`；缺项说明该构建没编进对应库，改 mapfile 无用。
 - **验证产物**：先离线 `map2img -m demo.map -o out.png -s 600 400` 看渲染，再 `mapserv -nh "QUERY_STRING=map=/abs/demo.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities"` 抓能力文档，最后才 `curl -sI "http://host/cgi-bin/mapserv?map=...&REQUEST=GetMap..."` 确认 200 与 `Content-Type: image/png`。
 - **排障分流**：空白图查 `EXTENT`/`BBOX`/`PROJECTION`/`STATUS ON`；能力文档缺图层查 `wms_enable_request`、`wfs_enable_request` 与 `NAME` 是否字母开头；WFS 无属性字段是默认行为（4.6 起），补 `gml_include_items`。
 - **安全与权限**：`map=` 可读任意路径是 MapServer 最典型误配置，生产必须设 `MS_MAP_PATTERN`/`MS_MAP_NO_PATH`；重启 Apache/nginx 或改 CGI 权限前先向用户确认。

@@ -13,7 +13,7 @@ metadata:
 >
 > **许可证：** MIT
 >
-> **最新版本：** llama-index 0.14.25、llama-index-core 0.14.25（截至 2026-11，PyPI 与 GitHub Release 标签 `v0.14.25` 实测，仍未发新版；集成包按组件独立发版）
+> **最新版本：** llama-index 0.14.26、llama-index-core 0.14.26（截至 2026-12，[PyPI](https://pypi.org/project/llama-index/) 与 GitHub Release 标签 `v0.14.26` 实测；部分集成包在 0.14.26 起要求更高 Python 版本，升级前核对 `Requires-Python`）
 
 ## 概述
 
@@ -30,8 +30,8 @@ LlamaIndex 是连接大语言模型与私有数据的 Python 框架，核心流�
 
 | 包 | 内容 | 当前版本 |
 |------|------|---------|
-| llama-index | 元包：core + OpenAI LLM/嵌入集成 + nltk | 0.14.25 |
-| llama-index-core | 索引、检索、Workflows、Agent 等核心 | 0.14.25 |
+| llama-index | 元包：core + OpenAI LLM/嵌入集成 + nltk | 0.14.26 |
+| llama-index-core | 索引、检索、Workflows、Agent 等核心 | 0.14.26 |
 | llama-index-llms-openai | OpenAI / Azure LLM 集成 | 0.8.3 |
 | llama-index-embeddings-openai | OpenAI 嵌入集成 | 0.7.0 |
 
@@ -191,7 +191,7 @@ print(response)
 2. **逐层加能力**：单轮问答 → 持久化/外部向量库 → Chat Engine 多轮 → Router 多源 → Workflows/Agent，每层单独验证
 3. **工具先行**：Agent 工具先用普通 Python 调通（含参数校验、超时与异常处理），再包成 `FunctionTool` 或直接传入 `FunctionAgent`
 4. **GIS 场景拆解**：规范/文档做成向量知识库（spec_search），空间数据目录做成独立索引，地理编码等外部能力封装为函数工具，空间计算写在工具内部
-5. **版本敏感**：LlamaIndex 迭代快（当前 0.14.25），文档已从 `docs.llamaindex.ai` 迁至 `developers.llamaindex.ai`；API 以官方文档与 `llama_index.core` 源码为准
+5. **版本敏感**：LlamaIndex 迭代快（当前 0.14.26），文档已从 `docs.llamaindex.ai` 迁至 `developers.llamaindex.ai`；API 以官方文档与 `llama_index.core` 源码为准
 
 ### 关键模式与常见陷阱
 

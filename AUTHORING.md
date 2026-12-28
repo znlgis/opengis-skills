@@ -92,7 +92,7 @@ L3 技能按以下顺序组织（标题措辞可微调，语义必须齐备，�
 
 ## 5. 时效与版本
 
-- 头部必须有可核对的版本信息，推荐写法为 `**最新版本：** X.Y.Z（截至 YYYY-MM，[来源链接]）`；**「截至 YYYY-MM」是硬性要求**，校验器只扫头部 40 行，缺失即报错；包管理器类技能可写成 `**PyPI：** … / **NuGet：** … / **包管理器：** …（版本，截至 YYYY-MM）`，多工具索引型技能可用「涵盖工具」表格逐项列出。版本以 GitHub Releases/tag、PyPI、npm、NuGet、Maven Central **实测**为准，禁止凭记忆填写。
+- 头部必须有可核对的版本信息，推荐写法为 `**最新版本：** X.Y.Z（截至 YYYY-MM，[来源链接]）`；**「截至 YYYY-MM」是硬性要求**，校验器扫头部 40 行，缺失或月份非法即报错；包管理器类技能可写成 `**PyPI：** … / **NuGet：** … / **包管理器：** …（版本，截至 YYYY-MM）`，多工具索引型技能可用「涵盖工具」表格逐项列出。版本以 GitHub Releases/tag、PyPI、npm、NuGet、Maven Central **实测**为准，禁止凭记忆填写；包管理器版本与仓库 tag 不一致时，按 `scripts/upstream-sources.json` 的声明源为准，并在正文说明渠道差异。
 - 不要写会过期的相对表述（`目前最新`、`半年内会支持`、`下个版本将删除`）；旧 API 放 `<details><summary>旧写法（已弃用）</summary>` 折叠块，或直接删除。
 - 升级前先跑 `python scripts/check-upstream.py .` 看漂移，再按 `--json` 输出逐项核对。
 - 引用外部链接时给稳定地址（官方文档/仓库），不要给会变的搜索结果页。
@@ -110,6 +110,7 @@ L3 技能按以下顺序组织（标题措辞可微调，语义必须齐备，�
 
 ```bash
 python scripts/build-index.py . --check   # 生成的 index/ 是否最新（CI 同款）
+python -m unittest discover -s tests -v  # 脚本回归测试（CI 同款，离线）
 python scripts/validate-skills.py .        # 结构/frontmatter/预算/索引/链接，CI 同款
 python scripts/eval-retrieval.py .         # 检索基线：top-1/top-3/拒答/注入字符，CI 同款
 python scripts/check-upstream.py . --audit # 上游来源声明覆盖，离线，CI 同款
@@ -121,7 +122,9 @@ python scripts/validate-skills.py . --only gis/gdal --only cad/qcad
 python scripts/check-upstream.py . --only gis/gdal
 ```
 
-校验器覆盖：六字段白名单、**frontmatter 严格 YAML 合法**（双引号标量内不得出现未转义 `"`）、name 与目录一致、description 全英文且 ≤500 且唯一、无尖括号、metadata 完整、L2/L3 必备章节（含 `## AI 使用建议`）、头部「截至 YYYY-MM」时效标记、FAQ ≥5 行、无 emoji、代码围栏带语言、无 `@@` 占位符残留、≤500 行、**字符预算（根 ≤6000 / 分类 ≤4000 / 技能 ≤14000）**、reference 目录 TOC/孤儿/一层深、相对链接可达、Windows 反斜杠路径、`index/TAGS.md` 与 `metadata.tags` 一致、分类索引与 README 覆盖及数量一致、根索引链接全部分类入口与 `index/`。
+`find-skill.py` 的 `--limit` 必须为 ≥1 的整数；`validate-skills.py` 与 `check-upstream.py` 的 `--only` 未匹配任何文件时以非零状态退出，避免拼错前缀却静默通过。
+
+校验器覆盖：六字段白名单与 frontmatter 重复键、**frontmatter 严格 YAML 合法**（双引号标量内不得出现未转义 `"`）、name 与目录一致、description 全英文且 ≤500 且唯一、无尖括号、metadata 完整、L2/L3 必备章节（含 `## AI 使用建议`）、头部「截至 YYYY-MM」时效标记及月份合法性、FAQ ≥5 行、无 emoji、代码围栏带语言且必须闭合（代码内不解析标题/表格/链接）、无 `@@` 占位符残留、≤500 行、**字符预算（根 ≤6000 / 分类 ≤4000 / 技能 ≤14000）**、reference 目录 TOC/孤儿/一层深及其相对链接与围栏、相对链接可达、Windows 反斜杠路径、`index/TAGS.md` 与 `metadata.tags` 一致、分类索引与 README 覆盖及数量一致（含重复/未知技能行）、根索引链接全部分类入口与 `index/`。`--only` 未匹配任何文件时返回非零。
 
 ## 8. 变更流程
 

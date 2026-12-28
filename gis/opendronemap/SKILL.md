@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** <https://docs.opendronemap.org/>（ODM）· <https://docs.webodm.org/>（WebODM）
 >
-> **最新版本：** ODM **3.6.2**（2026-08-12，[GitHub Releases](https://github.com/OpenDroneMap/ODM/releases)；镜像 `opendronemap/odm:3.6.2`，2026-08-13 推送）；WebODM **4.0.0**（2026-11-05，[GitHub Releases](https://github.com/OpenDroneMap/WebODM/releases)；镜像 `webodm/webodm_webapp:4.0.0`，2026-11-04 推送）；NodeODM **3.6.2**（镜像 `opendronemap/nodeodm:3.6.2`）（截至 2026-11）
+> **最新版本：** ODM **3.6.2**（2026-08-12，[GitHub Releases](https://github.com/OpenDroneMap/ODM/releases)；镜像 `opendronemap/odm:3.6.2`，2026-08-13 推送）；WebODM **4.0.0**（2026-11-05，[GitHub Releases](https://github.com/OpenDroneMap/WebODM/releases)；镜像 `webodm/webodm_webapp:4.0.0`，2026-11-04 推送）；NodeODM **3.6.2**（镜像 `opendronemap/nodeodm:3.6.2`）（截至 2026-12）
 >
 > **运行环境：** Docker（Linux 推荐，Windows 原生安装包亦可）；WebODM 4.0.0 栈为 Python 3.14、PostgreSQL 18、Valkey 9.1、Ubuntu 24.04
 >

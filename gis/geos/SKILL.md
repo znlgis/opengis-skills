@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** <https://libgeos.org/>
 >
-> **最新版本：** 3.15.0（2026-09-01 发布，截至 2026-11，[Release 3.15.0](https://github.com/libgeos/geos/releases/tag/3.15.0) / [下载与构建页](https://libgeos.org/usage/download/)）
+> **最新版本：** 3.15.1（2026-11-23 发布，截至 2026-12，[Release 3.15.1](https://github.com/libgeos/geos/releases/tag/3.15.1) / [下载与构建页](https://libgeos.org/usage/download/)）
 >
 > **C API 文档：** <https://libgeos.org/usage/c_api/> ｜ **C++ API 文档：** <https://libgeos.org/usage/cpp_api/>
 >
@@ -60,8 +60,8 @@ pkg-config --modversion geos
 ### 从源码构建（官方 CMake 流程）
 
 ```bash
-tar xvfj geos-3.15.0.tar.bz2
-cd geos-3.15.0
+tar xvfj geos-3.15.1.tar.bz2
+cd geos-3.15.1
 mkdir _build && cd _build
 
 cmake \

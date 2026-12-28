@@ -13,9 +13,9 @@ metadata:
 >
 > **官方文档：** 20 章中文教程：<https://znlgis.github.io/others/MathMindForge/>
 >
-> **包管理器：** pnpm 11.22.0（根 `package.json` 的 `packageManager` 字段锁版本）+ Node.js 24（截至 2026-11）
+> **包管理器：** pnpm 11.22.0（根 `package.json` 的 `packageManager` 字段锁版本）+ Node.js 24（截至 2026-12）
 >
-> **最新版本：** v1.0.0-rc.1（仓库 README 与 `docs/09-发布检查清单.md` 标注的当前状态，截至 2026-11；仓库尚无 Release tag，根 `package.json` 仍为 0.1.0）
+> **最新版本：** v1.0.0-rc.1（仓库 README 与 `docs/09-发布检查清单.md` 标注的当前状态，截至 2026-12；仓库尚无 Release tag，根 `package.json` 仍为 0.1.0）
 >
 > **许可证：** MIT
 

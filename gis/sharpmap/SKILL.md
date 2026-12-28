@@ -13,7 +13,7 @@ metadata:
 >
 > **NuGet：** `SharpMap`、`SharpMap.UI`、`SharpMap.Extensions`、`SharpMap.Web`、`SharpMap.Layers.BruTile`
 >
-> **最新版本：** 1.2.0（截至 2026-11，[NuGet `SharpMap`](https://www.nuget.org/packages/SharpMap)；发布于 2021-03，仓库未归档但维护低频）
+> **最新版本：** 1.2.0（截至 2026-12，[NuGet `SharpMap`](https://www.nuget.org/packages/SharpMap)；发布于 2021-03，仓库未归档但维护低频）
 >
 > **许可证：** LGPL-2.1-or-later
 

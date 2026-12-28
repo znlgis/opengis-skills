@@ -11,7 +11,7 @@ metadata:
 >
 > **NuGet：** <https://www.nuget.org/packages/OpenCSG.NET>
 >
-> **许可证：** MIT ｜ **最新版本：** `1.4.0`（截至 2026-11，[GitHub tag `v1.4.0`](https://github.com/znlgis/OpenCSG.NET/tags) 与 [NuGet OpenCSG.NET](https://www.nuget.org/packages/OpenCSG.NET) 一致；csproj 里 `<Version>0.0.0</Version>` 只是占位，版本由 CI 在打包时注入）
+> **许可证：** MIT ｜ **最新版本：** `1.4.0`（截至 2026-12，[GitHub tag `v1.4.0`](https://github.com/znlgis/OpenCSG.NET/tags) 与 [NuGet OpenCSG.NET](https://www.nuget.org/packages/OpenCSG.NET) 一致；csproj 里 `<Version>0.0.0</Version>` 只是占位，版本由 CI 在打包时注入）
 
 ## 概述
 

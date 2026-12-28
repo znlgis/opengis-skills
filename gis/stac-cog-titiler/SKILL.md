@@ -17,7 +17,7 @@ metadata:
 >
 > **官方文档：** <https://stacspec.org/> / <https://stac-utils.github.io/stac-fastapi/> / <https://cogeotiff.github.io/rio-cogeo/> / <https://developmentseed.org/titiler/>
 >
-> **最新版本：** STAC 1.1.0（2024-09）、STAC API 1.0.0；stac-fastapi 7.1.1、stac-fastapi-pgstac 7.2.1、pgstac v0.10.1；rio-cogeo 7.0.4、cogeo-mosaic 9.2.0；titiler.core / titiler.application 2.4.0、titiler-pgstac 3.2.0；pystac 1.16.0、pystac-client 0.9.1（截至 2026-11，逐个实测 PyPI 与 [GitHub Releases](https://github.com/stac-utils/stac-fastapi/releases)、[TiTiler Releases](https://github.com/developmentseed/titiler/releases)）
+> **最新版本：** STAC 1.1.0（2024-09）、STAC API 1.0.0；stac-fastapi 7.1.1、stac-fastapi-pgstac 7.2.1、pgstac v0.10.1；rio-cogeo 7.0.4、cogeo-mosaic 9.2.0；titiler.core / titiler.application 2.4.0、titiler-pgstac 3.2.0；pystac 1.16.0、pystac-client 0.9.1（截至 2026-12，逐个实测 PyPI 与 [GitHub Releases](https://github.com/stac-utils/stac-fastapi/releases)、[TiTiler Releases](https://github.com/developmentseed/titiler/releases)）
 >
 > **许可证：** STAC 规范 Apache-2.0；stac-fastapi / pgstac / TiTiler / rio-cogeo / pystac 均 MIT
 

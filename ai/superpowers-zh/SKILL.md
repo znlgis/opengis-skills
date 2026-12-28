@@ -11,7 +11,7 @@ metadata:
 >
 > **英文上游：** <https://github.com/obra/superpowers>
 >
-> **最新版本：** npm 包 1.8.0（截至 2026-11，npm registry 实测仍为 1.8.0，`npx superpowers-zh` 拉的就是它）；仓库 git tag 与 npm 版本号不同步，以 npm 为准
+> **最新版本：** npm 包 1.9.1（截至 2026-12，npm registry 实测，2026-11-16 发布，`npx superpowers-zh` 拉的就是它；同步上游正式版 v7.0.2）；仓库 git tag 与 npm 版本号不同步，以 npm 为准
 >
 > **许可证：** MIT ｜ **npm 包：** 参见 [npm](https://www.npmjs.com/package/superpowers-zh)｜ **运行要求：** Node.js ≥ 20
 
@@ -23,7 +23,7 @@ superpowers-zh 不是代码库或语言框架，而是一套面向 AI 编程工�
 2. **让 AI 用工程纪律工作**：用 TDD、系统化调试、完成前验证、代码审查约束「看起来能跑」的草率实现。
 3. **让中文团队直接落地**：在完整汉化基础上补充中文代码审查、中文 Git 工作流、中文技术文档与提交规范等本土化能力。
 
-包内含 `skills/`、`agents/`、`commands/`、`hooks/` 与一键安装脚本 `bin/superpowers-zh.js`。它在 obra/superpowers（英文上游）基础上完整汉化并新增 4 个中国原创 skills，**全仓共 21 个 skills**，覆盖 Claude Code / Copilot CLI / Hermes Agent / Cursor / Windsurf / Kiro / Gemini CLI / Codex / Aider / OpenCode / OpenClaw / DeepSeek Harness / Qoder / Trae 等 **26 款工具**（1.8.0 官方口径）。
+包内含 `skills/`、`agents/`、`commands/`、`hooks/` 与一键安装脚本 `bin/superpowers-zh.js`。它在 obra/superpowers（英文上游）基础上完整汉化并新增 4 个中国原创 skills，**全仓共 21 个 skills**，覆盖 Claude Code / Copilot CLI / Hermes Agent / Cursor / Windsurf / Kiro / Gemini CLI / Codex / Aider / OpenCode / OpenClaw / DeepSeek Harness / Qoder / Trae 等 **26 款工具**（1.9.1 起新增原生 Hermes/Muse/Antigravity/Devin 渠道，仍待真实会话验收）。
 
 ---
 
@@ -58,7 +58,7 @@ superpowers-zh --help          # 打印可用参数（--tool / --global 等）
 ls .claude/skills              # 按所选工具检查落盘位置
 ```
 
-安装器会按所选工具把 `skills/`、`agents/`、`commands/`、`hooks/` 写入对应位置——1.8.0 的落盘目录按工具不同：Claude Code / Copilot CLI 用 `.claude/skills/`，Cursor 用 `.cursor/skills/`，Codex 用 `.agents/skills/`，Gemini CLI 用 `.gemini/skills/`，Hermes 用 `~/.hermes/skills/`，Windsurf 用 `.windsurf/skills/`（全局 `~/.codeium/windsurf/skills/`），Kiro 用 `.kiro/skills/`。
+安装器会按所选工具把 `skills/`、`agents/`、`commands/`、`hooks/` 写入对应位置——落盘目录按工具不同：Claude Code / Copilot CLI 用 `.claude/skills/`，Cursor 用 `.cursor/skills/`，Codex 用 `.agents/skills/`，Gemini CLI 用 `.gemini/skills/`，Hermes 用 `~/.hermes/skills/`，Windsurf 用 `.windsurf/skills/`（全局 `~/.codeium/windsurf/skills/`），Kiro 用 `.kiro/skills/`。
 
 ---
 

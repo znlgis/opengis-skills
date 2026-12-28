@@ -13,7 +13,7 @@ metadata:
 >
 > **演示站：** <https://development.demo.geonode.org>
 >
-> **最新版本：** 5.1.1（GitHub Release 与 PyPI 均为 5.1.1，截至 2026-11）；官方镜像 `geonode/geonode:5.1.1`
+> **最新版本：** 5.1.1（GitHub Release 与 PyPI 均为 5.1.1，截至 2026-12）；官方镜像 `geonode/geonode:5.1.1`
 >
 > **运行环境：** Python >= 3.10（PyPI 元数据），依赖 Django 5.2.18、psycopg2 2.9.13、Celery 5.6.3
 >

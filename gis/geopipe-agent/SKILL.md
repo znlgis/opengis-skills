@@ -11,17 +11,17 @@ metadata:
 >
 > **文档：** <https://github.com/znlgis/GeoPipeAgent#readme>（README + `cookbook/` 示例 + `docs/`）
 >
-> **最新版本：** 0.1.0（截至 2026-11，实测仓库 `pyproject.toml`；`geopipe-agent` 未发布到 PyPI，只能源码安装）
+> **最新版本：** 0.1.0（截至 2026-12，实测仓库 `pyproject.toml`；`geopipe-agent` 未发布到 PyPI，只能源码安装）
 >
 > **许可证：** MIT
 
 ## 概述
 
-GeoPipeAgent 是一个 **AI 原生的 GIS 分析流水线引擎**。核心理念是：你（AI）生成 YAML 管道配置，框架负责执行并返回结构化结果。
+GeoPipeAgent 是一个 **AI 原生的 GIS 分析流水线引擎**。核心理念是：用 YAML 定义 GIS 处理流程（管道/流水线，pipeline），你（AI）生成配置，框架负责执行并返回结构化结果。
 
 **核心能力：**
 
-- **声明式流水线**：YAML 定义分析步骤，AI 友好
+- **声明式流水线（YAML 处理流程）**：用 YAML 定义分析步骤与工作流，AI 友好
 - **步骤库**：33 个内置分析步骤（IO 4、矢量 7、栅格 5、空间分析 4、网络 3、质检 10）+ 3 个零代码直通步骤（`gdal.cli` / `qgis.algorithm` / `http.request`），README 合计 36 个
 - **多后端支持**：7 种后端可切换（native_python / gdal_cli / gdal_python / qgis_process / pyqgis / generic_cli / curl_api），按环境自动检测可用性
 - **质检框架**：10 种 QC 检查，支持错误/警告/信息三级

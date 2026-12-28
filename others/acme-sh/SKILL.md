@@ -15,13 +15,13 @@ metadata:
 >
 > **许可证：** GPL-3.0
 >
-> **包管理器：** `curl https://get.acme.sh | sh`（官方安装脚本）/ git clone + `./acme.sh --install`（最新 3.1.6，截至 2026-11）
+> **包管理器：** `curl https://get.acme.sh | sh`（官方安装脚本）/ git clone + `./acme.sh --install`（最新 3.1.8，截至 2026-12）
 >
-> **版本：** 3.1.6（2026-09-20，截至 2026-11，[GitHub Releases](https://github.com/acmesh-official/acme.sh/releases)）｜ 默认分支 `master`
+> **版本：** 3.1.8（2026-12-10，截至 2026-12，[Release 3.1.8](https://github.com/acmesh-official/acme.sh/releases/tag/3.1.8)）｜ 默认分支 `master`。**3.1.7 起**默认域名与账户密钥长度改为 `ec-384`，新 `ec-256` 会被拒绝（除非 `--force`），已有证书续期时自动迁移；自定义 CSR 与既有账户密钥不受影响
 
 ## 概述
 
-acme.sh 是全球使用最广泛的 ACME 客户端之一（GitHub 约 48k Star，截至 2026-11），由 neilpang 发起维护，核心特点：
+acme.sh 是全球使用最广泛的 ACME 客户端之一（GitHub 约 48k Star，截至 2026-12），由 neilpang 发起维护，核心特点：
 
 - **零依赖**：纯 POSIX Shell 实现，无需 Python/Node/Java，只要有 `curl`/`wget` 与 `cron`/`crontab` 即可。
 - **跨平台**：Linux 全发行版、macOS、*BSD、Solaris、Windows（WSL/Cygwin/Git Bash）。

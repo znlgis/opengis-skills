@@ -15,9 +15,9 @@ metadata:
 >
 > **许可证：** AGPL-3.0（社区版）
 >
-> **包管理器：** Docker Compose（`docker compose up -d`）/ 一键脚本 `bash install.sh`（最新 v4.9，截至 2026-11）
+> **包管理器：** Docker Compose（`docker compose up -d`）/ 一键脚本 `bash install.sh`（最新 v4.9，截至 2026-12）
 >
-> **版本：** v4.9（2025-12-11，截至 2026-11 仍为最新稳定 tag，[GitHub Releases](https://github.com/Billionmail/BillionMail/releases)）
+> **版本：** v4.9（2025-12-11，截至 2026-12 仍为最新稳定 tag，[GitHub Releases](https://github.com/Billionmail/BillionMail/releases)）
 
 ## 概述
 

@@ -1,6 +1,6 @@
 ---
 name: geoserver-cloud
-description: "Use when deploying GeoServer Cloud 3.0.2.1 on Docker Compose or Kubernetes — gateway serving WMS/WFS/WCS/WPS/GWC microservices under /geoserver/cloud, PgConfig vs datadir backends, RabbitMQ config-bus sync, Helm chart geoservercloud 3.0.3, and diagnosing 502s via actuator/health and Consul registration."
+description: "Use when deploying GeoServer Cloud 3.0.3 on Docker Compose or Kubernetes — gateway serving WMS/WFS/WCS/WPS/GWC microservices under /geoserver/cloud, PgConfig vs datadir backends, RabbitMQ config-bus sync, Helm chart geoservercloud 3.0.3, and diagnosing 502s via actuator/health and Consul registration."
 license: MIT
 metadata:
   category: gis
@@ -11,9 +11,9 @@ metadata:
 >
 > **官方文档：** <https://geoserver.org/geoserver-cloud/>
 >
-> **Docker Hub：** <https://hub.docker.com/u/geoservercloud>（镜像标签形如 `3.0.2.1`，尾段为该版本线的补丁号）
+> **Docker Hub：** <https://hub.docker.com/u/geoservercloud>（镜像标签形如 `3.0.3`）
 >
-> **最新版本：** 3.0.2.1（2026-11-03，截至 2026-11，[GitHub Releases](https://github.com/geoserver/geoserver-cloud/releases)）；配套 Helm chart `geoservercloud` 3.0.3
+> **最新版本：** 3.0.3（2026-12-17，截至 2026-12，[GitHub Release](https://github.com/geoserver/geoserver-cloud/releases/tag/v3.0.3)）；配套 Helm chart `geoservercloud` 3.0.3。升级注意：Spring Boot 4.2 用 `server.request.header.forwarded.strategy` 取代 `server.forward-headers-strategy`，`X-Forwarded-Prefix` 仅在 `server.request.header.forwarded.use-prefix: true` 时读取
 >
 > **许可证：** GPL-2.0
 
@@ -175,7 +175,7 @@ management:
 ```bash
 docker run -e SPRING_PROFILES_ACTIVE=datadir \
   -v /mnt/gsdata:/opt/app/data_directory \
-  geoservercloud/geoserver-cloud-wms:3.0.2.1
+  geoservercloud/geoserver-cloud-wms:3.0.3
 ```
 
 ---
@@ -245,7 +245,7 @@ kubectl -n gis scale deploy <wms-deployment> --replicas=10
 - **验证产物**：部署后逐服务探活，再经网关 `.../rest/workspaces.json` 与一次 WMS `GetMap` 走通全链路；`docker compose ps` 显示 Up 不等于 OGC 服务可用。
 - **排障顺序**：502 → 查 Consul 注册与目标服务健康（`kubectl -n gis logs deploy/<wms>`）；配置不生效 → 查 RabbitMQ 与 `GEOSERVER_BUS_ENABLED`；瓦片 404 → 查 gwc 是否部署、`GEOSERVER_BASE_PATH` 前缀是否一致。
 - **安全与权限**：`admin:geoserver`、`PGCONFIG_PASSWORD`、RabbitMQ 口令不要回显到报告；`docker compose down -v`、`helm uninstall`、删 PVC 或 PgConfig schema 会丢配置，先向用户确认并备份。
-- **先本地复现**：能在 docker compose 复现的问题再上 K8s；同一套部署里所有 `geoserver-cloud-*` 镜像用同一标签（当前 3.0.2.1）；Helm chart 当前为 3.0.3，chart 版本与本仓库镜像标签不必相同，但升级时先查 chart values 默认镜像标签。
+- **先本地复现**：能在 docker compose 复现的问题再上 K8s；同一套部署里所有 `geoserver-cloud-*` 镜像用同一标签（当前 3.0.3）；Helm chart 当前为 3.0.3，chart 版本与本仓库镜像标签不必相同，但升级时先查 chart values 默认镜像标签。
 
 ## 相关技能
 

@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** <https://opendatalab.github.io/MinerU/>
 >
-> **最新版本：** 4.2.0（截至 2026-11，[PyPI](https://pypi.org/project/mineru/) 实测，2026-11-10 发布；4.1 相对 4.0 有破坏性接口变更，4.2 保持 4.1 的 Tasks/Doclib 契约，见下文）
+> **最新版本：** 4.5.6（截至 2026-12，[PyPI](https://pypi.org/project/mineru/) 实测，2026-12-26 发布；4.1 相对 4.0 有破坏性接口变更，升级前先看 PyPI 发布记录与下方 Tasks/Doclib 契约）
 >
 > **许可证：** AGPL-3.0
 

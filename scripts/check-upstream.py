@@ -26,17 +26,16 @@ Known false positives to check by hand before editing a skill:
 * skills whose head "最新版本" line is missing, so the claimed version is
   picked up from a dependency version instead.
 
-Known-benign "behind" rows verified by hand (2026-11) — do not "fix" the
-version number for these, the skill head already explains the discrepancy:
+Package registries declared in scripts/upstream-sources.json (npm, PyPI,
+NuGet, Maven) are authoritative over repository tags, which avoids most
+false positives: multi-package repos, npm packages lagging GitHub tags, or
+development tags that were never shipped. Known-benign "behind" rows are
+verified by hand (2026-12) and documented in the skill head:
 
-* ai/superpowers-zh — the npm package is authoritative (1.8.0); the repo's
-  git tags run ahead on an unrelated v5.x numbering.
 * cad/kicad — 10.99.x is the development series for the next major version;
-  the shipped stable release is 10.0.8.
+  the shipped stable release is 10.0.9.
 * csharp/sqlsugar — git tags carry 5.9.x builds that were never published to
-  NuGet; the newest stable NuGet package is 5.1.4.221.
-* gis/geometry-api-java — source tag v2.3.1 exists but is not on Maven
-  Central; the newest published artifact is 2.2.4.
+  NuGet; the newest stable NuGet package is 5.1.4.222.
 
 Tags that look like versions but are not release versions (merge commits,
 crash dumps, OpenSCAD TEST snapshots, Maven C-prefixed hotfixes, Go release
@@ -53,6 +52,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 
 VERSION_RE = re.compile(r"(\d+(?:\.\d+){0,3})")
@@ -127,13 +127,15 @@ FRESHNESS_RE = re.compile(r"截至\s*(\d{4})-(\d{2})")
 # skill head already explains why the claimed version is the right one. They
 # are reported separately so a scheduled run does not stay permanently red.
 KNOWN_BENIGN = {
-    "ai/superpowers-zh": "npm package 1.8.0 is authoritative; repo tags use an unrelated v5.x numbering",
-    "cad/kicad": "10.99.x is the development series for the next major release; 10.0.8 is the shipped stable build",
-    "csharp/sqlsugar": "5.9.x git tags were never published to NuGet; the newest stable package is 5.1.4.221",
+    "cad/kicad": "10.99.x is the development series for the next major release; the stable line is 10.0.x",
+    "csharp/sqlsugar": "5.9.x git tags were never published to NuGet; the newest stable NuGet package is authoritative",
     "gis/geometry-api-java": "v2.3.1 is a GitHub release only; Maven Central stops at 2.2.4",
-    "ai/hermes-agent": "releases use date-style tags (v2026.9.24) while the package line is 0.23.x; the skill head tracks the release channel",
-    "gis/maplibre-native": "the repo ships per-platform release lines (android-/ios-/android-*-globe); the skill head lists Android/iOS/Node versions separately",
 }
+
+# Source priority for package registries declared in upstream-sources.json. A
+# declared package (for example a NuGet package whose repository also tags
+# unrelated companion packages) is authoritative over GitHub tags.
+REGISTRY_ORDER = ("npm", "pypi", "nuget", "maven")
 
 
 def parse_version(text):
@@ -190,6 +192,7 @@ def latest_tag(repo, timeout):
         stderr = (result.stderr or "").strip().splitlines()
         return None, (stderr or ["git error"])[0][:120]
     tags = []
+    skipped_noisy = []
     for line in (result.stdout or "").splitlines():
         if "refs/tags/" not in line:
             continue
@@ -201,14 +204,65 @@ def latest_tag(repo, timeout):
             continue
         version = parse_version(match.group("v"))
         if version:
+            if NOISY_TAG_RE.search(tag):
+                skipped_noisy.append((version, tag))
+                continue
+            # KiCad-style development lines bump the minor to 99 (10.99.x -> 11.0);
+            # they are not shipped stable releases.
+            if len(version) >= 2 and version[1] == 99:
+                skipped_noisy.append((version, tag))
+                continue
             tags.append((version, tag))
     if not tags:
+        if skipped_noisy:
+            skipped_noisy.sort()
+            return None, "ambiguous tag " + skipped_noisy[-1][1]
         return None, "no stable version tags"
     tags.sort()
     newest_version, newest_tag = tags[-1]
-    if NOISY_TAG_RE.search(newest_tag):
-        return None, "ambiguous tag " + newest_tag
     return newest_version, newest_tag
+
+
+def _get_json(url, timeout):
+    request = urllib.request.Request(url, headers={"User-Agent": "opengis-skills-upstream-check"})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return json.loads(response.read().decode("utf-8", errors="replace"))
+
+
+def registry_latest(source, name, timeout):
+    """Return (version_tuple, tag_label) from a package registry, or (None, error)."""
+    try:
+        if source == "pypi":
+            payload = _get_json("https://pypi.org/pypi/" + name + "/json", timeout)
+            tag = payload.get("info", {}).get("version")
+        elif source == "npm":
+            payload = _get_json("https://registry.npmjs.org/" + name + "/latest", timeout)
+            tag = payload.get("version")
+        elif source == "nuget":
+            payload = _get_json("https://api.nuget.org/v3-flatcontainer/" + name.lower() + "/index.json", timeout)
+            stable = [item for item in payload.get("versions", []) if not PRERELEASE_RE.search(item) and "-" not in item]
+            tag = stable[-1] if stable else None
+        elif source == "maven":
+            group, artifact = name.split(":", 1)
+            url = (
+                "https://repo1.maven.org/maven2/" + group.replace(".", "/") + "/" + artifact + "/maven-metadata.xml"
+            )
+            request = urllib.request.Request(url, headers={"User-Agent": "opengis-skills-upstream-check"})
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                xml = response.read().decode("utf-8", errors="replace")
+            matches = re.findall(r"<version>([^<]+)</version>", xml)
+            stable = [item for item in matches if not PRERELEASE_RE.search(item) and "-" not in item]
+            tag = stable[-1] if stable else None
+        else:
+            return None, "unknown registry " + source
+    except Exception as error:  # noqa: BLE001 - reported as a row status
+        return None, source + " failed: " + str(error)[:100]
+    if not tag:
+        return None, source + " has no stable version"
+    match = VERSION_TAG_RE.search(tag)
+    if not match:
+        return None, source + " version unparsable: " + str(tag)
+    return parse_version(match.group("v")), tag
 
 
 def compare(claimed, latest):
@@ -242,8 +296,20 @@ def check_one(skill, timeout, use_releases=False, declared=None):
         "status": "unknown",
         "freshness": (fresh.group(0) if fresh else None),
     }
-    if not repo:
+    entry = (declared or {}).get(skill["skill"], {})
+    registry = next((kind for kind in REGISTRY_ORDER if entry.get(kind)), None)
+    if not repo and not registry:
         row["status"] = "no-repo"
+        return row
+    if registry:
+        version, tag = registry_latest(registry, entry[registry], timeout)
+        row["source"] = registry + ":" + entry[registry]
+        if version is None:
+            row["latest_tag"] = tag
+            return row
+        row["latest"] = ".".join(str(piece) for piece in version)
+        row["latest_tag"] = tag
+        row["status"] = compare(claimed, version)
         return row
     version, tag = latest_tag(repo, timeout)
     if version is None:
@@ -314,8 +380,8 @@ def audit(root):
         entry = declared.get(skill["skill"])
         if repo:
             covered.append((skill["skill"], "head:" + repo))
-        elif entry and (entry.get("repo") or entry.get("pypi") or entry.get("npm") or entry.get("nuget")):
-            kind = next(key for key in ("repo", "pypi", "npm", "nuget") if entry.get(key))
+        elif entry and (entry.get("repo") or entry.get("pypi") or entry.get("npm") or entry.get("nuget") or entry.get("maven")):
+            kind = next(key for key in ("repo", "pypi", "npm", "nuget", "maven") if entry.get(key))
             covered.append((skill["skill"], kind + ":" + entry[kind]))
         elif entry and entry.get("none"):
             covered.append((skill["skill"], "declared-none"))
@@ -355,6 +421,10 @@ def collect(root):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", nargs="?", default=".")
     parser.add_argument("--workers", type=int, default=12)
@@ -378,6 +448,10 @@ def main():
         help="also resolve the canonical /releases/latest tag for repositories whose git tags are ambiguous",
     )
     args = parser.parse_args()
+    if args.timeout <= 0:
+        parser.error("--timeout must be > 0")
+    if args.workers < 1:
+        parser.error("--workers must be >= 1")
 
     root = Path(args.root).resolve()
     if args.audit:
@@ -392,7 +466,7 @@ def main():
         ]
         if not skills:
             print("no skills matched --only filters: " + ", ".join(args.only), file=sys.stderr)
-            return 0
+            return 2
     declared = load_sources(root)
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures = [pool.submit(check_one, skill, args.timeout, args.releases, declared) for skill in skills]

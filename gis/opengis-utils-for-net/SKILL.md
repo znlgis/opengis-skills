@@ -13,7 +13,7 @@ metadata:
 >
 > **NuGet 包：** `OpenGIS.Utils`
 >
-> **最新版本：** 1.1.2（截至 2026-11，[NuGet `OpenGIS.Utils`](https://www.nuget.org/packages/OpenGIS.Utils)；[GitHub Release v1.1.2](https://github.com/znlgis/opengis-utils-for-net/releases)）
+> **最新版本：** 1.1.2（截至 2026-12，[NuGet `OpenGIS.Utils`](https://www.nuget.org/packages/OpenGIS.Utils)；[GitHub Release v1.1.2](https://github.com/znlgis/opengis-utils-for-net/releases)）
 >
 > **许可证：** LGPL-2.1-or-later
 

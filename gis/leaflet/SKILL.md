@@ -15,7 +15,7 @@ metadata:
 >
 > **示例：** <https://leafletjs.com/examples.html>
 >
-> **最新版本：** 1.9.4（截至 2026-11，[npm `leaflet`](https://www.npmjs.com/package/leaflet) dist-tag `latest` 与 [GitHub Release](https://github.com/Leaflet/Leaflet/releases) 一致；1.9.4 发布于 2023-05，仍是**当前稳定版**。2.0 尚在 beta 阶段（`v2.0.0-beta.3`，2026-11-10），未发布稳定版，生产环境沿用 1.x）
+> **最新版本：** 1.9.4（截至 2026-12，[npm `leaflet`](https://www.npmjs.com/package/leaflet) dist-tag `latest` 与 [GitHub Release](https://github.com/Leaflet/Leaflet/releases) 一致；1.9.4 发布于 2023-05，仍是**当前稳定版**。2.0 尚在 beta 阶段（`v2.0.0-beta.3`，2026-11-10），未发布稳定版，生产环境沿用 1.x）
 >
 > **许可证：** BSD-2-Clause
 

@@ -13,7 +13,7 @@ metadata:
 >
 > **官方文档：** 17 章中文教程：<https://znlgis.github.io/others/BambooBuddy/>
 >
-> **包管理器：** pnpm 11.22.0（根 `package.json` 的 `packageManager` 字段锁版本）+ Node.js 24（截至 2026-11）
+> **包管理器：** pnpm 11.22.0（根 `package.json` 的 `packageManager` 字段锁版本）+ Node.js 24（截至 2026-12）
 >
 > **版本：** `v1.0.0`（2026-11-10，[GitHub Releases](https://github.com/znlgis/BambooBuddy/releases)；首个正式版，附 Windows 便携 exe 与 Android APK；仓库根 `package.json` 的 version 仍为 0.1.0，以 Release tag 为准）
 >

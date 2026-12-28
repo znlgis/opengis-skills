@@ -15,7 +15,7 @@ metadata:
 >
 > **包管理器：** 无 NuGet 包——直接引用仓库内 `Libs/` 下的飞扬平台 DLL + 主程序 `飞扬主程序/lightcad.EXE`
 >
-> **最新版本：** 无 Release/Tag，以 `master` 为准（最后提交 2026-01-27，见 [commits](https://github.com/znlgis/FY_Layout/commits/master)，截至 2026-11）；插件工程（`QdLayout`）与平台目标为 `net8.0-windows`，引用平台 DLL 时保持同一 TFM，不要混用其它 .NET 版本的 SDK DLL
+> **最新版本：** 无 Release/Tag，以 `master` 为准（最后提交 2026-01-27，见 [commits](https://github.com/znlgis/FY_Layout/commits/master)，截至 2026-12）；插件工程（`QdLayout`）与平台目标为 `net8.0-windows`，引用平台 DLL 时保持同一 TFM，不要混用其它 .NET 版本的 SDK DLL
 >
 > **配套教程：** <https://znlgis.github.io/cad/LightCAD/>（飞扬平台 20 章）
 

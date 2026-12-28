@@ -13,7 +13,7 @@ metadata:
 >
 > **手册入口：** <https://grass.osgeo.org/grass-stable/manuals/>
 >
-> **最新版本：** 8.5.0（截至 2026-11，[GitHub Releases](https://github.com/OSGeo/grass/releases/tag/8.5.0)；8.4 系列最新补丁 8.4.2）
+> **最新版本：** 8.6.0（截至 2026-12，[GitHub Releases](https://github.com/OSGeo/grass/releases/tag/8.6.0)；8.4 系列最新补丁 8.4.2）
 >
 > **运行要求：** 8.5 起要求 GDAL 3.7+、PROJ 9.0+、Python 3.10+、C++17（conda-forge 包已自带这些依赖）
 >
@@ -43,7 +43,7 @@ sudo apt update && sudo apt install grass
 # Conda / mamba / pixi（conda-forge 提供 Linux、macOS、Windows 64 位包）
 conda install -c conda-forge grass
 
-# Docker（官方镜像名是 osgeo/grass-gis；标签形如 8.5.0-ubuntu / releasebranch_8_5-ubuntu）
+# Docker（官方镜像名是 osgeo/grass-gis；标签形如 8.6.0-ubuntu / releasebranch_8_6-ubuntu）
 docker pull osgeo/grass-gis:latest
 docker run --rm osgeo/grass-gis grass --version
 ```
@@ -331,7 +331,7 @@ grass $HOME/grassdata/ndvi_project/PERMANENT --exec sh -c '
 ## AI 使用建议
 
 - **执行环境**：命令在终端 / shell 中执行（Windows 用 PowerShell）。正文里 `grass ... --exec sh -c '...'` 的多行引用在 PowerShell 下不可靠，改为把模块序列写进 `.py` 脚本（首行 `#!/usr/bin/env python3`），再 `grass --tmp-project EPSG:3857 --exec python3 analysis.py`。
-- **先探测版本**：`grass --version`（应为 8.5.0，LTR 8.4.2）、`grass --tmp-project EPSG:3857 --exec g.region -p`；`grass.tools` 自 8.5.0 起提供，8.4.x/LTR 上 Python 脚本改用 `gs.run_command`。
+- **先探测版本**：`grass --version`（应为 8.6.0，LTR 8.4.2）、`grass --tmp-project EPSG:3857 --exec g.region -p`；`grass.tools` 自 8.5.0 起提供，8.4.x/LTR 上 Python 脚本改用 `gs.run_command`。
 - **验证产物**：`--tmp-project` 内的地图最后必须导出——`r.out.gdal input=slope output=/work/slope.tif format=GTiff`，随后 `gdalinfo -json slope.tif` 核对 CRS 与范围；会话内核对用 `g.region -p format=json`、`g.list type=raster`。
 - **区域语义优先**：栅格模块只处理计算区域内的像元，结果范围不对先看 `g.region -p`；重复运行加 `--overwrite`，否则模块报地图已存在并非零退出。
 - **错误识别**：GRASS 模块的失败以 `ERROR:` 开头并返回非零码（如 `Raster map <x> not found`），据此区分地图名、区域为空还是输出已存在问题，不要只读最后一行日志。

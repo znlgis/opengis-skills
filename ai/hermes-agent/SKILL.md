@@ -13,7 +13,7 @@ metadata:
 >
 > **许可证：** MIT ｜ **语言：** Python（3.11 – 3.14，`requires-python = ">=3.11,<3.15"`）
 >
-> **最新版本：** v0.23.1（截至 2026-11，2026-11-09 发布，实测 `releases/latest` 重定向；见 [GitHub Releases](https://github.com/NousResearch/hermes-agent/releases)）｜ 注意 PyPI 上的 `hermes-agent` 停在 0.19.0，不是本项目发布渠道，勿据其判断版本
+> **最新版本：** v1.1.2（截至 2026-12，2026-12-27 发布，实测 `releases/latest` 重定向；见 [GitHub Releases](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2)）｜ 注意 PyPI 上的 `hermes-agent` 停在 0.19.0，不是本项目发布渠道，勿据其判断版本
 
 ## 概述
 
@@ -129,7 +129,9 @@ hermes cron list --all
 | 子代理协作 | 拆解复杂任务并行处理 |
 | 插件开发 | 扩展自定义能力与研究功能 |
 
-> **v0.23 新增（可选读）**：Webapp 把整个 Desktop 工作区搬到浏览器标签；单 gateway 拥有全部会话（CLI/TUI/Desktop/编辑器/机器人/cron 都作为客户端接入）；终端内直接显示图片；`/rewind` 回退到历史消息重发或另开分支（v0.23.1 起 TUI/CLI 用 `Esc` 回退替代列表选择器）；`hermes plugins update` 批量更新插件。
+> **v1.1 升级提示（可选读）**：0.x→1.x 已跨大版本，v1.1.2 为滚动补丁汇总版（汇总 v1.1.1 之后 343 个 PR，覆盖桌面端、CLI、Docker 与云端）；完整精选说明随 v1.2.0 发布。升级前先备份配置并按 `hermes update` 走官方升级路径，旧版插件兼容性以 [Release 页](https://github.com/NousResearch/hermes-agent/releases) 为准。
+>
+> **v0.23 新增（历史）**：Webapp 把整个 Desktop 工作区搬到浏览器标签；单 gateway 拥有全部会话（CLI/TUI/Desktop/编辑器/机器人/cron 都作为客户端接入）；终端内直接显示图片；`/rewind` 回退到历史消息重发或另开分支（v0.23.1 起 TUI/CLI 用 `Esc` 回退替代列表选择器）；`hermes plugins update` 批量更新插件。
 >
 > **v0.23.1 修复（重要）**：插件目录 `plugin-catalog.json` 超过客户端 2 MiB 上限导致 `hermes plugins install <name>` 静默回退到旧内置目录、装不到新插件/装了旧 pin。v0.23.1 把上限提到 16 MiB 恢复实时目录；停留在 v0.23.0 及更早的安装会持续回退，需 `hermes update` 或重跑安装脚本升级。
 

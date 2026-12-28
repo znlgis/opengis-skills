@@ -1,6 +1,6 @@
 ---
 name: maplibre-gl-js
-description: "Use when building open-source vector web maps with maplibre-gl 6.17.0 — Map/addSource/addLayer, Style Spec v25 layers, data-driven expressions, raster-dem terrain with setTerrain, setSky, setMissingStyleImageResolver, addProtocol for PMTiles, or debugging v6 ESM-only import errors, 'WebGL2 is required', blank maps after setStyle and style-spec expression warnings. MapLibre GL JS is the BSD-3-Clause fork of Mapbox GL JS and needs no access token."
+description: "Use when building open-source vector web maps with maplibre-gl 6.23.1 — Map/addSource/addLayer, Style Spec v25 layers, data-driven expressions, raster-dem terrain with setTerrain, setSky, setMissingStyleImageResolver, addProtocol for PMTiles, or debugging v6 ESM-only import errors, 'WebGL2 is required', blank maps after setStyle and style-spec expression warnings. MapLibre GL JS is the BSD-3-Clause fork of Mapbox GL JS and needs no access token."
 license: MIT
 metadata:
   category: gis
@@ -15,7 +15,7 @@ metadata:
 >
 > **样式规范：** <https://maplibre.org/maplibre-style-spec/>
 >
-> **最新版本：** 6.17.0（截至 2026-11，[npm `maplibre-gl`](https://registry.npmjs.org/maplibre-gl/latest) dist-tag `latest`；[GitHub Releases](https://github.com/maplibre/maplibre-gl-js/releases) 同步）
+> **最新版本：** 6.23.1（截至 2026-12，[npm `maplibre-gl`](https://registry.npmjs.org/maplibre-gl/latest) dist-tag `latest`；[GitHub Releases](https://github.com/maplibre/maplibre-gl-js/releases) 同步）
 >
 > **许可证：** BSD-3-Clause（v6 起的发行物为 ESM-only，UMD 构建已移除）
 
@@ -42,7 +42,7 @@ v6 是 **ESM-only** 发行方式，包内只有 `dist/maplibre-gl.mjs`，不再�
 
 ```bash
 npm install maplibre-gl
-npm ls maplibre-gl          # 验证：应显示 maplibre-gl@6.17.0
+npm ls maplibre-gl          # 验证：应显示 maplibre-gl@6.23.1
 ```
 
 ```javascript
@@ -69,9 +69,9 @@ const map = new maplibregl.Map({
 由于 UMD 已移除，CDN 场景也必须走 ES module：
 
 ```html
-<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.17.0/dist/maplibre-gl.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.1/dist/maplibre-gl.css" rel="stylesheet">
 <script type="module">
-  import * as maplibregl from 'https://cdn.jsdelivr.net/npm/maplibre-gl@6.17.0/dist/maplibre-gl.mjs';
+  import * as maplibregl from 'https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.1/dist/maplibre-gl.mjs';
   const map = new maplibregl.Map({
     container: 'map',
     style: 'https://demotiles.maplibre.org/style.json',
@@ -87,7 +87,7 @@ const map = new maplibregl.Map({
 ```bash
 # 包与入口存在性（v6 只有 .mjs，查 .js 得到 404 是正常的）
 npm ls maplibre-gl
-curl -s -o /dev/null -w '%{http_code}\n' https://cdn.jsdelivr.net/npm/maplibre-gl@6.17.0/dist/maplibre-gl.mjs
+curl -s -o /dev/null -w '%{http_code}\n' https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.1/dist/maplibre-gl.mjs
 ```
 
 页面能显示 demotiles 世界地图、拖拽缩放正常，即环境就绪。浏览器控制台出现 `WebGL2 is required` 说明运行环境不支持 WebGL2，换浏览器或开启硬件加速。
@@ -237,7 +237,7 @@ map.on('style.load', () => {
 ## AI 使用建议
 
 - **执行环境**：`npm install`、`npm run build` 在终端执行；Windows 下 npm 实际是 `npm.cmd`，脚本里写 `cmd /c npm run build` 更稳；装包与大构建放后台，输出重定向到文件再分段读。
-- **先探测版本**：`npm ls maplibre-gl`（未安装时 `npm view maplibre-gl version`），本技能按 6.17.0 编写。遇到 `new maplibregl.Map is not a constructor` 先怀疑是否还在用 v5 的 default import 写法。
+- **先探测版本**：`npm ls maplibre-gl`（未安装时 `npm view maplibre-gl version`），本技能按 6.23.1 编写。遇到 `new maplibregl.Map is not a constructor` 先怀疑是否还在用 v5 的 default import 写法。
 - **验证产物**：`npm run build` 后 `npx serve dist`，用 `curl -s -o /dev/null -w '%{http_code}'` 检查入口与 `maplibre-gl.css` 返回 200；WebGL 是否真出图只能由浏览器确认，AI 助手通常看不到画面，请用户看画面与控制台，环境支持读图时用截图核对。
 - **无 GPU 环境**：无头/CI 无法验证 WebGL2，构建通过不等于渲染正确，不要据此报告"已渲染"。
 - **坐标顺序**：所有经纬度都是 `[lng, lat]`（经度在前），与 Leaflet 相反；`LngLatBounds` 用 `[[west, south], [east, north]]`。

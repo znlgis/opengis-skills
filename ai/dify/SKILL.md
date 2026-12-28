@@ -1,6 +1,6 @@
 ---
 name: dify
-description: "Use when self-hosting an LLM app platform with visual orchestration — docker compose up in dify/docker, knowledge bases with hybrid retrieval + rerank, Chatflow/Workflow nodes (Knowledge Retrieval, Code, HTTP Request, Iteration), custom tools from OpenAPI schema, /v1/chat-messages and /v1/workflows/run API keys; also for `host.docker.internal` Ollama unreachable in Docker, embedding model errors, empty retrieval from bad chunking, and SSE streaming vs blocking. Dify 1.19.0."
+description: "Use when self-hosting an LLM app platform with visual orchestration — docker compose up in dify/docker, knowledge bases with hybrid retrieval + rerank, Chatflow/Workflow nodes (Knowledge Retrieval, Code, HTTP Request, Iteration), custom tools from OpenAPI schema, /v1/chat-messages and /v1/workflows/run API keys; also for `host.docker.internal` Ollama unreachable in Docker, embedding model errors, empty retrieval from bad chunking, and SSE streaming vs blocking. Dify 1.21.1."
 license: MIT
 metadata:
   category: ai
@@ -15,9 +15,9 @@ metadata:
 >
 > **许可证：** Dify Open Source License（修改版 Apache-2.0，含附加条款）
 >
-> **最新版本：** 1.19.0（截至 2026-11，实测 `releases/latest` 重定向；Helm chart 与应用版本不同号，以仓库实际 chart 为准）
+> **最新版本：** 1.21.1（截至 2026-12，实测 `releases/latest` 与 [Release 1.21.1](https://github.com/langgenius/dify/releases/tag/1.21.1) 一致；Helm chart 与应用版本不同号，以仓库实际 chart 为准）
 
-> **v1.19 变化（可选读）**：新增嵌套工作流追踪（Workflow Tools 的调用链与 LLM 调用可进入外部可观测工具）、Workflow Tools 随 App 包移植、Skill Hub 自动化；内置插件守护进程升到 `0.6.14-local`。从 1.18 升级时注意官方 upgrade guide：API、worker、Agent Backend 与 Agent runtime 镜像需一起升级，源码安装要求 Python 3.13，并保留 `PASSWORD_PEPPER`。
+> **v1.21 升级注意（可选读）**：1.21.0/1.21.1 含 Breaking Changes、数据库迁移与 rolling 部署要求——先升级 workflow resume worker，回滚时最后回滚它；Graphon 0.10.0 写入 v4 checkpoint，旧 worker 读不了，暂停中的任务需先排空旧消费者，详见 [Release 1.21.1](https://github.com/langgenius/dify/releases/tag/1.21.1) 与官方 upgrade guide。1.21.1 还修复了长运行 Celery worker 的 Redis 内存泄漏。
 
 ## 概述
 

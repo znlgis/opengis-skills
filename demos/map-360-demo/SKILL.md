@@ -11,9 +11,9 @@ metadata:
 >
 > **教程：** <https://znlgis.github.io/demos/map-360-demo/>
 >
-> **最新版本：** 1.0.0（仓库 `package.json`）；依赖 Photo Sphere Viewer 5.15.1（core/markers/plan/cubemap 等插件同版本）/ Vue 3.5.42 / Vite 8.2.2 / TypeScript 6.0.3（截至 2026-11，取自 [`package.json`](https://github.com/znlgis/map-360-demo/blob/main/package.json)）
+> **最新版本：** 1.0.0（仓库 `package.json`）；依赖 Photo Sphere Viewer 5.15.1（core/markers/plan/cubemap 等插件同版本）/ Vue 3.5.42 / Vite 8.2.2 / TypeScript 6.0.3（截至 2026-12，取自 [`package.json`](https://github.com/znlgis/map-360-demo/blob/main/package.json)）
 >
-> **许可证：** MIT（仓库根 `LICENSE`，截至 2026-11）
+> **许可证：** MIT（仓库根 `LICENSE`，截至 2026-12）
 
 ## 概述
 

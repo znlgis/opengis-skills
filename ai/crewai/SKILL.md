@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** <https://docs.crewai.com/>
 >
-> **PyPI：** `crewai`（1.15.39，截至 2026-11）｜ 工具包：`crewai-tools`（随 `crewai` 发布）
+> **PyPI：** `crewai`（1.15.56，截至 2026-12，[PyPI](https://pypi.org/project/crewai/)）｜ 工具包：`crewai-tools`（随 `crewai` 发布）
 >
 > **许可证：** MIT
 

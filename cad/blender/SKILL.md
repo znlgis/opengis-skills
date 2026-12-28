@@ -15,13 +15,13 @@ metadata:
 >
 > **许可证：** GPL-2.0-or-later
 >
-> **最新版本：** 5.3.0（2026-11-10 发布构建；GitHub tag 为 2026-11-09，时区差异所致）；**LTS：** 5.2.4（同日发布，5.2 为 LTS 系列，生命周期内只修 bug），截至 2026-11，见 [Releases](https://github.com/blender/blender/releases)、<https://download.blender.org/release/Blender5.3/>（5.3）与 <https://download.blender.org/release/Blender5.2/>（5.2 LTS）
+> **最新版本：** 5.3.1（2026-12-07，补丁版）；**LTS：** 5.2.6（2026-12-14，5.2 为 LTS 系列，生命周期内只修 bug），截至 2026-12，见 [Releases](https://github.com/blender/blender/releases)、<https://download.blender.org/release/Blender5.3/>（5.3）与 <https://download.blender.org/release/Blender5.2/>（5.2 LTS）
 >
 > **包管理器：** `winget install BlenderFoundation.Blender` / `brew install --cask blender` / `sudo snap install blender --classic`
 
 ## 概述
 
-Blender 是开源 3D 创作套件，通过内置 Python 解释器暴露完整的 `bpy` API：脚本可读写全部场景数据、调用几乎全部界面功能，适合程序化建模、GIS 数据三维化与无头批处理。Python API 随 Blender 版本发布，无需单独安装：当前稳定版是 **5.3**（5.3.0，2026-11-10 构建发布），追求长期稳定则用 **5.2 LTS**（5.2.4，同日发布）；文中用到的 `bpy` 接口在 5.2/5.3 上一致。
+Blender 是开源 3D 创作套件，通过内置 Python 解释器暴露完整的 `bpy` API：脚本可读写全部场景数据、调用几乎全部界面功能，适合程序化建模、GIS 数据三维化与无头批处理。Python API 随 Blender 版本发布，无需单独安装：当前稳定版是 **5.3**（5.3.1，2026-12 补丁版），追求长期稳定则用 **5.2 LTS**（5.2.6）；文中用到的 `bpy` 接口在 5.2/5.3 上一致。
 
 核心模块：
 

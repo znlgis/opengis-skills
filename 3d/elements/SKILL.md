@@ -13,7 +13,7 @@ metadata:
 >
 > **NuGet：** <https://www.nuget.org/packages/Hypar.Elements>
 >
-> **许可证：** MIT ｜ **最新版本：** `2.3.0`（截至 2026-11，[NuGet Hypar.Elements](https://www.nuget.org/packages/Hypar.Elements) 最高非预发布版；2.4.0 系列仍为 `-alpha.*` 预发布）
+> **许可证：** MIT ｜ **最新版本：** `2.3.0`（截至 2026-12，[NuGet Hypar.Elements](https://www.nuget.org/packages/Hypar.Elements) 最高非预发布版；2.4.0 系列仍为 `-alpha.*` 预发布）
 
 ## 概述
 

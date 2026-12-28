@@ -1,6 +1,6 @@
 ---
 name: pi
-description: "Use when you need a minimal, extensible terminal AI coding agent harness in TypeScript — npm @earendil-works/pi-coding-agent 1.5.2, extensions/skills/prompt templates, multi-provider (OpenAI/Anthropic/Google) routing, container isolation (Docker/Gondolin/OpenShell); also for `pi: command not found`, Node 22.19.0 or newer engine errors, and EACCES on a global install. Pi: minimalist terminal coding agent."
+description: "Use when you need a minimal, extensible terminal AI coding agent harness in TypeScript — npm @earendil-works/pi-coding-agent 1.12.0, extensions/skills/prompt templates, multi-provider (OpenAI/Anthropic/Google) routing, container isolation (Docker/Gondolin/OpenShell); also for `pi: command not found`, Node 22.19.0 or newer engine errors, and EACCES on a global install. Pi: minimalist terminal coding agent."
 license: MIT
 metadata:
   category: ai
@@ -11,11 +11,11 @@ metadata:
 >
 > **官网 / 文档：** <https://pi.dev> ｜ <https://pi.dev/docs/latest>
 >
-> **最新版本：** 1.5.2（截至 2026-11，npm `@earendil-works/pi-coding-agent` latest 实测，2026-11-10 发布；另有 `legacy-node20` 0.74.2 通道）
+> **最新版本：** 1.12.0（截至 2026-12，npm `@earendil-works/pi-coding-agent` latest 实测，2026-12-25 发布；另有 `legacy-node20` 0.74.2 通道）
 >
 > **许可证：** MIT
 
-> **v1.5.x 变化（可选读）**：1.5.1 新增 `pi auth login|logout <provider>`（不启动会话即可登录/登出）、空闲提示缓存保温（最长 30 分钟）、Anthropic 消息线程化、更丰富的 Mermaid 图，以及 `pi update --extensions` 逐包报告更新结果；1.5.2 支持会话原目录已删除时 `Fork` 到当前目录（启动、`/resume`、`/import`、`ctx.switchSession()` 都适用），并修复 `/import` 残留副本。注意 1.5.1 的兼容性变化：Grep 工具的 `GrepOperations.readFile` 不再为上下文行回调；OpenAI 兼容模型在禁用全部工具时不再发送空 `"tools": []`（修 vLLM 0.20+ 的 400 错误）。
+> **v1.5–v1.12 变化（可选读）**：v1.12.0 修复版本范围解析的 ReDoS（semver 7.8.6）与 bash 工具超时提示；v1.5.1 新增 `pi auth login|logout <provider>`（不启动会话即可登录/登出）、空闲提示缓存保温（最长 30 分钟）、Anthropic 消息线程化、更丰富的 Mermaid 图，以及 `pi update --extensions` 逐包报告更新结果；1.5.2 支持会话原目录已删除时 `Fork` 到当前目录（启动、`/resume`、`/import`、`ctx.switchSession()` 都适用），并修复 `/import` 残留副本。注意 1.5.1 的兼容性变化：Grep 工具的 `GrepOperations.readFile` 不再为上下文行回调；OpenAI 兼容模型在禁用全部工具时不再发送空 `"tools": []`（修 vLLM 0.20+ 的 400 错误）。
 
 ## 概述
 

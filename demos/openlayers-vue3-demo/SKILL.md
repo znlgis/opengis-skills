@@ -11,9 +11,9 @@ metadata:
 >
 > **教程：** <https://znlgis.github.io/demos/vue3-openlayers/>
 >
-> **最新版本：** 无发布版本（快照工程，`package.json` 为 0.0.0）；依赖 Vue 3.5 / vue3-openlayers 11.2 / Vite 5.4 / axios 1.7（截至 2026-11，取自 [`package.json`](https://github.com/znlgis/openlayers-vue3-demo/blob/main/package.json)）
+> **最新版本：** 无发布版本（快照工程，`package.json` 为 0.0.0）；依赖 Vue 3.5 / vue3-openlayers 11.2 / Vite 5.4 / axios 1.7（截至 2026-12，取自 [`package.json`](https://github.com/znlgis/openlayers-vue3-demo/blob/main/package.json)）
 >
-> **许可证：** LGPL-2.1（仓库根 `LICENSE` 为 GNU LGPL v2.1，截至 2026-11）
+> **许可证：** LGPL-2.1（仓库根 `LICENSE` 为 GNU LGPL v2.1，截至 2026-12）
 
 ## 概述
 

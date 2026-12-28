@@ -13,7 +13,7 @@ metadata:
 >
 > **开发者文档：** <https://developers.home-assistant.io/>
 >
-> **最新版本：** 2026.11.1（2026-11-09；截至 2026-11，[GitHub Releases](https://github.com/home-assistant/core/releases) 与 [PyPI](https://pypi.org/project/homeassistant/) 均为 2026.11.1，2026.11 为月度发布主线）
+> **最新版本：** 2026.12.3（2026-12-19；截至 2026-12，[GitHub Releases](https://github.com/home-assistant/core/releases) 与 [PyPI](https://pypi.org/project/homeassistant/) 均为 2026.12.3，2026.12 为月度发布主线）
 >
 > **安装形态：** Home Assistant OS / Supervised / Container / Core（pip）
 >
@@ -81,7 +81,7 @@ services:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install homeassistant==2026.11.1
+pip install homeassistant==2026.12.3
 hass --config ./config --debug
 ```
 

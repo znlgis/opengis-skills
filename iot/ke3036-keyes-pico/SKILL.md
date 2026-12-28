@@ -13,7 +13,7 @@ metadata:
 >
 > **MicroPython for RP2040：** <https://docs.micropython.org/en/latest/rp2/quickref.html>
 >
-> **最新版本：** MicroPython v1.29.0（截至 2026-11，[GitHub Releases](https://github.com/micropython/micropython/releases)；套件本身无独立版本号，固件随 MicroPython 主线更新）
+> **最新版本：** MicroPython v1.29.0（截至 2026-12，[GitHub Releases](https://github.com/micropython/micropython/releases)；套件本身无独立版本号，固件随 MicroPython 主线更新）
 >
 > **许可证：** 配套示例多为 MIT / GPL（视具体文件）
 

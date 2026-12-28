@@ -33,6 +33,15 @@ HEADING_RE = re.compile(r"^#{2,4}\s+(.+)$", re.M)
 CODE_SPAN_RE = re.compile(BT + r"([^" + BT + r"\n]{2,60})" + BT)
 BOLD_RE = re.compile(r"\*\*([^*\n]{2,40})\*\*")
 
+# Chinese function words produce bigrams with little retrieval signal ("一个",
+# "使用", "方式"); dropping them keeps the 60-term budget for domain words.
+# Keep content words such as 文件/数据/处理/开发: they carry real meaning.
+CJK_KEYWORD_STOP = {
+    "一个", "使用", "可以", "需要", "默认", "支持", "示例", "说明", "方式", "方法",
+    "定义", "针对", "如果", "或者", "以及", "所有", "进行", "通过", "当前", "常见",
+    "这样", "那样", "如何", "为什么",
+}
+
 
 def keyword_terms(text):
     """Latin words and CJK bigrams from one heading/code/bold fragment."""
@@ -44,7 +53,30 @@ def keyword_terms(text):
     for match in re.finditer(r"[\u3400-\u4dbf\u4e00-\u9fff]+", text):
         run = match.group(0)
         for index in range(len(run) - 1):
-            terms.append(run[index:index + 2])
+            term = run[index:index + 2]
+            if term not in CJK_KEYWORD_STOP:
+                terms.append(term)
+    return terms
+
+
+def acronym_terms(text):
+    """Index common acronyms spelled out in code/examples.
+
+    Readers ask for "nts" while the docs write NetTopologySuite; "tif" while
+    the docs write GeoTIFF or ``.tif``; "gdi" while the docs write GDI+.
+    Keeping a tiny explicit mapping is predictable and does not broaden the
+    matcher to arbitrary substrings.
+    """
+    lower = text.lower()
+    pairs = (
+        ("nts", ("nettopologysuite", "net topology suite")),
+        ("tif", ("geotiff", ".tif", "tiff")),
+        ("gdi", ("gdi+", "gdiplus", "gdi32")),
+    )
+    terms = []
+    for term, needles in pairs:
+        if any(needle in lower for needle in needles):
+            terms.append(term)
     return terms
 
 
@@ -62,6 +94,8 @@ def extract_keywords(body, limit=KEYWORD_LIMIT):
     for chunk in topic_chunks:
         for term in keyword_terms(chunk):
             topics[term] = topics.get(term, 0) + 1
+    for term in acronym_terms(body):
+        topics[term] = topics.get(term, 0) + 1
     mentions = {}
     for term in keyword_terms(body):
         if term not in topics:
@@ -104,6 +138,8 @@ def parse_frontmatter(lines, path):
     metadata = {}
     in_metadata = False
     metadata_indent = 0
+    seen_top = set()
+    seen_metadata = set()
     for line in lines:
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
@@ -111,14 +147,23 @@ def parse_frontmatter(lines, path):
         indent = len(line) - len(line.lstrip())
         match = re.match(r"^([A-Za-z][A-Za-z0-9_-]*):(.*)$", stripped)
         if in_metadata and indent > metadata_indent and match:
-            metadata[match.group(1)] = parse_scalar(match.group(2))
+            key = match.group(1)
+            if key in seen_metadata:
+                raise BuildError(str(path) + ": duplicate metadata key " + repr(key))
+            seen_metadata.add(key)
+            metadata[key] = parse_scalar(match.group(2))
             continue
         if not match:
             raise BuildError(str(path) + ": unparsable frontmatter line: " + repr(line))
         key, raw = match.group(1), match.group(2)
+        if key in seen_top:
+            raise BuildError(str(path) + ": duplicate frontmatter field " + repr(key))
+        seen_top.add(key)
         if key == "metadata":
             in_metadata = True
             metadata_indent = indent
+            if raw.strip():
+                raise BuildError(str(path) + ": metadata must be a nested map")
             continue
         in_metadata = False
         fields[key] = parse_scalar(raw)
@@ -188,6 +233,7 @@ def collect_skills(root):
             description = fields.get("description", "")
             if not description:
                 raise BuildError(str(skill_md) + ": description is empty")
+            keywords, mentions = extract_keywords(parsed[1])
             entries.append({
                 "name": name,
                 "category": category,
@@ -195,8 +241,8 @@ def collect_skills(root):
                 "zh": zh,
                 "tags": tags,
                 "description": description,
-                "keywords": extract_keywords(parsed[1])[0],
-                "mentions": extract_keywords(parsed[1])[1],
+                "keywords": keywords,
+                "mentions": mentions,
             })
     return entries
 
@@ -295,7 +341,8 @@ def main():
         return 0
     for path, content in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8")
+        with path.open("w", encoding="utf-8", newline="\n") as handle:
+            handle.write(content)
     print("index written: " + ", ".join(str(path.relative_to(root)) for path in outputs))
     return 0
 

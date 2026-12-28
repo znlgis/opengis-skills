@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** <https://nodered.org/docs/>
 >
-> **npm：** `node-red` 5.0.9（截至 2026-11，`latest` dist-tag 与 [GitHub Releases](https://github.com/node-red/node-red/releases) 一致）｜ **Node 要求：** `>=22.9`（`package.json` 的 `engines`）
+> **npm：** `node-red` 5.0.12（截至 2026-12，`latest` dist-tag 与 [GitHub Releases](https://github.com/node-red/node-red/releases) 一致）｜ **Node 要求：** `>=22.9`（`package.json` 的 `engines`）
 >
 > **许可证：** Apache-2.0
 

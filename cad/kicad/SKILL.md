@@ -17,7 +17,7 @@ metadata:
 >
 > **许可证：** GPL-3.0+
 >
-> **最新版本：** 10.0.8（2026-10-30 发布，截至 2026-11，见 [KiCad 10.0.8 Release](https://www.kicad.org/blog/) 与 [kicad-source-mirror Releases](https://github.com/KiCad/kicad-source-mirror/releases)）
+> **最新版本：** 10.0.9（2026-12-15 发布，截至 2026-12，见 [kicad-source-mirror 10.0.9 Release](https://github.com/KiCad/kicad-source-mirror/releases/tag/10.0.9)；`11.0.0-rc1` 为下一大版本预发布）
 >
 > **包管理器：** `kicad`（Ubuntu PPA `ppa:kicad/kicad-10.0-releases` / `brew install --cask kicad` / Windows 安装包；`10.99.0` 是下一大版本 11.0 的开发版）
 
@@ -37,7 +37,7 @@ KiCad 主要程序：
 | BOM 工具 | 物料清单 |
 | CLI（KiCad 7+） | 自动化（`kicad-cli`） |
 
-当前稳定线为 **10.0.x**（最新 10.0.8，见文首版本行）。现代版本相对 5.x 的关键变化：
+当前稳定线为 **10.0.x**（最新 10.0.9，见文首版本行）。现代版本相对 5.x 的关键变化：
 
 - 文件格式改为 S-expression（`.kicad_sch` / `.kicad_pcb` / `.kicad_pro`），旧 `.lib` / `.mod` 需导入
 - 官方 CLI `kicad-cli`（7.0 起）替代旧 `pcbnew_do` 脚本，可无头导出制造文件

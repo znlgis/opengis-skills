@@ -7,13 +7,13 @@ metadata:
   tags: "dotnet, orm, database, sql-mapping, oql, mybatis-style, multi-database"
 ---
 
-> **项目地址：** <https://github.com/znlgis/SOD>（镜像仓库，最后提交 2025-07-05；国内主仓库见 <https://gitee.com/znlgis/SOD>，截至 2026-11 仍可访问但更新缓慢）
+> **项目地址：** <https://github.com/znlgis/SOD>（镜像仓库，最后提交 2025-07-05；国内主仓库见 <https://gitee.com/znlgis/SOD>，截至 2026-12 仍可访问但更新缓慢）
 >
 > **官方文档：** <https://www.pwmis.com/sod/>
 >
 > **NuGet：** `PDF.NET.SOD`（.NET Framework / netstandard2.0）/ `PWMIS.SOD`（.NET 6+）
 >
-> **最新版本：** PDF.NET.SOD 7.0.1 / PWMIS.SOD 6.0.3（截至 2026-11，[NuGet 实测](https://www.nuget.org/packages/PDF.NET.SOD)）
+> **最新版本：** PDF.NET.SOD 7.0.1 / PWMIS.SOD 6.0.3（截至 2026-12，[NuGet 实测](https://www.nuget.org/packages/PDF.NET.SOD)）
 >
 > **许可证：** Apache-2.0
 

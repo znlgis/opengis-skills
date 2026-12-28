@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** <https://github.com/znlgis/opengis-utils-for-java#readme>
 >
-> **最新版本：** 1.0.0（截至 2026-11，[仓库 `main` 分支 `pom.xml`](https://github.com/znlgis/opengis-utils-for-java/blob/main/pom.xml)，无 Git tag；**尚未发布到 Maven Central**，需从源码 `mvn install` 安装到本地仓库）
+> **最新版本：** 1.0.0（截至 2026-12，[仓库 `main` 分支 `pom.xml`](https://github.com/znlgis/opengis-utils-for-java/blob/main/pom.xml)，无 Git tag；**尚未发布到 Maven Central**，需从源码 `mvn install` 安装到本地仓库）
 >
 > **Maven 坐标：** `com.znlgis.ogu4j:ogu4j`
 >

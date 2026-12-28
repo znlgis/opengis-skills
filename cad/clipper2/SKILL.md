@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** <http://www.angusj.com/clipper2/Docs/Overview.htm>
 >
-> **最新版本：** 2.0.1（源码 tag `Clipper2_2.0.1`，2025-12-19；NuGet 稳定包为 2.0.0，二者 API 相同，装包时以 NuGet 版本为准，截至 2026-11，见 [Releases](https://github.com/AngusJohnson/Clipper2/releases)）
+> **最新版本：** 2.0.1（源码 tag `Clipper2_2.0.1`，2025-12-19；NuGet 稳定包为 2.0.0，二者 API 相同，装包时以 NuGet 版本为准，截至 2026-12，见 [Releases](https://github.com/AngusJohnson/Clipper2/releases)）
 >
 > **包管理器：** NuGet `Clipper2` 2.0.0 ｜ vcpkg `clipper2` ｜ npm `clipper2-js` 1.2.4
 >

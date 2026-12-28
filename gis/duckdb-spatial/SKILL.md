@@ -15,7 +15,7 @@ metadata:
 >
 > **GEOMETRY 类型：** <https://duckdb.org/docs/stable/sql/data_types/geometry>
 >
-> **最新版本：** DuckDB 2.0.0（截至 2026-11，[PyPI](https://pypi.org/project/duckdb/) / [GitHub Releases](https://github.com/duckdb/duckdb/releases)）
+> **最新版本：** DuckDB 2.0.0（截至 2026-12，[PyPI](https://pypi.org/project/duckdb/) / [GitHub Releases](https://github.com/duckdb/duckdb/releases)）
 >
 > **扩展分发：** 随 DuckDB 版本自动匹配，INSTALL spatial 从 extensions.duckdb.org 拉取（无独立版本号）；GEOMETRY 类型自 DuckDB 1.5 起内置，空间函数仍由 spatial 扩展提供
 >

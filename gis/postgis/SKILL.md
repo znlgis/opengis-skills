@@ -1,6 +1,6 @@
 ---
 name: postgis
-description: "Use when extending PostgreSQL with PostGIS 3.7.0 — geometry/geography/raster types, GiST and KNN distance-operator indexes, ST_Intersects/ST_Buffer/ST_Transform/ST_AsMVT, shp2pgsql -I and raster2pgsql import, and fixing \"Operation on mixed SRID\", slow spatial joins, and invalid polygons with ST_MakeValid."
+description: "Use when extending PostgreSQL with PostGIS 3.7.1 — geometry/geography/raster types, GiST and KNN distance-operator indexes, ST_Intersects/ST_Buffer/ST_Transform/ST_AsMVT, shp2pgsql -I and raster2pgsql import, and fixing \"Operation on mixed SRID\", slow spatial joins, and invalid polygons with ST_MakeValid."
 license: MIT
 metadata:
   category: gis
@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** <https://postgis.net/docs/>
 >
-> **最新版本：** 3.7.0（2026-10-30 发布，截至 2026-11；[发布公告](https://postgis.net/2026/10/PostGIS-3.7.0/)、[3.7 手册](https://postgis.net/docs/manual-3.7/en/)）
+> **最新版本：** 3.7.1（2026-12-22 发布，截至 2026-12；[Release 3.7.1](https://github.com/postgis/postgis/releases/tag/3.7.1)、[3.7 手册](https://postgis.net/docs/manual-3.7/en/)；同日发布 3.6.5/3.5.8 等维护分支补丁）
 >
 > **许可证：** GPL-2.0+
 
@@ -277,7 +277,7 @@ SELECT count(*) FROM poi AS p JOIN districts AS d
 ## AI 使用建议
 
 - **执行环境**：命令在终端 / shell 中执行（Windows 用 `psql.exe`，或 `docker exec -i pg psql -U postgres`）；psql 元命令（`\d`、`\c`）用 `psql -c "\d poi"` 单条传入，别依赖交互式会话。
-- **先探测版本**：`psql -c "SELECT version(), PostGIS_Full_Version();"` 核对 PostgreSQL、PostGIS 3.7.0 与 GEOS/PROJ；扩展缺失时先看 `SELECT * FROM pg_available_extensions WHERE name LIKE 'postgis%';`。
+- **先探测版本**：`psql -c "SELECT version(), PostGIS_Full_Version();"` 核对 PostgreSQL、PostGIS 3.7.1 与 GEOS/PROJ；扩展缺失时先看 `SELECT * FROM pg_available_extensions WHERE name LIKE 'postgis%';`。
 - **验证产物**：导入后别只看 `INSERT 0 n`，跑 `SELECT count(*), ST_SRID(geom), ST_IsValid(geom) FROM t GROUP BY 2,3;` 核对要素数、SRID 与无效几何；性能结论必须用 `EXPLAIN (ANALYZE, BUFFERS)` 证明索引被使用。
 - **写操作回读**：`CREATE/ALTER`、`UpdateGeometrySRID` 或批量 `UPDATE` 后回读 `\d+ t` 与 `geometry_columns`，确认列类型与 SRID 真的落库。
 - **安全与权限**：密码不要写进命令行或报告（用 `PGPASSWORD`/`.pgpass`/连接串环境变量）；`DROP TABLE/SCHEMA`、整表改写 geom、`VACUUM FULL`、重启 PostgreSQL 前必须先向用户确认并备份。

@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** <https://www.pollydocs.org/>
 >
-> **最新版本：** `Polly.Core` / `Polly.Extensions` / `Polly.RateLimiting` / `Polly` 同为 8.9.1（截至 2026-11，[NuGet 实测](https://www.nuget.org/packages/Polly.Core)；8.9.0 起提供 net10.0 目标）
+> **最新版本：** `Polly.Core` / `Polly.Extensions` / `Polly.RateLimiting` / `Polly` 同为 8.9.1（截至 2026-12，[NuGet 实测](https://www.nuget.org/packages/Polly.Core)；8.9.0 起提供 net10.0 目标）
 >
 > **配套：** `Microsoft.Extensions.Http.Resilience` 11.0.0（2026-11-10 发布，`IHttpClientFactory` 标准弹性 handler，版本跟随 Microsoft.Extensions.* 的 .NET 11 波次；包内同时提供 net8.0 / net9.0 / net10.0 / net11.0 / netstandard2.0 资产，非 .NET 11 项目也可用，锁定 10.x 亦无不兼容变更）
 >

@@ -1,6 +1,6 @@
 ---
 name: geoserver
-description: "Use when deploying GeoServer 3.0.x to publish WMS/WFS/WMTS/WCS/MVT, or configuring SLD/CSS styles, RBAC security, and GeoWebCache seeding. Covers geoserver-3.0.2-bin.zip, docker.osgeo.org/geoserver:3.0.2 on Java 17/21, /rest/about/version.json, blank GetMap from wrong native bounds, and Shapefile charset mojibake."
+description: "Use when deploying GeoServer 3.0.x to publish WMS/WFS/WMTS/WCS/MVT, or configuring SLD/CSS styles, RBAC security, and GeoWebCache seeding. Covers geoserver-3.0.3-bin.zip, docker.osgeo.org/geoserver:3.0.3 on Java 17/21, /rest/about/version.json, blank GetMap from wrong native bounds, and Shapefile charset mojibake."
 license: MIT
 metadata:
   category: gis
@@ -13,9 +13,9 @@ metadata:
 >
 > **下载：** <https://geoserver.org/release/stable/>
 >
-> **最新版本：** 3.0.2（2026-10-19 发布，安全修复版，生产应优先升级；截至 2026-11，[官方下载](https://geoserver.org/release/stable/)）
+> **最新版本：** 3.0.3（2026-12-16 发布；截至 2026-12，[官方下载](https://geoserver.org/release/stable/) / [Release notes](https://github.com/geoserver/geoserver/releases/tag/3.0.3)）
 >
-> **运行环境：** Java 17 或 21；3.0.2 内含 GeoTools 35.2、GeoWebCache 2.0.2
+> **运行环境：** Java 17 或 21；具体 GeoTools、GeoWebCache 版本以启动后 `/rest/about/version.json` 为准
 >
 > **许可证：** GPL-2.0
 
@@ -43,8 +43,8 @@ GeoServer 提供：
 ### 二进制
 
 ```bash
-curl -fLO https://sourceforge.net/projects/geoserver/files/GeoServer/3.0.2/geoserver-3.0.2-bin.zip
-unzip geoserver-3.0.2-bin.zip && cd geoserver-3.0.2
+curl -fLO https://sourceforge.net/projects/geoserver/files/GeoServer/3.0.3/geoserver-3.0.3-bin.zip
+unzip geoserver-3.0.3-bin.zip && cd geoserver-3.0.3
 sh bin/startup.sh         # http://localhost:8080/geoserver  (admin/geoserver)
 ```
 
@@ -55,7 +55,7 @@ docker run --name gs -p 8080:8080 \
   -e SKIP_DEMO_DATA=true \
   -e EXTRA_JAVA_OPTS="-Xms512m -Xmx2g" \
   -v $PWD/data:/opt/geoserver_data \
-  docker.osgeo.org/geoserver:3.0.2
+  docker.osgeo.org/geoserver:3.0.3
 ```
 
 ### 数据目录
@@ -168,7 +168,7 @@ curl -u admin:geoserver -XPOST \
 
 ## 典型工作流
 
-1. **部署 GeoServer**：优先使用 Docker 镜像 `docker.osgeo.org/geoserver:3.0.2`（安全修复版；从旧版本升级前先备份数据目录）
+1. **部署 GeoServer**：优先使用 Docker 镜像 `docker.osgeo.org/geoserver:3.0.3`（安全修复版；从旧版本升级前先备份数据目录）
 2. **创建 Workspace**：为每个项目创建独立工作空间实现命名隔离
 3. **添加数据存储**：根据数据类型选择 PostGIS（矢量）、Shapefile（文件矢量）、GeoTIFF（栅格）
 4. **发布图层**：设置 SRS（坐标参考系）、计算 Native Bounds、配置样式
@@ -207,7 +207,7 @@ curl -u admin:geoserver -XPOST \
 ## AI 使用建议
 
 - **执行环境**：命令在终端 / shell 中执行（Windows 用 PowerShell）；`wget`/`unzip` 换成 `curl.exe -LO` 与 `Expand-Archive`，`$PWD` 换成 `(Get-Location)`。
-- **先探测版本**：`curl -s -u admin:geoserver http://localhost:8080/geoserver/rest/about/version.json`（无 jq 时管道给 `python -m json.tool`），核对 GeoServer、GeoWebCache 与 JVM；`java -version` 必须是 17 或 21，否则 3.0.2 包直接启动失败。
+- **先探测版本**：`curl -s -u admin:geoserver http://localhost:8080/geoserver/rest/about/version.json`（无 jq 时管道给 `python -m json.tool`），核对 GeoServer、GeoWebCache 与 JVM；`java -version` 必须是 17 或 21，否则 3.0.3 包直接启动失败。
 - **验证产物**：发布后用 `curl -s -o out.png -w "%{http_code} %{size_download}\n" "http://localhost:8080/geoserver/my_ws/wms?service=WMS&version=1.1.0&request=GetMap&layers=my_ws:poi&srs=EPSG:4326&bbox=...&width=512&height=512&format=image/png"`，要 200 且字节数大于 0；再拉一次 `GetCapabilities` 确认图层已注册，不要只凭 UI 回显。
 - **写后回读**：REST 建 workspace/store/layer 或上传 SLD 后，用同路径 GET 回读；`?recurse=true` 删除后再 GET 应得 404。
 - **安全与权限**：`admin:geoserver` 凭据不要回显到命令输出或报告里（用环境变量传入）；重启容器、改 `-Xmx`、删除 workspace、清 GWC 缓存前先征得用户同意。

@@ -9,7 +9,7 @@ metadata:
 
 > **项目地址：** <https://github.com/NetTopologySuite/NetTopologySuite>
 >
-> **最新版本：** 2.6.0（截至 2026-11，[NuGet](https://www.nuget.org/packages/NetTopologySuite) 稳定版；[GitHub Release](https://github.com/NetTopologySuite/NetTopologySuite/releases)）
+> **最新版本：** 2.6.0（截至 2026-12，[NuGet](https://www.nuget.org/packages/NetTopologySuite) 稳定版；[GitHub Release](https://github.com/NetTopologySuite/NetTopologySuite/releases)）
 >
 > **官方文档：** <https://nettopologysuite.github.io/NetTopologySuite/>
 >

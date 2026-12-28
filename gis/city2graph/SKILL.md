@@ -1,6 +1,6 @@
 ---
 name: city2graph
-description: "Use when building, combining, or analysing urban and spatial networks in Python with City2Graph 1.2.0: street networks, building-street morphological tessellations, GTFS/GBFS and OpenStreetMap synthetic public transport, origin-destination mobility flows, proximity and contiguity graphs, multi-layer metapaths, isochrones, shortest-path facility accessibility, centrality, and conversion among GeoPandas, NetworkX, rustworkx, and PyTorch Geometric."
+description: "Use when building, combining, or analysing urban and spatial networks in Python with City2Graph 1.2.1: street networks, building-street morphological tessellations, GTFS/GBFS and OpenStreetMap synthetic public transport, origin-destination mobility flows, proximity and contiguity graphs, multi-layer metapaths, isochrones, shortest-path facility accessibility, centrality, and conversion among GeoPandas, NetworkX, rustworkx, and PyTorch Geometric."
 license: MIT
 metadata:
   category: gis
@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** <https://city2graph.net>
 >
-> **最新版本：** 1.2.0（截至 2026-12，[PyPI](https://pypi.org/project/city2graph/) / [GitHub Releases](https://github.com/c2g-dev/city2graph/releases)）
+> **最新版本：** 1.2.1（截至 2026-12，[PyPI](https://pypi.org/project/city2graph/) / [GitHub Releases](https://github.com/c2g-dev/city2graph/releases)）；修复加权元路径与异构多重图转 NetworkX 的静默错误，`bridge_nodes()`/`add_metapaths()`/`load_overture_data()` 对未知参数改为抛 `TypeError`，`add_metapaths_by_weight()` 拒绝负权与名为 `edge_type` 的权重列，升级前请检查调用
 >
 > **许可证：** BSD-3-Clause
 

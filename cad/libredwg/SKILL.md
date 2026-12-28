@@ -1,6 +1,6 @@
 ---
 name: libredwg
-description: "Use when reading or writing AutoCAD DWG files programmatically with LibreDWG 0.14 — entity extraction, DWG to DXF/JSON/GeoJSON conversion, or dwg2dxf / dxf2dwg / dwgread batch pipelines; also when dwg2dxf blocks on an overwrite prompt (add -y), a R2021+ DWG will not load, or the CLI is missing on Linux because distro repos ship no libredwg package. C library (dwg_read_file, dwg_get_block_header, dwg_add_LINE) plus SWIG bindings."
+description: "Use when reading or writing AutoCAD DWG files programmatically with LibreDWG 0.15 — entity extraction, DWG to DXF/JSON/GeoJSON conversion, or dwg2dxf / dxf2dwg / dwgread batch pipelines; also when dwg2dxf blocks on an overwrite prompt (add -y), a R2021+ DWG will not load, or the CLI is missing on Linux because distro repos ship no libredwg package. C library (dwg_read_file, dwg_get_block_header, dwg_add_LINE) plus SWIG bindings."
 license: MIT
 metadata:
   category: cad
@@ -15,7 +15,7 @@ metadata:
 >
 > **许可证：** GPL-3.0+
 >
-> **最新版本：** 0.14（截至 2026-11，见 [GitHub Releases](https://github.com/LibreDWG/libredwg/releases)；`0.14.8xxx` 为每次提交后的滚动构建标签，不是新版本号）
+> **最新版本：** 0.15（截至 2026-12，2026-12 发布，[GNU FTP](https://ftp.gnu.org/gnu/libredwg/) / [GitHub Releases](https://github.com/LibreDWG/libredwg/releases)；`0.15.96xx` 为每次提交后的滚动构建标签；`dwg2SVG`、`dwg2ps` 已弃用，改用 `dwgplot`）
 
 ## 概述
 
@@ -27,14 +27,14 @@ LibreDWG 解决 DWG 二进制格式的开源读写：
 - **命令行工具**：`dwgread`、`dwgwrite`、`dwg2dxf`、`dxf2dwg`、`dwg2SVG`、`dwgrewrite`
 - **绑定**：C API、Python（`LibreDWG` 模块，SWIG 生成）、Common Lisp、Perl
 
-> 与 ODA / Teigha 的差异：LibreDWG 完全开源（GPL），但版本兼容范围比商业库窄、高版本写入支持仍在完善。当前稳定版 **0.14**，详见 [GitHub Releases](https://github.com/LibreDWG/libredwg/releases)。
+> 与 ODA / Teigha 的差异：LibreDWG 完全开源（GPL），但版本兼容范围比商业库窄、高版本写入支持仍在完善。当前稳定版 **0.15**，详见 [GitHub Releases](https://github.com/LibreDWG/libredwg/releases)。
 
 ---
 
 ## 安装
 
 ```bash
-# macOS（Homebrew，当前为 0.14）
+# macOS（Homebrew，当前为 0.15）
 brew install libredwg
 
 # 源码构建（上游 README 流程；DWG 写入默认启用，需关闭时用 --disable-write）

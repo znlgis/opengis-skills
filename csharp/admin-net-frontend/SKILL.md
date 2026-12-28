@@ -13,7 +13,7 @@ metadata:
 >
 > **前端代码目录：** `Web/`（Vue3 应用）
 >
-> **最新版本：** v2.4.x（`Web/package.json` 为 2.4.33：upstream `v2` 用 Vite 7 + vue-router 5.0.0，[znlgis 维护分支](https://github.com/znlgis/Admin.NET)用 Vite 8 + vue-router 5.0.3；截至 2026-11 实测）
+> **最新版本：** v2.4.x（`Web/package.json` 为 2.4.33：upstream `v2` 用 Vite 7 + vue-router 5.0.0，[znlgis 维护分支](https://github.com/znlgis/Admin.NET)用 Vite 8 + vue-router 5.0.3；截至 2026-12 实测）
 >
 > **在线文档：** <https://adminnet.top/>
 >
@@ -25,7 +25,7 @@ metadata:
 
 Admin.NET 前端基于 **vue-next-admin** 模板二次开发，采用 **Vue 3 Composition API** + **TypeScript** + **Element Plus** + **Vite 7** 技术栈。项目提供完整的企业级中后台管理界面，包括登录认证、动态菜单/路由、RBAC 权限控制、多语言、主题切换、SignalR 实时通讯等能力。
 
-**核心技术栈（版本对齐 upstream `v2`/`master` 的 `Web/package.json`，截至 2026-11 实测）：**
+**核心技术栈（版本对齐 upstream `v2`/`master` 的 `Web/package.json`，截至 2026-12 实测）：**
 - **框架：** Vue 3.5+（Composition API + `<script setup>`）
 - **语言：** TypeScript 5.9
 - **构建：** Vite 7+（znlgis 维护分支已升到 Vite 8）/ pnpm 10

@@ -1,6 +1,6 @@
 ---
 name: go
-description: "Use when writing or debugging Go (go1.27.4) — goroutines/channels and context cancellation, net/http and ServeMux patterns, database/sql with MySQL/Postgres drivers, generics, go mod tidy / go work, table-driven tests and -race. Also for \"all goroutines are asleep - deadlock!\", data races on map writes, \"missing go.sum entry\", and slice aliasing surprises."
+description: "Use when writing or debugging Go (go1.27.5) — goroutines/channels and context cancellation, net/http and ServeMux patterns, database/sql with MySQL/Postgres drivers, generics, go mod tidy / go work, table-driven tests and -race. Also for \"all goroutines are asleep - deadlock!\", data races on map writes, \"missing go.sum entry\", and slice aliasing surprises."
 license: MIT
 metadata:
   category: others
@@ -19,9 +19,9 @@ metadata:
 >
 > **许可证：** BSD-3-Clause
 >
-> **包管理器：** 官方二进制 tar.gz / `brew install go` / `winget install Golang.go`（最新 go1.27.4，截至 2026-11）
+> **包管理器：** 官方二进制 tar.gz / `brew install go` / `winget install Golang.go`（最新 go1.27.5，截至 2026-12）
 >
-> **版本：** go1.27.4（2026-11-02 发布，截至 2026-11，以 <https://go.dev/dl/?mode=json> 返回为准；<https://go.dev/doc/devel/release> 记录 1.27.0 起各补丁版）
+> **版本：** go1.27.5（2026-12-08 发布，安全补丁版，截至 2026-12，以 <https://go.dev/dl/?mode=json> 返回为准；<https://go.dev/doc/devel/release> 记录 1.27.0 起各补丁版）
 
 ## 概述
 
@@ -67,8 +67,8 @@ Go 是由 Robert Griesemer、Rob Pike 和 Ken Thompson 于 2007 年在 Google �
 brew install go
 
 # Linux（官方二进制）
-wget https://go.dev/dl/go1.27.3.linux-amd64.tar.gz
-sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go1.27.3.linux-amd64.tar.gz
+wget https://go.dev/dl/go1.27.5.linux-amd64.tar.gz
+sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go1.27.5.linux-amd64.tar.gz
 export PATH=$PATH:/usr/local/go/bin
 
 # Windows
@@ -202,7 +202,7 @@ go run ./cmd/api
 | `fatal error: all goroutines are asleep - deadlock!` | 所有 goroutine 都在等 channel/锁，无人推进 | 检查 unbuffered channel 的收发是否成对、`WaitGroup` 是否漏 `Done()`；用 `go test -timeout 10s` 快速暴露 |
 | `fatal error: concurrent map writes` | 多个 goroutine 同时写同一 map，运行时检测到即崩溃 | 用 `sync.Mutex`/`sync.RWMutex` 保护，或改用 `sync.Map`；`go test -race` / `go run -race` 能提前定位 |
 | `missing go.sum entry for module ...; to add it: go mod download` | 新增依赖后没同步校验和，或 `go.sum` 被清理 | 执行 `go mod tidy`（会补齐 `go.sum`）；CI 里加 `go mod tidy -diff` 防止漏提交 |
-| `undefined: errors.Join` / `undefined: slices.Sort` 等标准库符号 | 工具链版本低于该 API 引入的版本，或 `go` 指令行写了旧版本 | `go version` 对齐 go1.27.3；把 `go.mod` 的 `go 1.27` 指令改成实际工具链支持的最低版本 |
+| `undefined: errors.Join` / `undefined: slices.Sort` 等标准库符号 | 工具链版本低于该 API 引入的版本，或 `go` 指令行写了旧版本 | `go version` 对齐 go1.27.5；把 `go.mod` 的 `go 1.27` 指令改成实际工具链支持的最低版本 |
 | `build constraints exclude all Go files` | 目标文件全被 `//go:build` 标签排除（平台/架构不符） | 用 `GOOS`/`GOARCH` 匹配标签，或检查文件名后缀（如 `_windows.go`）；`go list -f '{{.GoFiles}}'` 看实际纳入的文件 |
 
 ---

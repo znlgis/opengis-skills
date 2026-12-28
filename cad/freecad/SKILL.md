@@ -1,6 +1,6 @@
 ---
 name: freecad
-description: "Use when scripting FreeCAD 1.1.4 in Python or driving it headless — Part/PartDesign BREP modeling, Sketcher constraints, Arch/BIM and IFC, TechDraw, CAM, FEM, freecadcmd batch runs, Import.export to STEP. Also for ModuleNotFoundError when importing Part from system Python, Toponaming breakage after changing a sketch dimension, and character-encoding problems on Chinese file paths."
+description: "Use when scripting FreeCAD 26.3 in Python or driving it headless — Part/PartDesign BREP modeling, Sketcher constraints, Arch/BIM and IFC, TechDraw, CAM, FEM, freecadcmd batch runs, Import.export to STEP. Also for ModuleNotFoundError when importing Part from system Python, Toponaming breakage after changing a sketch dimension, and character-encoding problems on Chinese file paths."
 license: MIT
 metadata:
   category: cad
@@ -17,7 +17,7 @@ metadata:
 >
 > **许可证：** LGPL-2.1-or-later
 >
-> **最新版本：** 1.1.4（2026-09-28，1.1.x 系列最后一个维护版本；26.3 系列仍为 RC，截至 2026-11，见 [GitHub Releases](https://github.com/FreeCAD/FreeCAD/releases)）
+> **最新版本：** 26.3（2026-12-03，正式版；首个采用日历版本号的版本，接续 1.1.4，下个版本为 27.1；截至 2026-12，见 [GitHub Release 26.3](https://github.com/FreeCAD/FreeCAD/releases/tag/26.3)）
 >
 > **包管理器：** `freecad`（conda-forge）/ 各发行版仓库 / 官网安装包与 AppImage
 
@@ -58,10 +58,10 @@ brew install --cask freecad
 # Windows：安装包 / Conda
 conda install -c conda-forge freecad
 # 注意：conda-forge 的 freecad 用日期式版本号（如 2026.09.16），与官网 1.1.x 版本号不是同一套
-# 对应关系；脚本里别拿 conda 版本号去比对 FreeCAD 1.1.4
+# 对应关系；脚本里别拿 conda 版本号去比对 FreeCAD 26.3
 ```
 
-FreeCAD 1.x 起合并了大量长期分支（如 PartDesign Toponaming 修复）。当前稳定版 **1.1.4**（2026-09-28 发布，官方说明这是 1.1.x 系列最后一个维护版本；该版包含两处「打开恶意构造的 FCStd 文件」相关的文件处理安全修复，旧版均受影响，建议升级，参见 [FreeCAD Releases](https://github.com/FreeCAD/FreeCAD/releases)）。
+FreeCAD 1.x 起合并了大量长期分支（如 PartDesign Toponaming 修复）。当前稳定版 **26.3**（2026-12-03 发布，官方说明这是 1.1.4 之后首个日历版本版，下一版为 27.1；1.1.4 含两处「打开恶意构造的 FCStd 文件」相关的文件处理安全修复，尚未升级的旧版建议先升级，参见 [FreeCAD Release 26.3](https://github.com/FreeCAD/FreeCAD/releases/tag/26.3)）。
 
 ---
 
@@ -244,7 +244,7 @@ with open("parts.csv", newline="", encoding="utf-8") as f:
 
 | 报错 / 现象 | 原因 | 处置 |
 |------------|------|------|
-| 改参数后后续特征丢失/报错（Toponaming） | 跨对象引用历史面/边编号，重建后编号漂移 | 尽量用 `PartDesign::Body` 内的草图基准与 Datum 定位，避免跨对象引用面/边；升级到 1.1.4 可拿到后续修复 |
+| 改参数后后续特征丢失/报错（Toponaming） | 跨对象引用历史面/边编号，重建后编号漂移 | 尽量用 `PartDesign::Body` 内的草图基准与 Datum 定位，避免跨对象引用面/边；升级到 26.3 可拿到后续修复 |
 | 中文文件名编码错误 | 路径编码不是 UTF-8 | 统一用 UTF-8；Windows 下避免 GBK 路径 |
 | 导出 STEP 缺少颜色 | 默认 STEP 导出不带颜色属性 | 用 STEP AP242，或在 ImportSettings 启用颜色 |
 | Sketcher 求解失败 | 存在冗余/冲突约束，或自由度（DoF）未定义 | 删除冗余约束、逐个检查 DoF |

@@ -13,9 +13,9 @@ metadata:
 >
 > **NuGet：** `unvell.ReoGrid.DLL`（WinForms，net48 / net8.0-windows）、`unvell.ReoGridWPF.dll`（WPF）、`unvell.ReoGrid8.dll`（.NET 8 重打包，作者 Jingwood）
 >
-> **最新版本：** unvell.ReoGrid.dll 3.3.1 / unvell.ReoGridWPF.dll 3.3.0 / unvell.ReoGrid8.dll 8.1.0（截至 2026-11，[NuGet 实测](https://www.nuget.org/packages/unvell.ReoGrid.dll)；GitHub 最新 tag v3.3.0）
+> **最新版本：** unvell.ReoGrid.dll 3.3.1 / unvell.ReoGridWPF.dll 3.3.0 / unvell.ReoGrid8.dll 8.1.0（截至 2026-12，[NuGet 实测](https://www.nuget.org/packages/unvell.ReoGrid.dll)；GitHub 最新 tag v3.3.0）
 >
-> **许可证：** MIT（V3 社区版，即本仓库）；V4 商业版特性另售，V5 以 Avalonia 为核心（截至 2026-11）
+> **许可证：** MIT（V3 社区版，即本仓库）；V4 商业版特性另售，V5 以 Avalonia 为核心（截至 2026-12）
 
 ## 概述
 

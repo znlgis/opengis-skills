@@ -15,7 +15,7 @@ metadata:
 >
 > **中文教程：** <https://znlgis.github.io/cad/LightCAD/>（20 章，从架构到插件实战，当前唯一可访问的权威来源）
 >
-> **最新版本：** 无公开 Release/Tag，不发布版本号；API 以配套插件仓库 [znlgis/FY_Layout](https://github.com/znlgis/FY_Layout) 引用的 SDK 为准（截至 2026-11）
+> **最新版本：** 无公开 Release/Tag，不发布版本号；API 以配套插件仓库 [znlgis/FY_Layout](https://github.com/znlgis/FY_Layout) 引用的 SDK 为准（截至 2026-12）
 
 ## 概述
 

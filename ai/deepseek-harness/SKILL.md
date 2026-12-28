@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** <https://deepseek-harness.github.io/deepseek-harness/>
 >
-> **最新版本：** 0.2.2-rc.1（截至 2026-11，npm `@deepseek-ai/dsh` latest 与 GitHub tag `dsh-v0.2.2-rc.1` 一致；developer preview，仍有 rc 后缀）｜ **PyPI：** `deepseek-harness-sdk`（0.2.1rc2）
+> **最新版本：** 0.2.2-rc.1（截至 2026-12，npm `@deepseek-ai/dsh` latest 与 GitHub tag `dsh-v0.2.2-rc.1` 一致；developer preview，仍有 rc 后缀）｜ **PyPI：** `deepseek-harness-sdk`（0.2.1rc2）
 >
 > **许可证：** MIT
 

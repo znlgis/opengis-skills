@@ -17,7 +17,7 @@ metadata:
 >
 > **许可证：** LGPL-2.1（带例外条款）
 >
-> **最新版本：** 8.0.1（2026-07-30 发布，截至 2026-11，见 [OCCT Releases](https://github.com/Open-Cascade-SAS/OCCT/releases)）
+> **最新版本：** 8.0.1（2026-07-30 发布，截至 2026-12，见 [OCCT Releases](https://github.com/Open-Cascade-SAS/OCCT/releases)）
 
 ## 概述
 

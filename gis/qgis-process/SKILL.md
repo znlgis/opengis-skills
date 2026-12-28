@@ -11,9 +11,9 @@ metadata:
 >
 > **文档地址：** <https://github.com/qgis/QGIS-Documentation>
 >
-> **在线文档：** <https://docs.qgis.org/4.2/en/docs/user_manual/processing/standalone.html>
+> **在线文档：** <https://docs.qgis.org/4.4/en/docs/user_manual/processing/standalone.html>
 >
-> **最新版本：** QGIS 4.2.3；3.44 LTR 最新 3.44.15（截至 2026-11，[GitHub Releases](https://github.com/qgis/QGIS/releases)、[下载页](https://qgis.org/download/)；`qgis_process` 自 QGIS 3.16 起可用）
+> **最新版本：** QGIS 4.4.0（2026-11-20 发布）；3.44 LTR 最新 3.44.16（截至 2026-12，[下载页](https://qgis.org/download/)、[GitHub Releases](https://github.com/qgis/QGIS/releases)；`qgis_process` 自 QGIS 3.16 起可用）
 >
 > **许可证：** GPL-2.0+
 
@@ -41,7 +41,7 @@ sudo apt install qgis
 # Conda（跨平台）
 conda install -c conda-forge qgis
 
-# Docker（官方镜像，含 qgis_process；stable=4.2、ltr=3.44）
+# Docker（官方镜像，含 qgis_process；stable=4.4、ltr=3.44）
 docker run --rm -v "$PWD:/data" qgis/qgis:ltr qgis_process --version
 
 # Windows：通过 OSGeo4W 安装器安装 QGIS，随后在 "OSGeo4W Shell" 中运行 qgis_process
@@ -378,8 +378,8 @@ done
 ## AI 使用建议
 
 - **本技能的组织**：主文件给高频用法，完整参数表与高级示例在 `reference/algorithm-cheatsheet.md`，需要时再展开；示例工程与生成的数据写到工作目录，不要改动技能目录本身。
-- **执行环境**：命令在终端 / shell 中执行（Windows 用 PowerShell）。Windows 下 `qgis_process` 在 `C:\Program Files\QGIS 4.2\bin`（LTR 为 `C:\Program Files\QGIS 3.44\bin`）或 OSGeo4W Shell 里；PowerShell 设 `$env:QT_QPA_PLATFORM = "offscreen"`，不要照抄 `export`。
-- **先探测版本**：`qgis_process --version`（QGIS 4.2.3 或 LTR 3.44.15）、`qgis_process list`；低于 3.16 没有 `qgis_process`，只能改用 PyQGIS 脚本；`--no-python`、`--skip-loading-plugins` 可显著加快启动。
+- **执行环境**：命令在终端 / shell 中执行（Windows 用 PowerShell）。Windows 下 `qgis_process` 在 `C:\Program Files\QGIS 4.4\bin`（LTR 为 `C:\Program Files\QGIS 3.44\bin`）或 OSGeo4W Shell 里；PowerShell 设 `$env:QT_QPA_PLATFORM = "offscreen"`，不要照抄 `export`。
+- **先探测版本**：`qgis_process --version`（QGIS 4.4.0 或 LTR 3.44.16）、`qgis_process list`；低于 3.16 没有 `qgis_process`，只能改用 PyQGIS 脚本；`--no-python`、`--skip-loading-plugins` 可显著加快启动。
 - **验证产物**：`run ... --json` 里的 `results.OUTPUT` 是实际写出的绝对路径，再用 `ogrinfo -so`（矢量）或 `gdalinfo -json`（栅格）核对要素数、CRS、范围；日志中出现 `returned non-zero` 说明算法内部失败，不要只看进程退出码。
 - **参数约定**：`--` 之后的参数不带前导 `--`；枚举传数字索引（`help --json` 里的 `available_options` 是映射表）；多值参数重复同一键（`LAYERS=a.shp LAYERS=b.shp`）；路径含空格或中文时加引号，尽量用绝对路径。
 - **常见报错**：`Algorithm <id> not found!` 先查 provider 前缀（`native:`、`gdal:`、`grass:`），`The following mandatory parameters were not specified` 回看 `help --json`，`requires a QGIS project to execute` 补 `--project_path`。
@@ -428,8 +428,8 @@ done
 ## 参考资源
 
 - **QGIS 源码：** <https://github.com/qgis/QGIS>
-- **qgis_process 用户手册：** <https://docs.qgis.org/4.2/en/docs/user_manual/processing/standalone.html>
-- **Processing 算法参考：** <https://docs.qgis.org/4.2/en/docs/user_manual/processing_algs/>
+- **qgis_process 用户手册：** <https://docs.qgis.org/4.4/en/docs/user_manual/processing/standalone.html>
+- **Processing 算法参考：** <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/>
 - **QGIS 下载（LTR/稳定版）：** <https://qgis.org/download/>
 - **QGIS 文档仓库：** <https://github.com/qgis/QGIS-Documentation>
 - **中文教程（znlgis）：** <https://znlgis.github.io/gis/tutorial/qgis/>

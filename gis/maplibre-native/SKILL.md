@@ -11,7 +11,7 @@ metadata:
 >
 > **开发者文档：** <https://maplibre.org/maplibre-native/docs/book/>（架构、构建与贡献指南）
 >
-> **最新版本：** Android `13.5.4`（[GitHub Latest](https://github.com/maplibre/maplibre-native/releases)、[Maven](https://central.sonatype.com/artifact/org.maplibre.gl/android-sdk/versions)，13.x 特性线同时有 `13.7.1`）/ iOS `7.0.0`（CocoaPods `MapLibre`）/ Node `@maplibre/maplibre-gl-native` `6.4.1`（截至 2026-11，[发布记录](https://github.com/maplibre/maplibre-native/releases)；另有 `*-YYYY.MM.DD-globe` 实验线，非稳定版）
+> **最新版本：** Android `13.8.1`（[Maven](https://central.sonatype.com/artifact/org.maplibre.gl/android-sdk/versions)，2026-12-22；维护线 `13.5.5` 仍在更新）/ iOS `7.1.0`（CocoaPods `MapLibre`，2026-11-25）/ Node `@maplibre/maplibre-gl-native` `6.4.1`（截至 2026-12，[发布记录](https://github.com/maplibre/maplibre-native/releases)；另有 `*-YYYY.MM.DD-globe` 实验线，非稳定版）
 >
 > **许可证：** BSD-2-Clause（含部分 FreeType 等第三方组件，见 `LICENSES.core.md`）
 
@@ -34,11 +34,11 @@ MapLibre Native 是 Mapbox GL Native 的非商业许可分叉（2020-12 上游�
 
 ### Android
 
-Maven 坐标在 Maven Central，版本以 [Maven 元数据](https://repo1.maven.org/maven2/org/maplibre/gl/android-sdk/maven-metadata.xml) 为准。2026-11 时 `13.x` 特性线最新为 `13.7.1`，而 GitHub 标为 Latest 的是更晚发布的维护版 `13.5.4`——两者都在维护，按项目策略选用并保持一致。
+Maven 坐标在 Maven Central，版本以 [Maven 元数据](https://repo1.maven.org/maven2/org/maplibre/gl/android-sdk/maven-metadata.xml) 为准。2026-12 时 `13.x` 特性线最新为 `13.8.1`，旧维护线 `13.5.x` 仍在发补丁（`13.5.5`）——两者都在维护，按项目策略选用并保持一致。
 
 ```gradle
 dependencies {
-    implementation 'org.maplibre.gl:android-sdk:13.5.4'
+    implementation 'org.maplibre.gl:android-sdk:13.8.1'
 }
 ```
 
@@ -90,7 +90,7 @@ CocoaPods 或 Swift Package Index 均可接入，模块名为 `MapLibre`。
 
 ```ruby
 # Podfile
-pod 'MapLibre', '7.0.0'
+pod 'MapLibre', '7.1.0'
 ```
 
 ```swift
@@ -280,7 +280,7 @@ function renderTile(z, x, y) {
 ## AI 使用建议
 
 - **执行环境**：Android 构建用 `./gradlew`，iOS 用 Bazel 或 Xcode，Node 用 `npm`；这些都需要各自 SDK，AI 助手应先用 `java -version`、`xcodebuild -version`、`node -v` 探测环境，缺失时不要臆造构建成功。
-- **先探测版本**：Android 查依赖树（`./gradlew :app:dependencies`）或 Maven 元数据；iOS 查 `Podfile.lock`；Node 用 `npm ls @maplibre/maplibre-gl-native`。本技能按 Android 13.x、iOS 7.0.0、Node 6.4.1 编写。
+- **先探测版本**：Android 查依赖树（`./gradlew :app:dependencies`）或 Maven 元数据；iOS 查 `Podfile.lock`；Node 用 `npm ls @maplibre/maplibre-gl-native`。本技能按 Android 13.x（13.8.1）、iOS 7.x（7.1.0）、Node 6.4.1 编写。
 - **验证产物**：Android 用模拟器/真机看画面并 `adb logcat` 查渲染报错；iOS 用 Simulator；Node 直接检查输出 PNG 的尺寸与内容；构建通过不等于渲染正确。
 - **无设备环境**：CI/无头机器无法验证 GPU 渲染，不要报告"地图已显示"；只能验证编译与产物生成。
 - **坐标顺序**：经纬度按平台类型使用（`LatLng(lat, lng)` 在 Android 是纬度在前，`CLLocationCoordinate2D(latitude:longitude:)` 亦然），与 JS 的 `[lng, lat]` 相反，跨端复用时最容易出错。

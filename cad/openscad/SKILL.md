@@ -17,7 +17,7 @@ metadata:
 >
 > **许可证：** GPL-2.0+
 >
-> **最新版本：** 正式版 2021.01；预发布 `2026.11-RC0`（2026-11-07）。日常实操普遍用**预发布/快照版**：仓库最新标签为 `openscad-2026.11-RC0`，官网 Snapshots 提供各平台每日构建；Manifold 后端与新增函数（如 `offset` 的 3D 模式、`polyline()` 等）只在其中可用，见 [Releases](https://github.com/openscad/openscad/releases)、[tags](https://github.com/openscad/openscad/tags) 与 [downloads](https://openscad.org/downloads.html)（截至 2026-11）
+> **最新版本：** 正式版 2021.01；预发布 `2026.11-RC1`（2026-12-15）。日常实操普遍用**预发布/快照版**：仓库最新标签为 `openscad-2026.11-RC1`，官网 Snapshots 提供各平台每日构建；Manifold 后端与新增函数（如 `offset` 的 3D 模式、`polyline()` 等）只在其中可用，见 [Releases](https://github.com/openscad/openscad/releases)、[tags](https://github.com/openscad/openscad/tags) 与 [downloads](https://openscad.org/downloads.html)（截至 2026-12）
 
 ## 概述
 

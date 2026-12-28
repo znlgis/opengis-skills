@@ -15,7 +15,7 @@ metadata:
 >
 > **许可证：** GPL-3.0+
 >
-> **最新版本：** 3.3（2026-10-21 发布，截至 2026-11，见 [GitHub Releases](https://github.com/solvespace/solvespace/releases)）；主线变化是 NURBS 曲面/边的修复与求解器改进（大尺寸值、此前不收敛的合法约束），以及 3.2 那处"解不出的约束被删除"的回归修复
+> **最新版本：** 3.3（2026-10-21 发布，截至 2026-12，见 [GitHub Releases](https://github.com/solvespace/solvespace/releases)）；主线变化是 NURBS 曲面/边的修复与求解器改进（大尺寸值、此前不收敛的合法约束），以及 3.2 那处"解不出的约束被删除"的回归修复
 >
 > **参考手册：** <https://solvespace.com/ref.pl> ・ **教程：** <https://solvespace.com/tutorial.pl> ・ **网页版：** <https://solvespace.com/>（同一版本线的 Emscripten 构建）
 

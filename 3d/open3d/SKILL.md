@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** <https://www.open3d.org/docs/> ｜ **Python API：** <https://www.open3d.org/docs/release/python_api/>
 >
-> **许可证：** MIT ｜ **最新版本：** `v0.20.0`（截至 2026-11，[PyPI `open3d`](https://pypi.org/project/open3d/) 与 [GitHub Releases](https://github.com/isl-org/Open3D/releases) 双核实）｜ **默认分支：** `main`
+> **许可证：** MIT ｜ **最新版本：** `v0.20.0`（截至 2026-12，[PyPI `open3d`](https://pypi.org/project/open3d/) 与 [GitHub Releases](https://github.com/isl-org/Open3D/releases) 双核实）｜ **默认分支：** `main`
 
 ## 概述
 

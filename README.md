@@ -84,6 +84,7 @@ opengis-skills/
 ├── AUTHORING.md     # 📐 技能书写规范（唯一权威，CI 校验依据）
 ├── index/           # 📇 生成索引：CATALOG.md / TAGS.md / skills.json（勿手改）
 ├── scripts/         # 校验、索引生成、检索与版本漂移脚本
+├── tests/           # 脚本回归测试（unittest，离线可跑）
 ├── gis/             # GIS 类（46 个）
 │   └── SKILL.md     # GIS 分类索引
 ├── cad/             # CAD 类（21 个）
@@ -334,6 +335,9 @@ LLM 应用、智能体、个人 AI 助手与 AI 编程方法论。
 # 生成的 index/ 是否最新（CI 同款）
 python scripts/build-index.py . --check
 
+# 脚本回归测试（CI 同款，离线，仅标准库）
+python -m unittest discover -s tests -v
+
 # 结构 + frontmatter + 字符预算 + 相对链接 + 索引一致性（CI 同款，无需第三方依赖）
 python scripts/validate-skills.py .
 
@@ -343,28 +347,28 @@ python scripts/find-skill.py "点云 DEM"
 # 上游版本漂移：逐个技能比对 GitHub 最新稳定 tag 与文中"最新版本"
 python scripts/check-upstream.py . --workers 16
 
-# 外部链接连通性（可选，需联网；403/SSL 抖动属正常，重点看 404）
+# 外部链接连通性（可选，需联网；403/429/5xx/SSL 抖动归入 blocked/unverifiable，重点看 broken 的 4xx）
 python scripts/check-links.py . --workers 32 --timeout 12
 ```
 
-`validate-skills.py` 检查：六字段白名单、`name` 与目录名一致、`description` 英文 `Use when` ≤500 且全仓唯一、`metadata.category`/`tags` 完整、L3 必备章节、FAQ ≥5 行、无 emoji、代码围栏带语言、≤500 行、**字符预算（根 ≤6000 / 分类 ≤4000 / 技能 ≤14000）**、reference TOC/孤儿引用、相对链接可达、无 Windows 反斜杠路径、`index/TAGS.md` 与 `metadata.tags` 一致，以及 8 个分类索引与 `README.md` 的覆盖与技能数一致性。CI 在每次 push/PR 时依次跑 `build-index.py --check`、`validate-skills.py`、`eval-retrieval.py`、`check-upstream.py --audit`。
+`validate-skills.py` 检查：六字段白名单与 frontmatter 重复键、`name` 与目录名一致、`description` 英文 `Use when` ≤500 且全仓唯一、`metadata.category`/`tags` 完整、L3 必备章节、FAQ ≥5 行、无 emoji、代码围栏带语言且必须闭合、≤500 行、**字符预算（根 ≤6000 / 分类 ≤4000 / 技能 ≤14000）**、reference TOC/孤儿引用及其内部相对链接、相对链接可达、无 Windows 反斜杠路径、`index/TAGS.md` 与 `metadata.tags` 一致，以及 8 个分类索引与 `README.md` 的覆盖（含重复/未知技能行）与技能数一致性。`--only` 未匹配任何文件时返回非零。CI 在每次 push/PR 时依次跑 `unittest`、`build-index.py --check`、`validate-skills.py`、`eval-retrieval.py`、`check-upstream.py --audit`。
 
 ### 检索质量基线（可复现，离线）
 
-`scripts/eval-retrieval.py` 用 180 条真实需求 + 20 条库外提问固定评测 `find-skill.py`，无网络、无随机、无时钟，跑两次结果一致。当前基线：
+`scripts/eval-retrieval.py` 用 226 条真实需求 + 28 条库外提问固定评测 `find-skill.py`，无网络、无随机、无时钟，跑两次结果一致。当前基线：
 
 | 指标 | 基线 | 门槛（CI 失败线） |
 |------|------|------------------|
-| top-1 命中（首条即正确技能） | 92.8% | ≥90% |
-| top-3 召回 | 97.2% | ≥97% |
-| 库外提问拒答率 | 90.0% | ≥80% |
-| 单次注入字符（均值 / 峰值） | 249 / 397 | 峰值 ≤400 |
+| top-1 命中（首条即正确技能） | 96.5% | ≥90% |
+| top-3 召回 | 100.0% | ≥97% |
+| 库外提问拒答率 | 100.0% | ≥80% |
+| 单次注入字符（均值 / 峰值） | 235 / 399 | 峰值 ≤400 |
 
 评测集与门槛都在脚本里；改打分、权重或门槛后必须重跑，不能只改 README 的数字。
 
 ### 上游时效审计（可复现，离线）
 
-`python scripts/check-upstream.py . --audit` 不联网，只核对每个技能是否声明了可机器核验的上游来源：121 个技能中 115 个有 GitHub 仓库或包管理器来源（95.0%），6 个在 `scripts/upstream-sources.json` 里显式声明为不可核验并写明原因（商业闭源、SourceForge/Fossil 无 release feed、仓库内方法论）。联网的版本漂移检查仍由 `check-upstream.py` 本体与每周 workflow 负责。
+`python scripts/check-upstream.py . --audit` 不联网，只核对每个技能是否声明了可机器核验的上游来源：121 个技能中 115 个有 GitHub 仓库或包管理器来源（95.0%），6 个在 `scripts/upstream-sources.json` 里显式声明为不可核验并写明原因（商业闭源、SourceForge/Fossil 无 release feed、仓库内方法论）。联网漂移检查优先使用 `scripts/upstream-sources.json` 声明的 npm / PyPI / NuGet / Maven 包源（仓库 tag 仅作回退），避免多包仓库与开发标签造成的误报；`--releases` 对日期型 tag 再核对 GitHub `releases/latest`；`scripts/validate-skills.py` 同时校验 121 个技能的头部时效标记（当前均为 `截至 2026-12`）。
 
 ---
 

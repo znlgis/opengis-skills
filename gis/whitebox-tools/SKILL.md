@@ -11,7 +11,7 @@ metadata:
 >
 > **官方文档：** 用户手册 <https://jblindsay.github.io/wbt_book/intro.html>（GHRG 手册站镜像，实测可用；上游 README 指向的 `www.whiteboxgeo.com/manual/wbt_book/preface.html` 与 `www.whiteboxgeo.com/download-whiteboxtools/` 均实测 404，以本地址和 GitHub Releases 为准）
 >
-> **最新版本：** 2.4.0（截至 2026-11，[GitHub Release](https://github.com/jblindsay/whitebox-tools/releases)；conda-forge `whitebox_tools` 亦为 2.4.0）
+> **最新版本：** 2.4.0（截至 2026-12，[GitHub Release](https://github.com/jblindsay/whitebox-tools/releases)；conda-forge `whitebox_tools` 亦为 2.4.0）
 >
 > **PyPI 前端：** `whitebox` 2.3.6（whitebox-python 封装，仅负责下载与调用二进制，版本号落后于核心库）
 >

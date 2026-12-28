@@ -13,12 +13,14 @@ metadata:
 >
 > **许可证：** MIT ｜ **语言：** TypeScript
 >
-> **最新版本：** v2026.11.3（日历版本号，截至 2026-11，npm `openclaw` latest 与仓库 tag 一致；见 [Releases](https://github.com/openclaw/openclaw/releases)）
+> **最新版本：** npm `openclaw` latest 2026.12.22（2026-12-27）；GitHub Releases 正式版 v2026.12.21（截至 2026-12，[Releases](https://github.com/openclaw/openclaw/releases/tag/v2026.12.21)）；版本号按日历发布，两个渠道相差一个补丁版本属正常
 >
 > **运行时：** Node 24.16.0+（24.x 线）或 26.1.0+，推荐 24.22.1+ / 26.12.1+（安全补丁版本）；Node 22/23/25 与低于 24.16.0 的 24.x、低于 26.1.0 的 26.x 均不支持
-> **发布频道：** npm dist-tags 为 `latest`（2026.11.3）、`beta`（2026.11.5-beta.1）、`extended-stable`（2026.9.37，长期稳定线）；参见 [GitHub Releases](https://github.com/openclaw/openclaw/releases)
+> **发布频道：** npm dist-tags 为 `latest`（2026.12.22）、`beta`（2026.12.24-beta.2）、`extended-stable`（2026.11.35，长期稳定线）；参见 [GitHub Releases](https://github.com/openclaw/openclaw/releases)
 
-> **2026.11.3 变化（可选读）：** 安全补丁版，无新功能。修复 worker 传输空白指纹时的证书校验、把 required-sandbox 镜像预览限制在允许目录内、减少凭据暴露；另修 Windows Gateway 更新后锁丢失、大备份在慢存储上超时、部分中断更新误报成功（详见 [release notes](https://docs.openclaw.ai/releases/2026.11.3)）。
+> **2026.12 升级注意（可选读）：** 12.20 发布包含 workspace cutover，跨月升级前先看官方 upgrade guide 并备份 `~/.openclaw`；12.21 为正式大版本，含 3,361 个提交与 1,894 个 PR，具体见 [Release v2026.12.21](https://github.com/openclaw/openclaw/releases/tag/v2026.12.21)。
+>
+> **2026.11.3 变化（历史）：** 安全补丁版，无新功能。修复 worker 传输空白指纹时的证书校验、把 required-sandbox 镜像预览限制在允许目录内、减少凭据暴露；另修 Windows Gateway 更新后锁丢失、大备份在慢存储上超时、部分中断更新误报成功（详见 [release notes](https://docs.openclaw.ai/releases/2026.11.3)）。
 
 > **注意：** OpenClaw 的助手可以执行命令、读写文件、控制设备并接入你的私人聊天账号。**对外暴露前**务必阅读官方 [Security](https://docs.openclaw.ai/gateway/security)、[Exposure runbook](https://docs.openclaw.ai/gateway/security/exposure-runbook) 与 [Sandboxing](https://docs.openclaw.ai/gateway/sandboxing)，并配置沙箱与访问控制。默认情况下主会话的工具直接在宿主机上执行。
 
@@ -26,10 +28,10 @@ metadata:
 
 ## 概述
 
-OpenClaw 是「本地优先、单一信任边界、面向个人助手场景的多通道 AI Gateway」。聊天平台只是**入口**，真正的核心是常驻的 **Gateway（控制平面）**，负责会话、通道、模型、工具、节点、技能、插件、配置与安全策略。
+OpenClaw 是「本地优先、单一信任边界、面向个人助手场景的多通道 AI Gateway」，也是典型的多渠道 AI 助手网关：把多个聊天渠道接到同一个 AI 助手与 Gateway 控制平面。聊天平台只是**入口**，真正的核心是常驻的 **Gateway（控制平面）**，负责会话、通道、模型、工具、节点、技能、插件、配置与安全策略。
 
 - **本地优先 Gateway**：单一控制平面，统一管理 sessions / channels / tools / events。
-- **多通道接入**：WhatsApp、Telegram、Slack、Discord、Google Chat、Signal、iMessage、IRC、Microsoft Teams、Matrix、飞书(Feishu)、LINE、Mattermost、Nextcloud Talk、Nostr、Synology Chat、Tlon、Twitch、Zalo、微信(WeChat)、QQ、WebChat 等。
+- **多渠道接入（Multi-channel）**：WhatsApp、Telegram、Slack、Discord、Google Chat、Signal、iMessage、IRC、Microsoft Teams、Matrix、飞书(Feishu)、LINE、Mattermost、Nextcloud Talk、Nostr、Synology Chat、Tlon、Twitch、Zalo、微信(WeChat)、QQ、WebChat 等；统一由网关（Gateway）路由到对应 agent。
 - **多智能体路由**：把不同通道/账号/对端路由到隔离的 agent（独立 workspace 与会话）。
 - **工具与沙箱**：每类工具可 allow/ask/deny；典型默认放行 `bash`/`process`/`read`/`write`/`edit`/`sessions_*`，默认拒绝 `browser`/`canvas`/`nodes`/`cron`/`discord`/`gateway`。
 - **节点(Nodes)**：手机/桌面作为节点通过 Gateway WebSocket 配对，暴露设备能力（语音、屏幕、Canvas）。
@@ -135,7 +137,7 @@ pnpm gateway:watch           # 开发期按需重建运行时
 | 多账号互相串话 | 用多智能体路由，把通道/账号映射到隔离 agent（独立 workspace） |
 | 更新后 Gateway 没起来 | 2026.11.3 起修复了"更新/修复后 Gateway 仍停止"；若是从 2026.9.3/2026.9.4 或 2026.10.10/2026.11.1 升级被超时挡住，按官方 [update recovery](https://docs.openclaw.ai/install/updating) 处理——选更新的版本修不好已装的 updater |
 | 大备份在慢存储上卡住 | 已修：备份的 SQLite 探测改为小批量重试；单个文件自身超时仍会阻塞该次备份，先排除异常大文件或换更快的卷 |
-| 升级后需要重置配置吗 | 不需要。2026.11.3 是补丁版，配置与通道兼容；升级后跑 `openclaw gateway status` 与 `openclaw --version` 确认 |
+| 升级后需要重置配置吗 | 2026.11.3 是补丁版、无需重置；2026.12.x 跨月升级含 workspace cutover，按官方 upgrade guide 迁移后再跑 `openclaw gateway status` 与 `openclaw --version` 确认 |
 
 ---
 

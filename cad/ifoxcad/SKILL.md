@@ -15,7 +15,7 @@ metadata:
 >
 > **许可证：** MIT
 >
-> **最新版本：** 0.9.12（NuGet 稳定线；另有预览 0.9.13-beta1，截至 2026-11，见 [NuGet](https://www.nuget.org/packages/IFox.CAD.ACAD)）
+> **最新版本：** 0.9.12（NuGet 稳定线；另有预览 0.9.13-beta1，截至 2026-12，见 [NuGet](https://www.nuget.org/packages/IFox.CAD.ACAD)）
 >
 > **包管理器：** NuGet `IFox.CAD.ACAD` / `IFox.CAD.ZCAD` / `IFox.CAD.GCAD`
 >
